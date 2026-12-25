@@ -600,4 +600,5 @@
     <string name="keep_live_video_in_background_summary">Tuj montras la bildon, kiam vi revenas al tujelsendo. Uzas pli da datumoj kaj baterio, neniam aktiva ĉe limigitaj retoj</string>
     <string name="feed_background_update_interval_title">Ĝisdatigi abonfluon fone</string>
     <string name="feed_background_update_interval_summary">Kiom ofte ŝargi novajn videojn dum la aplikaĵo estas fermita, nur ĉe nelimigitaj retoj — %s</string>
+    <string name="error_report_public_notice">La raporto estos kopiita kaj GitHub malfermiĝos, kie vi povas alglui ĝin. Ĝi estos publika kaj montras ankaŭ, kion vi malfermis, ekzemple la ligilon al filmeto.</string>
 </resources>

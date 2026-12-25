@@ -849,4 +849,5 @@
     <string name="keep_live_video_in_background_summary">Uzreiz parāda attēlu, kad atgriežaties tiešraidē. Patērē vairāk datu un akumulatora, nekad nedarbojas ierobežotajos tīklos</string>
     <string name="feed_background_update_interval_title">Atjaunināt plūsmu fonā</string>
     <string name="feed_background_update_interval_summary">Cik bieži ielādēt jaunus video, kamēr lietotne ir aizvērta, tikai neierobežotajos tīklos — %s</string>
+    <string name="error_report_public_notice">Ziņojums tiks nokopēts un atvērsies GitHub, kur varat to ielīmēt. Tas būs publisks un parāda arī to, ko atvērāt, piemēram, saiti uz video.</string>
 </resources>

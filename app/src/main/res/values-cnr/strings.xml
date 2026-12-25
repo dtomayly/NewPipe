@@ -25,4 +25,5 @@
     <string name="keep_live_video_in_background_summary">Odmah prikazuje sliku kada se vratite na prenos uživo. Troši više podataka i baterije, nikada nije aktivno na mrežama s ograničenjem</string>
     <string name="feed_background_update_interval_title">Ažuriraj fid u pozadini</string>
     <string name="feed_background_update_interval_summary">Koliko često učitavati nove video-snimke dok je aplikacija zatvorena, samo na mrežama bez ograničenja — %s</string>
+    <string name="error_report_public_notice">Izvještaj će biti kopiran i otvoriće se GitHub, gdje ga možete zalijepiti. Biće javan i pokazuje i šta ste otvarali, na primjer link do video-snimka.</string>
 </resources>

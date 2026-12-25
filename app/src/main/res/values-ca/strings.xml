@@ -849,4 +849,5 @@
     <string name="keep_live_video_in_background_summary">Mostra la imatge immediatament quan torneu a una retransmissió en directe. Consumeix més dades i bateria, mai no s\'activa en connexions limitades</string>
     <string name="feed_background_update_interval_title">Actualitza el contingut en rerefons</string>
     <string name="feed_background_update_interval_summary">Cada quan s\'han de carregar els vídeos nous mentre l\'aplicació és tancada, només en connexions sense límit — %s</string>
+    <string name="error_report_public_notice">L’informe es copiarà i s’obrirà GitHub, on el podeu enganxar. Serà públic i també mostra què estàveu obrint, per exemple l’enllaç a un vídeo.</string>
 </resources>

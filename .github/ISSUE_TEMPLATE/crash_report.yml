@@ -1,0 +1,19 @@
+name: Crash report
+description: Send the error report that NewPipe Pro has copied
+labels: [bug]
+body:
+  - type: textarea
+    id: report
+    attributes:
+      label: Error report
+      description: |
+        Paste the report here: the app copied it when you tapped "Report on GitHub".
+
+        This page is public. The report contains what you were opening, for example the link to a video; remove whatever you don't want to share.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do before the error?

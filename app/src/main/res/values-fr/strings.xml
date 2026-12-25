@@ -851,4 +851,5 @@
     <string name="keep_live_video_in_background_summary">Affiche l\'image immédiatement lorsque vous revenez à un direct. Consomme plus de données et de batterie, jamais actif sur les connexions limitées</string>
     <string name="feed_background_update_interval_title">Mettre à jour le flux en arrière-plan</string>
     <string name="feed_background_update_interval_summary">Fréquence de chargement des nouvelles vidéos lorsque l\'application est fermée, uniquement sur les connexions non limitées — %s</string>
+    <string name="error_report_public_notice">Le rapport sera copié et GitHub s’ouvrira pour que vous puissiez l’y coller. Il sera public et montre aussi ce que vous étiez en train d’ouvrir, par exemple le lien d’une vidéo.</string>
 </resources>

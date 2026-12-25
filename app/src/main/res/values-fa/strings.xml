@@ -828,4 +828,5 @@
     <string name="keep_live_video_in_background_summary">هنگام بازگشت به پخش زنده، تصویر را بی‌درنگ نشان می‌دهد. داده و باتری بیشتری مصرف می‌کند و هرگز روی شبکه‌های محدودشده فعال نیست</string>
     <string name="feed_background_update_interval_title">به‌روزرسانی خوراک در پس‌زمینه</string>
     <string name="feed_background_update_interval_summary">هر چند وقت یک‌بار ویدیوهای جدید هنگام بسته بودن برنامه بار شوند، تنها روی شبکه‌های نامحدود — %s</string>
+    <string name="error_report_public_notice">گزارش رونوشت می‌شود و GitHub باز می‌شود تا بتوانید آن را جای‌گذاری کنید. گزارش عمومی خواهد بود و آنچه را باز می‌کردید نیز نشان می‌دهد، برای نمونه پیوند یک ویدیو.</string>
 </resources>

@@ -822,4 +822,5 @@
     <string name="keep_live_video_in_background_summary">Sýnir myndina strax þegar þú snýrð aftur í beint streymi. Notar meira gagnamagn og rafhlöðu, aldrig virkt á farsímaneti eða öðrum mældum netum</string>
     <string name="feed_background_update_interval_title">Uppfæra streymi í bakgrunni</string>
     <string name="feed_background_update_interval_summary">Hversu oft á að hlaða inn nýjum myndskeiðum þegar forritið er lokað, aðeins á ómældum netum — %s</string>
+    <string name="error_report_public_notice">Skýrslan verður afrituð og GitHub opnast, þar sem þú getur límt hana inn. Hún verður opinber og sýnir líka hvað þú varst að opna, til dæmis tengil á myndskeið.</string>
 </resources>

@@ -785,4 +785,5 @@
     <string name="keep_live_video_in_background_summary">პირდაპირ ტრანსლაციაში დაბრუნებისას გამოსახულებას მაშინვე აჩვენებს. იყენებს მეტ მონაცემს და ბატარეას, არასოდეს მუშაობს მრიცხველიან ქსელებში</string>
     <string name="feed_background_update_interval_title">არხის განახლება ფონზე</string>
     <string name="feed_background_update_interval_summary">რამდენად ხშირად ჩაიტვირთოს ახალი ვიდეოები, როცა აპი დახურულია, მხოლოდ უმრიცხველო ქსელებში — %s</string>
+    <string name="error_report_public_notice">ანგარიში დაკოპირდება და გაიხსნება GitHub, სადაც შეგიძლიათ მისი ჩასმა. ის საჯარო იქნება და აჩვენებს იმასაც, რას ხსნიდით, მაგალითად, ვიდეოს ბმულს.</string>
 </resources>

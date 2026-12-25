@@ -815,4 +815,5 @@
     <string name="keep_live_video_in_background_summary">실시간 스트림으로 돌아오면 화면을 바로 표시합니다. 데이터와 배터리를 더 많이 사용하며, 과금 네트워크에서는 작동하지 않습니다</string>
     <string name="feed_background_update_interval_title">백그라운드에서 피드 업데이트</string>
     <string name="feed_background_update_interval_summary">앱이 닫혀 있는 동안 새 동영상을 불러오는 빈도, 무과금 네트워크에서만 — %s</string>
+    <string name="error_report_public_notice">보고서가 복사되고 GitHub가 열리면 거기에 붙여넣을 수 있습니다. 보고서는 공개되며, 동영상 링크처럼 열고 있던 내용도 포함됩니다.</string>
 </resources>

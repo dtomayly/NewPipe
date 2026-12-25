@@ -849,4 +849,5 @@
     <string name="keep_live_video_in_background_summary">Afișează imaginea imediat ce reveniți la o transmisiune în direct. Consumă mai multe date și baterie, nu este niciodată activ pe rețelele contorizate</string>
     <string name="feed_background_update_interval_title">Actualizează fluxul în fundal</string>
     <string name="feed_background_update_interval_summary">Cât de des se încarcă videoclipuri noi cât timp aplicația este închisă, numai pe rețele necontorizate — %s</string>
+    <string name="error_report_public_notice">Raportul va fi copiat și se va deschide GitHub, unde îl puteți lipi. Va fi public și arată și ce deschideați, de exemplu linkul către un videoclip.</string>
 </resources>

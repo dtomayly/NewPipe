@@ -866,4 +866,5 @@
     <string name="keep_live_video_in_background_summary">Одразу показує зображення, коли ви повертаєтеся до трансляції наживо. Використовує більше трафіку та заряду акумулятора, ніколи не працює в мережах із лімітованим трафіком</string>
     <string name="feed_background_update_interval_title">Оновлювати стрічку у фоні</string>
     <string name="feed_background_update_interval_summary">Як часто завантажувати нові відео, поки застосунок закрито, лише в мережах із безлімітним трафіком — %s</string>
+    <string name="error_report_public_notice">Звіт буде скопійовано, і відкриється GitHub, куди його можна вставити. Він буде загальнодоступним і також показує, що ви відкривали, наприклад посилання на відео.</string>
 </resources>

@@ -504,4 +504,5 @@
     <string name="keep_live_video_in_background_summary">लाइभ स्ट्रिममा फर्कँदा तुरुन्तै तस्बिर देखाउँछ। बढी डाटा र ब्याट्री प्रयोग गर्छ, मीटर गरिएको नेटमा कहिल्यै सक्रिय हुँदैन</string>
     <string name="feed_background_update_interval_title">पृष्ठभूमिमा फिड अपडेट गर्नुहोस्</string>
     <string name="feed_background_update_interval_summary">एप बन्द हुँदा नयाँ भिडियोहरू कति पटक लोड गर्ने, मीटर नगरिएको नेटमा मात्र — %s</string>
+    <string name="error_report_public_notice">रिपोर्ट प्रतिलिपि हुनेछ र GitHub खुल्नेछ, जहाँ तपाईं यसलाई टाँस्न सक्नुहुन्छ। यो सार्वजनिक हुनेछ र तपाईं के खोल्दै हुनुहुन्थ्यो भन्ने पनि देखाउँछ, जस्तै भिडियोको लिङ्क।</string>
 </resources>

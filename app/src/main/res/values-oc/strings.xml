@@ -65,4 +65,5 @@
     <string name="keep_live_video_in_background_summary">Mòstra l\'imatge còp sec quand tornatz a un dirècte. Consomís mai de donadas e de batariá, jamai actiu suls rets limitats</string>
     <string name="feed_background_update_interval_title">Metre a jorn lo flux en rèireplan</string>
     <string name="feed_background_update_interval_summary">Quant sovent cargar las vidèos novèlas quand l\'aplicacion es tampada, sonque suls rets pas limitats — %s</string>
+    <string name="error_report_public_notice">Lo rapòrt serà copiat e GitHub se dobrirà, ont lo podètz pegar. Serà public e mòstra tanben çò que dobriatz, per exemple lo ligam cap a una vidèo.</string>
 </resources>

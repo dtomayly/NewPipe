@@ -34,4 +34,5 @@
     <string name="keep_live_video_in_background_summary">සජීවී විකාශයකට ආපසු එන විට වහාම රූපය පෙන්වයි. වැඩි දත්ත සහ බැටරි භාවිත කරයි, මනින ලද ජාලවල කිසිවිටෙක සක්‍රිය නොවේ</string>
     <string name="feed_background_update_interval_title">පසුබිමේ සංග්‍රහය යාවත්කාලීන කරන්න</string>
     <string name="feed_background_update_interval_summary">යෙදුම වසා ඇති විට නව වීඩියෝ කොපමණ වාරයක් පූරණය කළ යුතුද, මනින නොලද ජාලවල පමණි — %s</string>
+    <string name="error_report_public_notice">වාර්තාව පිටපත් කර GitHub විවෘත වේ, එහි ඔබට එය ඇලවිය හැකිය. එය ප්‍රසිද්ධ වන අතර ඔබ විවෘත කරමින් සිටි දේ ද පෙන්වයි, උදාහරණයක් ලෙස වීඩියෝවක සබැඳිය.</string>
 </resources>

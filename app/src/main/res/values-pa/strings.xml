@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">ਲਾਈਵ ਸਟ੍ਰੀਮ \'ਤੇ ਵਾਪਸ ਆਉਂਦੇ ਹੀ ਤਸਵੀਰ ਦਿਖਾਉਂਦਾ ਹੈ। ਵੱਧ ਡਾਟਾ ਅਤੇ ਬੈਟਰੀ ਵਰਤਦਾ ਹੈ, ਮੀਟਰ ਕੀਤੇ ਨੈੱਟਵਰਕ \'ਤੇ ਕਦੇ ਸਰਗਰਮ ਨਹੀਂ ਹੁੰਦਾ</string>
     <string name="feed_background_update_interval_title">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਫ਼ੀਡ ਅੱਪਡੇਟ ਕਰੋ</string>
     <string name="feed_background_update_interval_summary">ਐਪ ਬੰਦ ਹੋਣ \'ਤੇ ਨਵੀਆਂ ਵੀਡੀਓ ਕਿੰਨੀ ਵਾਰ ਲੋਡ ਕਰਨੀਆਂ ਹਨ, ਸਿਰਫ਼ ਬਿਨਾਂ ਮੀਟਰ ਵਾਲੇ ਨੈੱਟਵਰਕ \'ਤੇ — %s</string>
+    <string name="error_report_public_notice">ਰਿਪੋਰਟ ਕਾਪੀ ਹੋ ਜਾਵੇਗੀ ਅਤੇ GitHub ਖੁੱਲ੍ਹੇਗਾ, ਜਿੱਥੇ ਤੁਸੀਂ ਇਸਨੂੰ ਪੇਸਟ ਕਰ ਸਕਦੇ ਹੋ। ਇਹ ਜਨਤਕ ਹੋਵੇਗੀ ਅਤੇ ਇਹ ਵੀ ਦਿਖਾਉਂਦੀ ਹੈ ਕਿ ਤੁਸੀਂ ਕੀ ਖੋਲ੍ਹ ਰਹੇ ਸੀ, ਜਿਵੇਂ ਵੀਡੀਓ ਦਾ ਲਿੰਕ।</string>
 </resources>

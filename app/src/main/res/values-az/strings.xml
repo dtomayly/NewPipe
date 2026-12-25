@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">Canlı yayıma qayıtdıqda görüntünü dərhal göstərir. Daha çox data və batareya istifadə edir, ölçülmüş şəbəkələrdə heç vaxt aktiv olmur</string>
     <string name="feed_background_update_interval_title">Axını fonda yenilə</string>
     <string name="feed_background_update_interval_summary">Tətbiq bağlı olduqda yeni videoların nə qədər tez-tez yüklənəcəyi, yalnız ölçülməyən şəbəkələrdə — %s</string>
+    <string name="error_report_public_notice">Hesabat kopyalanacaq və onu yapışdıra biləcəyiniz GitHub açılacaq. Hesabat hamıya açıq olacaq və nə açdığınızı da göstərəcək, məsələn, videonun keçidini.</string>
 </resources>

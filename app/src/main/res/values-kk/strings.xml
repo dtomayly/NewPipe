@@ -8,4 +8,5 @@
     <string name="keep_live_video_in_background_summary">Тікелей эфирге оралғанда суретті бірден көрсетеді. Көбірек деректер мен батарея жұмсайды, трафигі шектеулі желілерде ешқашан қосылмайды</string>
     <string name="feed_background_update_interval_title">Таспаны фонда жаңарту</string>
     <string name="feed_background_update_interval_summary">Қолданба жабық кезде жаңа бейнелерді қаншалықты жиі жүктеу керек, тек трафигі шектеусіз желілерде — %s</string>
+    <string name="error_report_public_notice">Есеп көшіріледі және GitHub ашылады, оны сол жерге қоя аласыз. Есеп жалпыға қолжетімді болады және нені ашқаныңызды да көрсетеді, мысалы, бейненің сілтемесін.</string>
 </resources>

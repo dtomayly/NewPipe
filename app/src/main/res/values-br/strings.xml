@@ -121,4 +121,5 @@
     <string name="keep_live_video_in_background_summary">Diskouez a ra ar skeudenn diouzhtu pa zistroit d\'ur skignañ war-eeun. Implijout a ra muioc\'h a roadennoù hag a dredan, morse oberiant war rouedadoù muzuliet</string>
     <string name="feed_background_update_interval_title">Hizivaat al lanv en drekleur</string>
     <string name="feed_background_update_interval_summary">Pegen alies kargañ videoioù nevez pa vez serret an arload, war rouedadoù anvuzuliet hepken — %s</string>
+    <string name="error_report_public_notice">Eilet e vo an danevell ha digoret e vo GitHub, ma c’hallot pegañ anezhi. Foran e vo ha diskouez a ra ivez ar pezh a oac’h o tigeriñ, da skouer liamm ur video.</string>
 </resources>

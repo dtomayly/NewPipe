@@ -763,4 +763,5 @@
     <string name="keep_live_video_in_background_summary">返去直播嗰陣即刻有畫面。會用多啲數據同電量，按用量收費嘅網絡就一定唔會用</string>
     <string name="feed_background_update_interval_title">喺幕後更新摘要</string>
     <string name="feed_background_update_interval_summary">閂咗個 app 嗰陣，隔幾耐載入新影片，淨係限唔係按用量收費嘅網絡 — %s</string>
+    <string name="error_report_public_notice">報告會被複製，並會開啟 GitHub，你可以喺嗰度貼上。報告係公開嘅，亦會顯示你當時開啟緊嘅內容，例如影片連結。</string>
 </resources>

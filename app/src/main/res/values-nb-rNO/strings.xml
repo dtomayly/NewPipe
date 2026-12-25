@@ -756,4 +756,5 @@
     <string name="keep_live_video_in_background_summary">Viser bildet umiddelbart når du kommer tilbake til en direktestrøm. Bruker mer data og batteri, aldri aktiv på kvotebasert nett</string>
     <string name="feed_background_update_interval_title">Oppdater strømmen i bakgrunnen</string>
     <string name="feed_background_update_interval_summary">Hvor ofte nye videoer skal lastes inn mens appen er lukket, kun på nett uten kvote — %s</string>
+    <string name="error_report_public_notice">Rapporten kopieres, og GitHub åpnes, der du kan lime den inn. Den blir offentlig og viser også hva du holdt på å åpne, for eksempel lenken til en video.</string>
 </resources>

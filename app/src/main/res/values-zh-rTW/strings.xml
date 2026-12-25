@@ -815,4 +815,5 @@
     <string name="keep_live_video_in_background_summary">返回直播時立即顯示畫面。會使用更多數據與電量，在計量收費網路上絕不啟用</string>
     <string name="feed_background_update_interval_title">在背景更新 Feed</string>
     <string name="feed_background_update_interval_summary">應用程式關閉時載入新影片的頻率，僅限非計量收費網路 — %s</string>
+    <string name="error_report_public_notice">報告將被複製，並開啟 GitHub，您可以在那裡貼上。報告是公開的，其中也包含您當時開啟的內容，例如影片連結。</string>
 </resources>

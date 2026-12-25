@@ -849,4 +849,5 @@
     <string name="keep_live_video_in_background_summary">Mostra a imagem de imediato ao regressar a um vídeo em direto. Consome mais dados e bateria, nunca ativo em redes limitadas</string>
     <string name="feed_background_update_interval_title">Atualizar a fonte em segundo plano</string>
     <string name="feed_background_update_interval_summary">Com que frequência carregar novos vídeos com a aplicação fechada, apenas em redes não limitadas — %s</string>
+    <string name="error_report_public_notice">O relatório será copiado e o GitHub será aberto, onde pode colá-lo. Será público e também mostra o que estava a abrir, por exemplo a ligação para um vídeo.</string>
 </resources>

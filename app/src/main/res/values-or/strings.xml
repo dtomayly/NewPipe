@@ -776,4 +776,5 @@
     <string name="keep_live_video_in_background_summary">ଆପଣ ଲାଇଭ୍ ଷ୍ଟ୍ରିମ୍‌କୁ ଫେରିବା ମାତ୍ରେ ଚିତ୍ର ଦେଖାଏ। ଅଧିକ ଡାଟା ଏବଂ ବ୍ୟାଟେରୀ ବ୍ୟବହାର କରେ, ମିଟର ନେଟୱାର୍କରେ କେବେ ସକ୍ରିୟ ହୁଏ ନାହିଁ</string>
     <string name="feed_background_update_interval_title">ପୃଷ୍ଠଭୂମିରେ ଫିଡ୍ ଅପଡେଟ୍ କରନ୍ତୁ</string>
     <string name="feed_background_update_interval_summary">ଆପ୍ ବନ୍ଦ ଥିବାବେଳେ ନୂଆ ଭିଡିଓ କେତେ ଥର ଲୋଡ୍ କରାଯିବ, କେବଳ ମିଟର ବିହୀନ ନେଟୱାର୍କରେ — %s</string>
+    <string name="error_report_public_notice">ରିପୋର୍ଟ କପି ହେବ ଏବଂ GitHub ଖୋଲିବ, ସେଠାରେ ଆପଣ ଏହାକୁ ପେଷ୍ଟ କରିପାରିବେ। ଏହା ସାର୍ବଜନୀନ ହେବ ଏବଂ ଆପଣ କଣ ଖୋଲୁଥିଲେ ତାହା ମଧ୍ୟ ଦେଖାଏ, ଯେପରି ଭିଡିଓର ଲିଙ୍କ।</string>
 </resources>

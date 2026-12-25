@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">Показва картината веднага, когато се върнете към поток на живо. Използва повече данни и батерия, никога не е активно при мрежи с измерване</string>
     <string name="feed_background_update_interval_title">Актуализиране на емисията във фонов режим</string>
     <string name="feed_background_update_interval_summary">Колко често да се зареждат нови видеа, докато приложението е затворено, само при мрежи без измерване — %s</string>
+    <string name="error_report_public_notice">Докладът ще бъде копиран и ще се отвори GitHub, където можете да го поставите. Той ще бъде публичен и показва също какво сте отваряли, например връзката към видео.</string>
 </resources>

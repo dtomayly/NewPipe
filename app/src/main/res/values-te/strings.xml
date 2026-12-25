@@ -462,4 +462,5 @@
     <string name="keep_live_video_in_background_summary">మీరు లైవ్ స్ట్రీమ్‌కు తిరిగి వచ్చినప్పుడు వెంటనే చిత్రాన్ని చూపుతుంది. ఎక్కువ డేటా మరియు బ్యాటరీని ఉపయోగిస్తుంది, మీటర్ ఉన్న నెట్‌వర్క్‌లలో ఎప్పుడూ పనిచేయదు</string>
     <string name="feed_background_update_interval_title">నేపథ్యంలో ఫీడ్‌ను అప్‌డేట్ చేయండి</string>
     <string name="feed_background_update_interval_summary">యాప్ మూసి ఉన్నప్పుడు కొత్త వీడియోలను ఎంత తరచుగా లోడ్ చేయాలి, మీటర్ లేని నెట్‌వర్క్‌లలో మాత్రమే — %s</string>
+    <string name="error_report_public_notice">నివేదిక కాపీ అవుతుంది, GitHub తెరుచుకుంటుంది, అక్కడ మీరు దాన్ని పేస్ట్ చేయవచ్చు. అది అందరికీ కనిపిస్తుంది, మీరు ఏమి తెరుస్తున్నారో కూడా చూపిస్తుంది, ఉదాహరణకు వీడియో లింక్.</string>
 </resources>

@@ -829,4 +829,5 @@
     <string name="keep_live_video_in_background_summary">Iškart parodo vaizdą, kai grįžtate į gyvą transliaciją. Naudoja daugiau duomenų ir baterijos, niekada neveikia matuojamuose tinkluose</string>
     <string name="feed_background_update_interval_title">Atnaujinti kanalą fone</string>
     <string name="feed_background_update_interval_summary">Kaip dažnai įkelti naujus vaizdo įrašus, kai programėlė uždaryta, tik nematuojamuose tinkluose — %s</string>
+    <string name="error_report_public_notice">Ataskaita bus nukopijuota ir atsidarys GitHub, kur galėsite ją įklijuoti. Ji bus vieša ir taip pat rodo, ką atidarėte, pavyzdžiui, vaizdo įrašo nuorodą.</string>
 </resources>

@@ -640,4 +640,5 @@
     <string name="keep_live_video_in_background_summary">Shfaq pamjen menjëherë kur ktheheni te një transmetim i drejtpërdrejtë. Përdor më shumë të dhëna dhe bateri, asnjëherë aktive në rrjete të limituara</string>
     <string name="feed_background_update_interval_title">Përditëso listën në sfond</string>
     <string name="feed_background_update_interval_summary">Sa shpesh të ngarkohen video të reja kur aplikacioni është i mbyllur, vetëm në rrjete të palimituara — %s</string>
+    <string name="error_report_public_notice">Raporti do të kopjohet dhe do të hapet GitHub, ku mund ta ngjitni. Ai do të jetë publik dhe tregon edhe çfarë po hapnit, për shembull lidhjen e një videoje.</string>
 </resources>

@@ -542,4 +542,5 @@
     <string name="keep_live_video_in_background_summary">لائیو سٹریم پر واپس آتے ہی تصویر دکھاتا ہے۔ زیادہ ڈیٹا اور بیٹری استعمال کرتا ہے، میٹر والے نیٹ ورک پر کبھی فعال نہیں ہوتا</string>
     <string name="feed_background_update_interval_title">پس منظر میں فیڈ اپ ڈیٹ کریں</string>
     <string name="feed_background_update_interval_summary">ایپ بند ہونے پر نئی ویڈیوز کتنی بار لوڈ کی جائیں، صرف بغیر میٹر والے نیٹ ورک پر — %s</string>
+    <string name="error_report_public_notice">رپورٹ کاپی ہو جائے گی اور GitHub کھلے گا، جہاں آپ اسے پیسٹ کر سکتے ہیں۔ یہ عوامی ہوگی اور یہ بھی دکھاتی ہے کہ آپ کیا کھول رہے تھے، مثلاً ویڈیو کا لنک۔</string>
 </resources>

@@ -900,4 +900,5 @@
     <string name="keep_live_video_in_background_summary">يعرض الصورة فورًا عند العودة إلى البث المباشر. يستهلك المزيد من البيانات والبطارية، ولا يعمل أبدًا على الشبكات ذات الاستخدام المحدود</string>
     <string name="feed_background_update_interval_title">تحديث التغذية في الخلفية</string>
     <string name="feed_background_update_interval_summary">عدد مرات تحميل الفيديوهات الجديدة أثناء إغلاق التطبيق، فقط على الشبكات غير المحدودة الاستخدام — %s</string>
+    <string name="error_report_public_notice">سيُنسخ التقرير ويُفتح GitHub حيث يمكنك لصقه. سيكون التقرير علنيًا، ويُظهر أيضًا ما كنت تفتحه، مثل رابط الفيديو.</string>
 </resources>

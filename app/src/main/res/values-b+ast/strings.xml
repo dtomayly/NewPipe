@@ -530,4 +530,5 @@
     <string name="keep_live_video_in_background_summary">Amuesa la imaxe nel intre al volver a un direutu. Usa más datos y batería, nunca s\'activa nes redes midíes</string>
     <string name="feed_background_update_interval_title">Anovar el feed en segundu planu</string>
     <string name="feed_background_update_interval_summary">Cada cuánto se carguen los vídeos nuevos cola aplicación zarrada, namás nes redes ensin midir — %s</string>
+    <string name="error_report_public_notice">L’informe va copiase y va abrise GitHub, onde pues apegalu. Va ser públicu y tamién amuesa lo que tabes abriendo, por exemplu l’enllaz a un videu.</string>
 </resources>

@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">Näitab pilti kohe, kui pöördud otseülekande juurde tagasi. Kasutab rohkem andmemahtu ja akut, pole kunagi kasutusel mahupiiranguga võrkudes</string>
     <string name="feed_background_update_interval_title">Värskenda voogu taustal</string>
     <string name="feed_background_update_interval_summary">Kui sageli laaditakse uusi videoid, kui rakendus on suletud, ainult mahupiiranguta võrkudes — %s</string>
+    <string name="error_report_public_notice">Aruanne kopeeritakse ja avaneb GitHub, kuhu saad selle kleepida. See on avalik ja näitab ka seda, mida sa avasid, näiteks video linki.</string>
 </resources>

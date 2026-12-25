@@ -60,4 +60,5 @@
     <string name="keep_live_video_in_background_summary">Wys die beeld onmiddellik wanneer jy na \'n regstreekse stroom terugkeer. Gebruik meer data en batterykrag, nooit aktief op netwerke met beperkte data nie</string>
     <string name="feed_background_update_interval_title">Werk voer in die agtergrond by</string>
     <string name="feed_background_update_interval_summary">Hoe gereeld nuwe video\'s gelaai word terwyl die app toe is, slegs op netwerke sonder databeperking — %s</string>
+    <string name="error_report_public_notice">Die verslag word gekopieer en GitHub maak oop, waar jy dit kan plak. Dit sal openbaar wees en wys ook wat jy probeer oopmaak het, byvoorbeeld die skakel na ’n video.</string>
 </resources>

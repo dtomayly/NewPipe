@@ -100,4 +100,5 @@
     <string name="keep_live_video_in_background_summary">লাইভষ্ট্ৰীমলৈ উভতি আহিলে ছবি তৎক্ষণাৎ দেখুৱায়। অধিক ডাটা আৰু বেটাৰী ব্যৱহাৰ কৰে, মিটাৰযুক্ত নেটৱৰ্কত কেতিয়াও সক্ৰিয় নহয়</string>
     <string name="feed_background_update_interval_title">নেপথ্যত ফিড আপডেট কৰক</string>
     <string name="feed_background_update_interval_summary">এপ বন্ধ থাকোঁতে নতুন ভিডিঅ\' কিমান সঘনাই ল\'ড কৰা হ\'ব, কেৱল মিটাৰবিহীন নেটৱৰ্কত — %s</string>
+    <string name="error_report_public_notice">প্ৰতিবেদনখন কপি কৰা হ’ব আৰু GitHub খোল খাব, তাত আপুনি ইয়াক পেষ্ট কৰিব পাৰিব। এইখন ৰাজহুৱা হ’ব আৰু আপুনি কি খুলি আছিল সেয়াও দেখুৱাব, যেনে ভিডিঅ’ৰ লিংক।</string>
 </resources>

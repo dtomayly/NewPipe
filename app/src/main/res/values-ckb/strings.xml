@@ -658,4 +658,5 @@
     <string name="keep_live_video_in_background_summary">یەکسەر وێنەکە پیشان دەدات کاتێک دەگەڕێیتەوە بۆ پەخشی ڕاستەوخۆ. داتا و پاتری زیاتر بەکاردەهێنێت، هەرگیز لەسەر تۆڕی سنووردار کار ناکات</string>
     <string name="feed_background_update_interval_title">نوێکردنەوەی فیید لە پاشبنەما</string>
     <string name="feed_background_update_interval_summary">چەند جار ڤیدیۆی نوێ باربکرێت کاتێک ئەپەکە داخراوە، تەنها لەسەر تۆڕی بێ سنوور — %s</string>
+    <string name="error_report_public_notice">ڕاپۆرتەکە لەبەردەگیرێتەوە و GitHub دەکرێتەوە، لەوێ دەتوانیت بیلکێنیت. ڕاپۆرتەکە گشتی دەبێت و ئەوەش پیشان دەدات کە چیت دەکردەوە، بۆ نموونە بەستەری ڤیدیۆیەک.</string>
 </resources>

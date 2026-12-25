@@ -807,4 +807,5 @@
     <string name="keep_live_video_in_background_summary">Irudia berehala erakusten du zuzeneko emanaldi batera itzultzean. Datu eta bateria gehiago erabiltzen ditu, ez da inoiz aktibatzen sare neurtuetan</string>
     <string name="feed_background_update_interval_title">Eguneratu jarioa atzeko planoan</string>
     <string name="feed_background_update_interval_summary">Zenbatean behin kargatu bideo berriak aplikazioa itxita dagoenean, neurtu gabeko sareetan soilik — %s</string>
+    <string name="error_report_public_notice">Txostena kopiatu eta GitHub irekiko da, han itsats dezakezu. Publikoa izango da, eta irekitzen ari zinena ere erakusten du, adibidez bideo baten esteka.</string>
 </resources>

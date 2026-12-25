@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">Canlı akışa döndüğünüzde görüntüyü anında gösterir. Daha çok veri ve pil kullanır, kotalı bağlantılarda asla etkin olmaz</string>
     <string name="feed_background_update_interval_title">Beslemeyi arka planda güncelle</string>
     <string name="feed_background_update_interval_summary">Uygulama kapalıyken yeni videoların ne sıklıkta yükleneceği, yalnızca kotasız bağlantılarda — %s</string>
+    <string name="error_report_public_notice">Rapor kopyalanacak ve yapıştırabileceğiniz GitHub açılacak. Rapor herkese açık olacak ve ne açtığınızı da gösterecek, örneğin bir videonun bağlantısını.</string>
 </resources>

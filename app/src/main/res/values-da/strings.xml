@@ -800,4 +800,5 @@
     <string name="keep_live_video_in_background_summary">Viser billedet med det samme, når du vender tilbage til en livestream. Bruger mere data og batteri, er aldrig aktiv på forbrugsafregnede netværk</string>
     <string name="feed_background_update_interval_title">Opdater feed i baggrunden</string>
     <string name="feed_background_update_interval_summary">Hvor ofte nye videoer skal indlæses, mens appen er lukket, kun på netværk uden forbrugsafregning — %s</string>
+    <string name="error_report_public_notice">Rapporten kopieres, og GitHub åbnes, hvor du kan indsætte den. Den bliver offentlig og viser også, hvad du var ved at åbne, for eksempel linket til en video.</string>
 </resources>

@@ -866,4 +866,5 @@
     <string name="keep_live_video_in_background_summary">Po návrate k živému prenosu okamžite zobrazí obraz. Spotrebuje viac dát a batérie, nikdy nie je aktívne na meraných sieťach</string>
     <string name="feed_background_update_interval_title">Aktualizovať zdroj na pozadí</string>
     <string name="feed_background_update_interval_summary">Ako často načítavať nové videá, keď je aplikácia zatvorená, iba na nemeraných sieťach — %s</string>
+    <string name="error_report_public_notice">Hlásenie sa skopíruje a otvorí sa GitHub, kam ho môžete vložiť. Bude verejné a ukazuje aj to, čo ste otvárali, napríklad odkaz na video.</string>
 </resources>

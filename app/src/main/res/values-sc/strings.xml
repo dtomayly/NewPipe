@@ -793,4 +793,5 @@
     <string name="keep_live_video_in_background_summary">Mustrat s\'immàgine deretu cando torras a unu flussu in direta. Impreat prus datos e bateria, mai ativu cun sas connessiones a consumu</string>
     <string name="feed_background_update_interval_title">Agiorna sa fonte de cuntenutos in s\'isfundu</string>
     <string name="feed_background_update_interval_summary">Cada cantu carrigare sos vìdeos noos cando s\'aplicatzione est serrada, isceti cun sas connessiones chene consumu — %s</string>
+    <string name="error_report_public_notice">S’informe at a èssere copiadu e s’at a abèrrere GitHub, in ue lu podes incollare. At a èssere pùblicu e mustrat fintzas su chi fias aberende, pro esempru su ligàmene a unu vìdeu.</string>
 </resources>

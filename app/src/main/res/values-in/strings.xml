@@ -815,4 +815,5 @@
     <string name="keep_live_video_in_background_summary">Langsung menampilkan gambar saat Anda kembali ke siaran langsung. Menggunakan lebih banyak data dan baterai, tidak pernah aktif pada jaringan terbatas</string>
     <string name="feed_background_update_interval_title">Perbarui langganan di latar belakang</string>
     <string name="feed_background_update_interval_summary">Seberapa sering memuat video baru saat aplikasi ditutup, hanya pada jaringan tak terbatas — %s</string>
+    <string name="error_report_public_notice">Laporan akan disalin dan GitHub akan terbuka, tempat Anda dapat menempelkannya. Laporan ini bersifat publik dan juga menunjukkan apa yang sedang Anda buka, misalnya tautan ke video.</string>
 </resources>

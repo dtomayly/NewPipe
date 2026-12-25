@@ -841,4 +841,5 @@
     <string name="keep_live_video_in_background_summary">Одмах приказује слику када се вратите на ток уживо. Троши више података и батерије, никада није активно на мрежама с ограничењем</string>
     <string name="feed_background_update_interval_title">Освежавај фид у позадини</string>
     <string name="feed_background_update_interval_summary">Колико често учитавати нове видео снимке док је апликација затворена, само на мрежама без ограничења — %s</string>
+    <string name="error_report_public_notice">Извештај ће бити копиран и отвориће се GitHub, где га можете налепити. Биће јаван и показује и шта сте отварали, на пример линк до видео-снимка.</string>
 </resources>

@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">लाइवस्ट्रीम पर वापस आते ही तस्वीर दिखाता है। ज़्यादा डेटा और बैटरी इस्तेमाल करता है, मीटर्ड नेटवर्क पर कभी सक्रिय नहीं होता</string>
     <string name="feed_background_update_interval_title">बैकग्राउंड में फ़ीड अपडेट करें</string>
     <string name="feed_background_update_interval_summary">ऐप बंद होने पर नए वीडियो कितनी बार लोड किए जाएँ, सिर्फ़ अनमीटर्ड नेटवर्क पर — %s</string>
+    <string name="error_report_public_notice">रिपोर्ट कॉपी हो जाएगी और GitHub खुलेगा, जहाँ आप इसे पेस्ट कर सकते हैं। यह सार्वजनिक होगी और यह भी दिखाती है कि आप क्या खोल रहे थे, जैसे वीडियो का लिंक।</string>
 </resources>

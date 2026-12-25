@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">Visar bilden direkt när du återvänder till en livesändning. Använder mer data och batteri, är aldrig aktivt i nätverk med datamätning</string>
     <string name="feed_background_update_interval_title">Uppdatera flödet i bakgrunden</string>
     <string name="feed_background_update_interval_summary">Hur ofta nya videor ska läsas in medan appen är stängd, endast i nätverk utan datamätning — %s</string>
+    <string name="error_report_public_notice">Rapporten kopieras och GitHub öppnas, där du kan klistra in den. Den blir offentlig och visar också vad du höll på att öppna, till exempel länken till en video.</string>
 </resources>

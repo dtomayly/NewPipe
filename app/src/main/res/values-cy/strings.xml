@@ -4,4 +4,5 @@
     <string name="keep_live_video_in_background_summary">Yn dangos y llun ar unwaith pan fyddwch yn dychwelyd i ffrwd fyw. Yn defnyddio mwy o ddata a batri, byth yn weithredol ar rwydweithiau â mesurydd</string>
     <string name="feed_background_update_interval_title">Diweddaru\'r ffrwd yn y cefndir</string>
     <string name="feed_background_update_interval_summary">Pa mor aml i lwytho fideos newydd tra bod yr ap ar gau, dim ond ar rwydweithiau heb fesurydd — %s</string>
+    <string name="error_report_public_notice">Caiff yr adroddiad ei gopïo a bydd GitHub yn agor, lle gallwch ei ludo. Bydd yn gyhoeddus ac mae hefyd yn dangos beth oeddech chi’n ei agor, er enghraifft y ddolen i fideo.</string>
 </resources>

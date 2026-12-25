@@ -545,4 +545,5 @@
     <string name="keep_live_video_in_background_summary">Gava tu vegerî weşana zindî, dîmenê yekser nîşan dide. Zêdetir dane û pîlê bi kar tîne, li ser torên pîvandî qet ne çalak e</string>
     <string name="feed_background_update_interval_title">Xwediyê di paşayê de nû bike</string>
     <string name="feed_background_update_interval_summary">Dema sepan girtî be, vîdyoyên nû çend caran bên barkirin, tenê li ser torên nepîvandî — %s</string>
+    <string name="error_report_public_notice">Rapor dê were kopîkirin û GitHub dê vebe, tu dikarî li wir pê ve bikî. Ew dê ji her kesî re vekirî be û nîşan dide ka te çi vedikir jî, mînak girêdana vîdyoyekê.</string>
 </resources>

@@ -829,4 +829,5 @@
     <string name="keep_live_video_in_background_summary">Εμφανίζει αμέσως την εικόνα όταν επιστρέφετε σε μια ζωντανή ροή. Καταναλώνει περισσότερα δεδομένα και μπαταρία, δεν ενεργοποιείται ποτέ σε δίκτυα με ογκοχρέωση</string>
     <string name="feed_background_update_interval_title">Ενημέρωση ροής στο παρασκήνιο</string>
     <string name="feed_background_update_interval_summary">Πόσο συχνά θα φορτώνονται νέα βίντεο όσο η εφαρμογή είναι κλειστή, μόνο σε δίκτυα χωρίς ογκοχρέωση — %s</string>
+    <string name="error_report_public_notice">Η αναφορά θα αντιγραφεί και θα ανοίξει το GitHub, όπου μπορείτε να την επικολλήσετε. Θα είναι δημόσια και δείχνει επίσης τι ανοίγατε, για παράδειγμα τον σύνδεσμο ενός βίντεο.</string>
 </resources>

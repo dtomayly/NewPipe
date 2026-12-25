@@ -314,4 +314,5 @@
     <string name="keep_live_video_in_background_summary">লাইভ স্ট্রিমে ফিরে এলে সঙ্গে সঙ্গে ছবি দেখায়। বেশি ডেটা ও ব্যাটারি ব্যবহার করে, পরিমাপকৃত নেটওয়ার্কে কখনও সক্রিয় হয় না</string>
     <string name="feed_background_update_interval_title">ব্যাকগ্রাউন্ডে ফিড আপডেট করুন</string>
     <string name="feed_background_update_interval_summary">অ্যাপ বন্ধ থাকা অবস্থায় কত ঘন ঘন নতুন ভিডিও লোড হবে, শুধু অপরিমাপকৃত নেটওয়ার্কে — %s</string>
+    <string name="error_report_public_notice">প্রতিবেদনটি কপি হবে এবং GitHub খুলবে, সেখানে আপনি এটি পেস্ট করতে পারবেন। এটি সবার জন্য উন্মুক্ত থাকবে এবং আপনি কী খুলছিলেন তাও দেখাবে, যেমন ভিডিওর লিংক।</string>
 </resources>

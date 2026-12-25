@@ -72,4 +72,5 @@
     <string name="keep_live_video_in_background_summary">Langsung nuduhake gambar nalika sampeyan bali menyang siaran langsung. Nggunakake data lan baterei luwih akeh, ora tau aktif ing jaringan winates</string>
     <string name="feed_background_update_interval_title">Anyari feed ing latar mburi</string>
     <string name="feed_background_update_interval_summary">Sepira kerepe ngemot video anyar nalika aplikasi ditutup, mung ing jaringan tanpa wates — %s</string>
+    <string name="error_report_public_notice">Laporan bakal disalin lan GitHub bakal dibukak, ing kana sampeyan bisa nèmpèlaké. Laporan iki umum lan uga nuduhaké apa sing lagi sampeyan bukak, contoné tautan video.</string>
 </resources>

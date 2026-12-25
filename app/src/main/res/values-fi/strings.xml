@@ -769,4 +769,5 @@
     <string name="keep_live_video_in_background_summary">Näyttää kuvan heti, kun palaat livestreamiin. Kuluttaa enemmän dataa ja akkua, ei koskaan käytössä, kun yhteys on käytön mukaan laskutettava</string>
     <string name="feed_background_update_interval_title">Päivitä syöte taustalla</string>
     <string name="feed_background_update_interval_summary">Kuinka usein uudet videot ladataan sovelluksen ollessa suljettuna, vain rajoittamattomissa verkoissa — %s</string>
+    <string name="error_report_public_notice">Raportti kopioidaan ja GitHub avautuu, jonne voit liittää sen. Raportti on julkinen ja näyttää myös, mitä olit avaamassa, esimerkiksi videon linkin.</string>
 </resources>

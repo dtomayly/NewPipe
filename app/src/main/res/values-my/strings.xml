@@ -25,4 +25,5 @@
     <string name="keep_live_video_in_background_summary">တိုက်ရိုက်လွှင့်မှုသို့ ပြန်လာသည့်အခါ ရုပ်ပုံကို ချက်ချင်းပြသည်။ ဒေတာနှင့် ဘက်ထရီ ပိုသုံးပြီး အကန့်အသတ်ရှိသော ကွန်ရက်များတွင် ဘယ်တော့မျှ အလုပ်မလုပ်ပါ</string>
     <string name="feed_background_update_interval_title">ဖိဒ်ကို နောက်ခံတွင် အပ်ဒိတ်လုပ်ရန်</string>
     <string name="feed_background_update_interval_summary">အက်ပ်ပိတ်ထားစဉ် ဗီဒီယိုအသစ်များကို မည်မျှမကြာခဏ ဖွင့်တင်မည်၊ အကန့်အသတ်မရှိသော ကွန်ရက်များတွင်သာ — %s</string>
+    <string name="error_report_public_notice">အစီရင်ခံစာကို ကူးယူပြီး GitHub ပွင့်လာမည်၊ ထိုနေရာတွင် ကူးထည့်နိုင်သည်။ ၎င်းကို လူတိုင်းမြင်နိုင်ပြီး သင်ဖွင့်နေခဲ့သည့်အရာကိုလည်း ပြသည်၊ ဥပမာ ဗီဒီယိုလင့်ခ်။</string>
 </resources>

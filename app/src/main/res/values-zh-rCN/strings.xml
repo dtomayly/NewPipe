@@ -815,4 +815,5 @@
     <string name="keep_live_video_in_background_summary">返回直播时立即显示画面。会消耗更多流量和电量，在按流量计费网络上绝不启用</string>
     <string name="feed_background_update_interval_title">后台更新订阅源</string>
     <string name="feed_background_update_interval_summary">应用关闭时加载新视频的频率，仅限不按流量计费的网络 — %s</string>
+    <string name="error_report_public_notice">报告将被复制，并打开 GitHub，您可以在那里粘贴。报告是公开的，其中也包含您当时打开的内容，例如视频链接。</string>
 </resources>

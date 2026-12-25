@@ -866,4 +866,5 @@
     <string name="keep_live_video_in_background_summary">Адразу паказвае відарыс пры вяртанні да трансляцыі. Спажывае больш трафіку і зараду, ніколі не працуе ў сетках з тарыфікацыяй</string>
     <string name="feed_background_update_interval_title">Абнаўляць стужку ў фонавым рэжыме</string>
     <string name="feed_background_update_interval_summary">Як часта загружаць новыя відэа, пакуль праграма закрыта, толькі ў сетках без тарыфікацыі — %s</string>
+    <string name="error_report_public_notice">Справаздача будзе скапіявана, і адкрыецца GitHub, дзе яе можна ўставіць. Яна будзе агульнадаступнай і таксама пакажа, што вы адкрывалі, напрыклад спасылку на відэа.</string>
 </resources>

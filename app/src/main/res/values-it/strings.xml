@@ -849,4 +849,5 @@
     <string name="keep_live_video_in_background_summary">Mostra subito l\'immagine quando torni a una trasmissione in diretta. Usa più dati e batteria, mai attivo con connessioni a consumo</string>
     <string name="feed_background_update_interval_title">Aggiorna feed in sottofondo</string>
     <string name="feed_background_update_interval_summary">Ogni quanto caricare i nuovi video quando l\'app è chiusa, solo con connessioni non a consumo — %s</string>
+    <string name="error_report_public_notice">Il rapporto verrà copiato e si aprirà GitHub, dove potrai incollarlo. Sarà pubblico e mostra anche cosa stavi aprendo, per esempio il link a un video.</string>
 </resources>

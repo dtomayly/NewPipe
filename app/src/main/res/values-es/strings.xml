@@ -852,4 +852,5 @@
     <string name="keep_live_video_in_background_summary">Muestra la imagen al instante al volver a una transmisión en directo. Consume más datos y batería, nunca se activa en redes medidas</string>
     <string name="feed_background_update_interval_title">Actualizar el contenido en segundo plano</string>
     <string name="feed_background_update_interval_summary">Con qué frecuencia cargar vídeos nuevos con la aplicación cerrada, solo en redes no medidas — %s</string>
+    <string name="error_report_public_notice">El informe se copiará y se abrirá GitHub, donde podrás pegarlo. Será público y también muestra lo que estabas abriendo, por ejemplo el enlace a un vídeo.</string>
 </resources>

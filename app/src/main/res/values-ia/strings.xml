@@ -255,4 +255,5 @@
     <string name="keep_live_video_in_background_summary">Monstra le imagine immediatemente quando tu retorna a un transmission in directo. Usa plus de datos e batteria, nunquam active sur retes limitate</string>
     <string name="feed_background_update_interval_title">Actualisar le fluxo in fundo</string>
     <string name="feed_background_update_interval_summary">Con qual frequentia cargar nove videos quando le application es claudite, solmente sur retes non limitate — %s</string>
+    <string name="error_report_public_notice">Le reporto essera copiate e GitHub se aperira, ubi tu pote collar lo. Illo essera public e monstra etiam lo que tu aperiva, per exemplo le ligamine a un video.</string>
 </resources>

@@ -282,4 +282,5 @@
     <string name="keep_live_video_in_background_summary">Անմիջապես ցույց է տալիս պատկերը, երբ վերադառնում եք ուղիղ հեռարձակմանը։ Ավելի շատ տվյալներ և մարտկոց է ծախսում, երբեք ակտիվ չէ սահմանափակ ցանցերում</string>
     <string name="feed_background_update_interval_title">Թարմացնել լրահոսը ֆոնում</string>
     <string name="feed_background_update_interval_summary">Որքան հաճախ բեռնել նոր տեսանյութերը, երբ հավելվածը փակ է, միայն անսահմանափակ ցանցերում — %s</string>
+    <string name="error_report_public_notice">Զեկույցը կպատճենվի, և կբացվի GitHub-ը, որտեղ կարող եք տեղադրել այն։ Այն հրապարակային կլինի և ցույց է տալիս նաև, թե ինչ էիք բացում, օրինակ՝ տեսանյութի հղումը։</string>
 </resources>

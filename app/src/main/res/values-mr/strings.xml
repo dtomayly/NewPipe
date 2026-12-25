@@ -240,4 +240,5 @@
     <string name="keep_live_video_in_background_summary">लाइव्हस्ट्रीमवर परत आल्यावर चित्र लगेच दाखवते. अधिक डेटा आणि बॅटरी वापरते, मीटर असलेल्या नेटवर्कवर कधीही सक्रिय नसते</string>
     <string name="feed_background_update_interval_title">पार्श्वभूमीत फीड अपडेट करा</string>
     <string name="feed_background_update_interval_summary">अ‍ॅप बंद असताना नवीन व्हिडिओ किती वेळा लोड करायचे, फक्त मीटर नसलेल्या नेटवर्कवर — %s</string>
+    <string name="error_report_public_notice">अहवाल कॉपी होईल आणि GitHub उघडेल, तिथे तुम्ही तो पेस्ट करू शकता. तो सार्वजनिक असेल आणि तुम्ही काय उघडत होता तेही दाखवतो, उदाहरणार्थ व्हिडिओची लिंक.</string>
 </resources>

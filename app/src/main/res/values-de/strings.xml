@@ -832,4 +832,5 @@
     <string name="keep_live_video_in_background_summary">Zeigt das Bild sofort an, wenn du zu einem Livestream zurückkehrst. Verbraucht mehr Daten und Akku, nie aktiv bei kostenpflichtigen Netzwerken</string>
     <string name="feed_background_update_interval_title">Feed im Hintergrund aktualisieren</string>
     <string name="feed_background_update_interval_summary">Wie oft neue Videos geladen werden, während die App geschlossen ist, nur bei Netzwerken ohne Datenbegrenzung — %s</string>
+    <string name="error_report_public_notice">Der Bericht wird kopiert und GitHub geöffnet, wo du ihn einfügen kannst. Er ist öffentlich und zeigt auch, was du gerade geöffnet hast, zum Beispiel den Link zu einem Video.</string>
 </resources>

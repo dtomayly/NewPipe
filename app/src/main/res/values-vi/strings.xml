@@ -803,4 +803,5 @@
     <string name="keep_live_video_in_background_summary">Hiển thị hình ảnh ngay khi bạn quay lại luồng trực tiếp. Tốn thêm dữ liệu và pin, không bao giờ hoạt động trên mạng có giới hạn dữ liệu</string>
     <string name="feed_background_update_interval_title">Cập nhật nguồn cấp dữ liệu trong nền</string>
     <string name="feed_background_update_interval_summary">Tần suất tải video mới khi ứng dụng đã đóng, chỉ trên mạng không giới hạn dữ liệu — %s</string>
+    <string name="error_report_public_notice">Báo cáo sẽ được sao chép và GitHub sẽ mở ra để bạn dán vào. Báo cáo sẽ được công khai và cũng cho thấy bạn đang mở gì, ví dụ như liên kết đến một video.</string>
 </resources>

@@ -815,4 +815,5 @@
     <string name="keep_live_video_in_background_summary">ライブ配信に戻ったときにすぐ映像を表示します。データ通信量とバッテリーの消費が増えます。従量制ネットワークでは動作しません</string>
     <string name="feed_background_update_interval_title">バックグラウンドでフィードを更新</string>
     <string name="feed_background_update_interval_summary">アプリを閉じている間に新しい動画を読み込む頻度（定額制ネットワークのみ） — %s</string>
+    <string name="error_report_public_notice">レポートがコピーされ、GitHub が開くので、そこに貼り付けてください。レポートは公開され、動画のリンクなど、開こうとしていた内容も含まれます。</string>
 </resources>

@@ -156,4 +156,5 @@
     <string name="keep_live_video_in_background_summary">Viser biletet med ein gong når du kjem tilbake til ei direktesending. Brukar meir data og batteri, aldri aktiv på nett med datagrense</string>
     <string name="feed_background_update_interval_title">Oppdater straumen i bakgrunnen</string>
     <string name="feed_background_update_interval_summary">Kor ofte nye videoar skal lastast inn medan appen er lukka, berre på nett utan datagrense — %s</string>
+    <string name="error_report_public_notice">Rapporten blir kopiert, og GitHub blir opna, der du kan lime han inn. Han blir offentleg og viser òg kva du heldt på å opne, til dømes lenkja til ein video.</string>
 </resources>
