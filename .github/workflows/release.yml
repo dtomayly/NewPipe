@@ -1,8 +1,8 @@
 name: Release APK
 
 # Builds a signed APK and publishes it on the releases page.
-# Start it from the Actions tab, or push a tag named like the version (e.g. v100.29.3).
-# The version is set in buildSrc/src/main/kotlin/ProjectConfig.kt.
+# Starts by itself when a new version in buildSrc/src/main/kotlin/ProjectConfig.kt is pushed to dev.
+# Can also be started from the Actions tab, or by pushing a tag named like the version (v100.29.3).
 #
 # Needs the repository secret SIGNING_KEYSTORE_BASE64: the base64 of the debug.keystore of the
 # computer used for local builds. Android only installs updates signed with the same key.
@@ -10,8 +10,12 @@ name: Release APK
 on:
   workflow_dispatch:
   push:
+    branches:
+      - dev
     tags:
       - 'v*'
+    paths: # not used for tags
+      - 'buildSrc/src/main/kotlin/ProjectConfig.kt'
 
 concurrency:
   group: release
@@ -48,6 +52,11 @@ jobs:
             exit 1
           fi
           if gh release view "$tag" > /dev/null 2>&1; then
+            if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF_TYPE" = "branch" ]; then
+              # something else in ProjectConfig.kt was changed, the steps below are skipped
+              echo "::notice::Release $tag already exists, nothing to do"
+              exit 0
+            fi
             echo "::error::Release $tag already exists, increase the version in ProjectConfig.kt first"
             exit 1
           fi
@@ -55,8 +64,10 @@ jobs:
           echo "TAG=$tag" >> "$GITHUB_ENV"
 
       - uses: gradle/actions/wrapper-validation@v6
+        if: env.TAG != ''
 
       - uses: actions/setup-java@v5
+        if: env.TAG != ''
         with:
           distribution: 'temurin'
           java-version: '21'
@@ -64,11 +75,13 @@ jobs:
 
       # The application id is org.schabi.newpipe.dtomayly
       - name: Run unit tests and build release APK
+        if: env.TAG != ''
         run: >-
           ./gradlew :app:testDebugUnitTest :app:assembleRelease --stacktrace
           -DskipFormatKtlint -DpackageSuffix=.dtomayly "-DappName=NewPipe Pro"
 
       - name: Sign APK
+        if: env.TAG != ''
         env:
           KEYSTORE_BASE64: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
         run: |
@@ -84,6 +97,7 @@ jobs:
           "$apksigner" verify --print-certs "NewPipe_Pro_v$VERSION.apk" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Create release
+        if: env.TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
