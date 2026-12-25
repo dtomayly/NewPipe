@@ -310,4 +310,8 @@
     <string name="no">না</string>
     <string name="search_with_service_name">সার্চ %1$s</string>
     <string name="search_with_service_name_and_filter">খুঁজুন %1$s (%2$s)</string>
+    <string name="keep_live_video_in_background_title">লাইভ স্ট্রিমের ভিডিও ব্যাকগ্রাউন্ডে প্রস্তুত রাখুন</string>
+    <string name="keep_live_video_in_background_summary">লাইভ স্ট্রিমে ফিরে এলে সঙ্গে সঙ্গে ছবি দেখায়। বেশি ডেটা ও ব্যাটারি ব্যবহার করে, পরিমাপকৃত নেটওয়ার্কে কখনও সক্রিয় হয় না</string>
+    <string name="feed_background_update_interval_title">ব্যাকগ্রাউন্ডে ফিড আপডেট করুন</string>
+    <string name="feed_background_update_interval_summary">অ্যাপ বন্ধ থাকা অবস্থায় কত ঘন ঘন নতুন ভিডিও লোড হবে, শুধু অপরিমাপকৃত নেটওয়ার্কে — %s</string>
 </resources>

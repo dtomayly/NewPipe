@@ -828,4 +828,8 @@
     <string name="channel_tab_podcasts">ਪੌਡਕਾਸਟ</string>
     <string name="channel_tab_courses">ਪਾਠਕ੍ਰਮ</string>
     <string name="kao_dialog_warning">ਗੂਗਲ ਨੇ ਐਂਡਰਾਇਡ ਡਿਵੈਲਪਰਾਂ ਲਈ ਤਸਦੀਕ (verification) ਦੀ ਇੱਕ ਨਵੀਂ ਲੋੜ ਲਾਗੂ ਕਰਨੀ ਸ਼ੁਰੂ ਕਰ ਦਿੱਤੀ ਹੈ, ਜਿਸ ਕਾਰਨ ਬ੍ਰਾਜ਼ੀਲ, ਇੰਡੋਨੇਸ਼ੀਆ, ਸਿੰਗਾਪੁਰ ਅਤੇ ਥਾਈਲੈਂਡ ਵਿੱਚ \'NewPipe\' ਨੂੰ ਇੰਸਟਾਲ ਕਰਨਾ ਔਖਾ ਹੋ ਗਿਆ ਹੈ। 2027 ਤੱਕ ਇਸਨੂੰ ਵਿਸ਼ਵ ਪੱਧਰ \'ਤੇ ਲਾਗੂ ਕਰਨ ਦੀ ਯੋਜਨਾ ਹੈ।\n\nਜੇਕਰ ਇਹਨਾਂ ਲੋੜਾਂ ਵਿੱਚ ਕੋਈ ਬਦਲਾਅ ਨਹੀਂ ਕੀਤਾ ਜਾਂਦਾ, ਤਾਂ ਨੇੜਲੇ ਭਵਿੱਖ ਵਿੱਚ ਪ੍ਰਮਾਣਿਤ (certified) ਐਂਡਰਾਇਡ ਡਿਵਾਈਸਾਂ \'ਤੇ \'NewPipe\' ਨੂੰ ਇੰਸਟਾਲ ਕਰਨਾ ਹੋਰ ਵੀ ਮੁਸ਼ਕਲ, ਜਾਂ ਇੱਥੋਂ ਤੱਕ ਕਿ ਅਸੰਭਵ ਵੀ ਹੋ ਸਕਦਾ ਹੈ।</string>
+    <string name="keep_live_video_in_background_title">ਲਾਈਵ ਸਟ੍ਰੀਮ ਦੀ ਵੀਡੀਓ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਤਿਆਰ ਰੱਖੋ</string>
+    <string name="keep_live_video_in_background_summary">ਲਾਈਵ ਸਟ੍ਰੀਮ \'ਤੇ ਵਾਪਸ ਆਉਂਦੇ ਹੀ ਤਸਵੀਰ ਦਿਖਾਉਂਦਾ ਹੈ। ਵੱਧ ਡਾਟਾ ਅਤੇ ਬੈਟਰੀ ਵਰਤਦਾ ਹੈ, ਮੀਟਰ ਕੀਤੇ ਨੈੱਟਵਰਕ \'ਤੇ ਕਦੇ ਸਰਗਰਮ ਨਹੀਂ ਹੁੰਦਾ</string>
+    <string name="feed_background_update_interval_title">ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਫ਼ੀਡ ਅੱਪਡੇਟ ਕਰੋ</string>
+    <string name="feed_background_update_interval_summary">ਐਪ ਬੰਦ ਹੋਣ \'ਤੇ ਨਵੀਆਂ ਵੀਡੀਓ ਕਿੰਨੀ ਵਾਰ ਲੋਡ ਕਰਨੀਆਂ ਹਨ, ਸਿਰਫ਼ ਬਿਨਾਂ ਮੀਟਰ ਵਾਲੇ ਨੈੱਟਵਰਕ \'ਤੇ — %s</string>
 </resources>

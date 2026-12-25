@@ -596,4 +596,8 @@
     <string name="remove_watched_popup_warning">Filmetoj kiuj spektiĝis antaŭ aŭ post sia aldoniĝo al la ludlisto foriĝus.. \nĈu vi certas? Ĉi tio nemalfareblus!</string>
     <string name="reset_settings_summary">Restarigi implicitajn agordojn</string>
     <string name="remove_watched_popup_partially_watched_streams">Jes, kaj ankaŭ parte spektitajn filmetojn</string>
+    <string name="keep_live_video_in_background_title">Teni videon de tujelsendo preta fone</string>
+    <string name="keep_live_video_in_background_summary">Tuj montras la bildon, kiam vi revenas al tujelsendo. Uzas pli da datumoj kaj baterio, neniam aktiva ĉe limigitaj retoj</string>
+    <string name="feed_background_update_interval_title">Ĝisdatigi abonfluon fone</string>
+    <string name="feed_background_update_interval_summary">Kiom ofte ŝargi novajn videojn dum la aplikaĵo estas fermita, nur ĉe nelimigitaj retoj — %s</string>
 </resources>

@@ -837,4 +837,8 @@
     <string name="import_subscriptions_summary">Увези претплате из претходне датотеке .json</string>
     <string name="export_subscriptions_summary">Извези своје претплате у датотеку .json</string>
     <string name="import_from_previous_export">Увези из претходног извоза</string>
+    <string name="keep_live_video_in_background_title">Држи видео тока уживо спремним у позадини</string>
+    <string name="keep_live_video_in_background_summary">Одмах приказује слику када се вратите на ток уживо. Троши више података и батерије, никада није активно на мрежама с ограничењем</string>
+    <string name="feed_background_update_interval_title">Освежавај фид у позадини</string>
+    <string name="feed_background_update_interval_summary">Колико често учитавати нове видео снимке док је апликација затворена, само на мрежама без ограничења — %s</string>
 </resources>

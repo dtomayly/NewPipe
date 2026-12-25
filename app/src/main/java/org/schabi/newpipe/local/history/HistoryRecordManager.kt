@@ -219,13 +219,36 @@ class HistoryRecordManager(context: Context) {
     // Stream State History
     // ///////////////////////////////////////////////////////
 
-    fun loadStreamState(queueItem: PlayQueueItem): Maybe<StreamStateEntity> {
-        return queueItem.stream
-            .map { info -> streamTable.upsert(StreamEntity(info)) }
-            .flatMapPublisher { streamId -> streamStateTable.getState(streamId) }
-            .firstElement()
-            .flatMap { list -> if (list.isEmpty()) Maybe.empty() else Maybe.just(list[0]) }
-            .filter { state -> state.isValid(queueItem.duration) }
+    /**
+     * Load the position from which the player should resume a stream. The local database is checked
+     * first, so that a network problem does not make the player forget about the position. The
+     * stream info is fetched only if the url or the duration are not known locally.
+     * @param queueItem the item that is about to be played
+     * @return the position in milliseconds, or empty if playback should start from the beginning
+     */
+    fun loadResumePosition(queueItem: PlayQueueItem): Maybe<Long> {
+        return Maybe
+            .fromCallable {
+                streamTable.getStream(queueItem.serviceId.toLong(), queueItem.url)
+                    .blockingFirst()
+                    .firstOrNull()
+                    // the duration in the queue item is missing for some feeds
+                    ?.let { it.uid to if (it.duration > 0) it.duration else queueItem.duration }
+                    ?.takeIf { (_, duration) -> duration > 0 }
+            }
+            .switchIfEmpty(
+                queueItem.stream.map { info ->
+                    streamTable.upsert(StreamEntity(info)) to info.duration
+                }
+            )
+            .flatMapMaybe { (streamId, duration) ->
+                val state = streamStateTable.getState(streamId).blockingFirst().firstOrNull()
+                if (state?.isResumable(duration) == true) {
+                    Maybe.just(state.progressMillis)
+                } else {
+                    Maybe.empty()
+                }
+            }
             .subscribeOn(Schedulers.io())
     }
 

@@ -592,6 +592,8 @@
     <string name="minimize_on_exit_none_description">None</string>
     <string name="minimize_on_exit_background_description">Minimize to background player</string>
     <string name="minimize_on_exit_popup_description">Minimize to popup player</string>
+    <string name="keep_live_video_in_background_title">Keep livestream video ready in background</string>
+    <string name="keep_live_video_in_background_summary">Shows the picture immediately when you come back to a livestream. Uses more data and battery, never active on metered networks</string>
     <!-- Autoplay behavior -->
     <string name="autoplay_summary">Start playback automatically — %s</string>
     <string name="wifi_only">Only on Wi-Fi</string>
@@ -730,6 +732,8 @@
     <string name="feed_update_threshold_title">Feed update threshold</string>
     <string name="feed_update_threshold_summary">Time after last update before a subscription is considered outdated — %s</string>
     <string name="feed_update_threshold_option_always_update">Always update</string>
+    <string name="feed_background_update_interval_title">Update feed in background</string>
+    <string name="feed_background_update_interval_summary">How often to load new videos while the app is closed, only on unmetered networks — %s</string>
     <string name="feed_load_error">Error loading feed</string>
     <string name="feed_load_error_account_info">Could not load feed for \'%s\'.</string>
     <string name="feed_load_error_terminated">The author\'s account has been terminated.\nNewPipe will not be able to load this feed in the future.\nDo you want to unsubscribe from this channel?</string>

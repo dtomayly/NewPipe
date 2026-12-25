@@ -862,4 +862,8 @@
     <string name="channel_tab_podcasts">Podcasty</string>
     <string name="channel_tab_courses">Kurzy</string>
     <string name="kao_dialog_warning">Společnost Google začala vynucovat nový požadavek ověření vývojářů pro systém Android, který ztěžuje instalaci NewPipe v Brazílii, Indonésii, Singapuru a Thajsku, s globálním vydáním plánovaným na rok 2027.\n\nPokud nebudou požadavky změněny, může v blízké budoucnosti být obtížnější nebo nemožné nainstalovat NewPipe na certifikovaných zařízeních Android.</string>
+    <string name="keep_live_video_in_background_title">Udržovat obraz živého přenosu připravený na pozadí</string>
+    <string name="keep_live_video_in_background_summary">Po návratu k živému přenosu okamžitě zobrazí obraz. Spotřebuje více dat a baterie, nikdy není aktivní v měřených sítích</string>
+    <string name="feed_background_update_interval_title">Aktualizovat novinky na pozadí</string>
+    <string name="feed_background_update_interval_summary">Jak často načítat nová videa, když je aplikace zavřená, pouze v neměřených sítích — %s</string>
 </resources>

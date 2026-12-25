@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The ids are the ones for which TabLayout sets the icon and the text by itself -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@android:id/icon"
+        android:layout_width="56dp"
+        android:layout_height="30dp"
+        android:background="@drawable/tab_highlight"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        tools:src="@drawable/ic_tv" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@android:id/text1"
+        android:layout_width="match_parent"
+        android:layout_height="18dp"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingHorizontal="2dp"
+        android:textColor="@color/tab_color"
+        android:textSize="11sp"
+        app:autoSizeMaxTextSize="11sp"
+        app:autoSizeMinTextSize="8sp"
+        app:autoSizeStepGranularity="0.5sp"
+        app:autoSizeTextType="uniform"
+        tools:text="Subscriptions" />
+</LinearLayout>

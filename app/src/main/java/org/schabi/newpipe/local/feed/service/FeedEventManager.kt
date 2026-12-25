@@ -15,6 +15,15 @@ object FeedEventManager {
         processor.onNext(event)
     }
 
+    /**
+     * Post an event, unless the user is currently being shown the progress of another load.
+     */
+    fun postEventIfNotLoading(event: Event) {
+        if (processor.value !is Event.ProgressEvent) {
+            postEvent(event)
+        }
+    }
+
     fun events(): Flowable<Event> {
         return eventsFlowable.filter { !ignoreUpstream.get() }
     }

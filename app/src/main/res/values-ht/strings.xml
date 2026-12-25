@@ -10,4 +10,8 @@
     <string name="website_encouragement">Vizite sitwèb NewPipe la pou plis enfòmasyon ak nouvèl.</string>
     <string name="privacy_policy_title">Politik Konfidansyalite NewPipe</string>
     <string name="read_privacy_policy">Li politik konfidansyalite a</string>
+    <string name="keep_live_video_in_background_title">Kenbe videyo dirèk la pare nan aryèplan</string>
+    <string name="keep_live_video_in_background_summary">Montre imaj la touswit lè ou retounen sou yon difizyon an dirèk. Itilize plis done ak batri, pa janm aktif sou rezo ki limite</string>
+    <string name="feed_background_update_interval_title">Mete fil la ajou nan aryèplan</string>
+    <string name="feed_background_update_interval_summary">Konbyen fwa pou chaje nouvo videyo pandan aplikasyon an fèmen, sèlman sou rezo ki pa limite — %s</string>
 </resources>

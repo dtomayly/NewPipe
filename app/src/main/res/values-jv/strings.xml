@@ -68,4 +68,8 @@
     <string name="no_player_found">Pamuter ora ditemokke. Pasang VLC?</string>
     <string name="upload_date_text">Diterbitake ing %1$s</string>
     <string name="main_bg_subtitle">Pencet lup kanggo nglekasi</string>
+    <string name="keep_live_video_in_background_title">Siyapna video siaran langsung ing latar mburi</string>
+    <string name="keep_live_video_in_background_summary">Langsung nuduhake gambar nalika sampeyan bali menyang siaran langsung. Nggunakake data lan baterei luwih akeh, ora tau aktif ing jaringan winates</string>
+    <string name="feed_background_update_interval_title">Anyari feed ing latar mburi</string>
+    <string name="feed_background_update_interval_summary">Sepira kerepe ngemot video anyar nalika aplikasi ditutup, mung ing jaringan tanpa wates — %s</string>
 </resources>

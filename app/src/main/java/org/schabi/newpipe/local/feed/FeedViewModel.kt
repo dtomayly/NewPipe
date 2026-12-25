@@ -52,6 +52,13 @@ class FeedViewModel(
         .startWithItem(initialShowFutureItems)
         .distinctUntilChanged()
 
+    /**
+     * The last loaded items, so that they can still be shown while the feed is being refreshed.
+     */
+    @Volatile
+    var lastLoadedState: FeedState.LoadedState? = null
+        private set
+
     private val mutableStateLiveData = MutableLiveData<FeedState>()
     val stateLiveData: LiveData<FeedState> = mutableStateLiveData
 
@@ -79,7 +86,10 @@ class FeedViewModel(
         .subscribeOn(Schedulers.io())
         .observeOn(Schedulers.io())
         .map { (event, showPlayedItems, showPartiallyPlayedItems, showFutureItems, notLoadedCount, oldestUpdate) ->
-            val streamItems = if (event is SuccessResultEvent || event is IdleEvent) {
+            val streamItems = if (event is SuccessResultEvent || event is IdleEvent ||
+                // the feed was opened during a refresh: load the items which are already there
+                (event is ProgressEvent && lastLoadedState == null)
+            ) {
                 feedDatabaseManager
                     .getStreams(groupId, showPlayedItems, showPartiallyPlayedItems, showFutureItems)
                     .blockingGet(arrayListOf())
@@ -91,11 +101,23 @@ class FeedViewModel(
         }
         .observeOn(AndroidSchedulers.mainThread())
         .subscribe { (event, listFromDB, notLoadedCount, oldestUpdate) ->
+            val loadedState = { itemsErrors: List<Throwable> ->
+                FeedState.LoadedState(listFromDB.map { e -> StreamItem(e) }, oldestUpdate, notLoadedCount, itemsErrors)
+                    .also { lastLoadedState = it }
+            }
             mutableStateLiveData.postValue(
                 when (event) {
-                    is IdleEvent -> FeedState.LoadedState(listFromDB.map { e -> StreamItem(e) }, oldestUpdate, notLoadedCount, listOf())
-                    is ProgressEvent -> FeedState.ProgressState(event.currentProgress, event.maxProgress, event.progressMessage)
-                    is SuccessResultEvent -> FeedState.LoadedState(listFromDB.map { e -> StreamItem(e) }, oldestUpdate, notLoadedCount, event.itemsErrors)
+                    is IdleEvent -> loadedState(listOf())
+
+                    is ProgressEvent -> {
+                        if (lastLoadedState == null) {
+                            loadedState(listOf())
+                        }
+                        FeedState.ProgressState(event.currentProgress, event.maxProgress, event.progressMessage)
+                    }
+
+                    is SuccessResultEvent -> loadedState(event.itemsErrors)
+
                     is ErrorResultEvent -> FeedState.ErrorState(event.error)
                 }
             )

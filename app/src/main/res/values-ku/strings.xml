@@ -527,4 +527,8 @@
     <string name="show_description_summary">ناکارای بکە بۆ شاردنەوەی وەسف و زانیارییەکانی ڤیدیۆ</string>
     <string name="show_description_title">پیشاندانی وەسف</string>
     <string name="open_with">کردنەوە بە</string>
+    <string name="keep_live_video_in_background_title">هێشتنەوەی ڤیدیۆی پەخشی ڕاستەوخۆ بە ئامادەیی لە پاشبنەما</string>
+    <string name="keep_live_video_in_background_summary">یەکسەر وێنەکە پیشان دەدات کاتێک دەگەڕێیتەوە بۆ پەخشی ڕاستەوخۆ. داتا و پاتری زیاتر بەکاردەهێنێت، هەرگیز لەسەر هێڵی سنووردار کار ناکات</string>
+    <string name="feed_background_update_interval_title">نوێکردنەوەی دیار لە پاشبنەما</string>
+    <string name="feed_background_update_interval_summary">چەند جار ڤیدیۆی نوێ باربکرێت کاتێک ئەپەکە داخراوە، تەنها لەسەر هێڵی بێ سنوور — %s</string>
 </resources>

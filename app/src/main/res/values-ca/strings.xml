@@ -845,4 +845,8 @@
     <string name="api23_requirement_dialog_message">Malauradament, NewPipe depèn d\'algunes biblioteques que van deixar de ser compatibles amb Android 5.0 i 5.1. Per tant, la propera versió de NewPipe només funcionarà en dispositius amb Android 6 o superior. Llegeix més a la publicació del bloc.</string>
     <string name="channel_tab_podcasts">pòdcasts</string>
     <string name="channel_tab_courses">Cursos</string>
+    <string name="keep_live_video_in_background_title">Mantén a punt en rerefons el vídeo dels directes</string>
+    <string name="keep_live_video_in_background_summary">Mostra la imatge immediatament quan torneu a una retransmissió en directe. Consumeix més dades i bateria, mai no s\'activa en connexions limitades</string>
+    <string name="feed_background_update_interval_title">Actualitza el contingut en rerefons</string>
+    <string name="feed_background_update_interval_summary">Cada quan s\'han de carregar els vídeos nous mentre l\'aplicació és tancada, només en connexions sense límit — %s</string>
 </resources>

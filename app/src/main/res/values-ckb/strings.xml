@@ -654,4 +654,8 @@
     <string name="ignore_hardware_media_buttons_summary">بەسوودە، بۆ نموونە، ئەگەر هێدسێتێک بەکاربهێنیت لەگەڵ دوگمەی فیزیکی شکاو</string>
     <string name="progressive_load_interval_title">قەبارەی نێوان بارکردنی پەخشکردن</string>
     <string name="ignore_hardware_media_buttons_title">دوگمەی ڕووداوەکانی میدیای هاردوێر بەجێبهێڵە</string>
+    <string name="keep_live_video_in_background_title">هێشتنەوەی ڤیدیۆی پەخشی ڕاستەوخۆ بە ئامادەیی لە پاشبنەما</string>
+    <string name="keep_live_video_in_background_summary">یەکسەر وێنەکە پیشان دەدات کاتێک دەگەڕێیتەوە بۆ پەخشی ڕاستەوخۆ. داتا و پاتری زیاتر بەکاردەهێنێت، هەرگیز لەسەر تۆڕی سنووردار کار ناکات</string>
+    <string name="feed_background_update_interval_title">نوێکردنەوەی فیید لە پاشبنەما</string>
+    <string name="feed_background_update_interval_summary">چەند جار ڤیدیۆی نوێ باربکرێت کاتێک ئەپەکە داخراوە، تەنها لەسەر تۆڕی بێ سنوور — %s</string>
 </resources>

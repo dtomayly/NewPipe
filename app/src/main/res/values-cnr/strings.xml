@@ -21,4 +21,8 @@
     <string name="faq">Pogledajte na Website</string>
     <string name="open_in_browser">Otvorite u browser</string>
     <string name="done">Gotovo</string>
+    <string name="keep_live_video_in_background_title">Drži video prenosa uživo spremnim u pozadini</string>
+    <string name="keep_live_video_in_background_summary">Odmah prikazuje sliku kada se vratite na prenos uživo. Troši više podataka i baterije, nikada nije aktivno na mrežama s ograničenjem</string>
+    <string name="feed_background_update_interval_title">Ažuriraj fid u pozadini</string>
+    <string name="feed_background_update_interval_summary">Koliko često učitavati nove video-snimke dok je aplikacija zatvorena, samo na mrežama bez ograničenja — %s</string>
 </resources>

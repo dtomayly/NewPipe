@@ -828,4 +828,8 @@
     <string name="channel_tab_podcasts">Подкасти</string>
     <string name="channel_tab_courses">Курсове</string>
     <string name="kao_dialog_warning">Google започна да прилага ново изискване за проверка от разработчици на Android, което затруднява инсталирането на NewPipe в Бразилия, Индонезия, Сингапур и Тайланд, като глобалното му внедряване е планирано за 2027 г..\n\nОсвен ако изискванията не бъдат променени, инсталирането на NewPipe на сертифицирани Android устройства може да стане по-трудно или невъзможно в близко бъдеще.</string>
+    <string name="keep_live_video_in_background_title">Готово видео на живо във фонов режим</string>
+    <string name="keep_live_video_in_background_summary">Показва картината веднага, когато се върнете към поток на живо. Използва повече данни и батерия, никога не е активно при мрежи с измерване</string>
+    <string name="feed_background_update_interval_title">Актуализиране на емисията във фонов режим</string>
+    <string name="feed_background_update_interval_summary">Колко често да се зареждат нови видеа, докато приложението е затворено, само при мрежи без измерване — %s</string>
 </resources>

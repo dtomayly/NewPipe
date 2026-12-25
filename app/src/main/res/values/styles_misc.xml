@@ -16,7 +16,7 @@
         <item name="colorAccent">@color/light_settings_accent_color</item>
 
         <item name="actionColor">@color/white</item>
-        <item name="nnf_toolbarTheme">@style/ToolbarTheme</item>
+        <item name="nnf_toolbarTheme">@style/FilePickerToolbarTheme</item>
 
         <item name="android:windowBackground">@color/light_background_color</item>
         <item name="nnf_separator_color">@color/light_separator_color</item>
@@ -30,7 +30,7 @@
         <item name="colorAccent">@color/dark_settings_accent_color</item>
 
         <item name="actionColor">@color/white</item>
-        <item name="nnf_toolbarTheme">@style/ToolbarTheme</item>
+        <item name="nnf_toolbarTheme">@style/FilePickerToolbarTheme</item>
 
         <item name="android:windowBackground">@color/dark_background_color</item>
         <item name="nnf_separator_color">@color/black_separator_color</item>
@@ -68,7 +68,15 @@
 
     <style name="DarkPopupMenu" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 
-    <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
+    <style name="ToolbarTheme" parent="ThemeOverlay.AppCompat.DayNight.ActionBar">
+        <item name="popupTheme">@style/ToolbarPopupTheme</item>
+        <item name="android:textColorPrimary">@color/contrastColor</item>
+        <item name="android:textColorSecondary">@color/contrastColor</item>
+        <item name="tint">@color/contrastColor</item>
+        <item name="iconTint">@color/contrastColor</item>
+    </style>
+    <!-- The file picker still has a toolbar with the primary color -->
+    <style name="FilePickerToolbarTheme" parent="ThemeOverlay.AppCompat.Dark.ActionBar">
         <item name="popupTheme">@style/ToolbarPopupTheme</item>
         <item name="android:textColorPrimary">?attr/actionColor</item>
         <item name="android:textColorSecondary">?attr/actionColor</item>
@@ -102,6 +110,13 @@
         <item name="colorAccent">?attr/toolbarSearchColor</item>
     </style>
 
+    <style name="ChannelTabText" parent="TextAppearance.Design.Tab">
+        <item name="textAllCaps">false</item>
+    </style>
+    <style name="RoundedThumbnail">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/thumbnail_corner_radius</item>
+    </style>
     <style name="CircularImageView">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>

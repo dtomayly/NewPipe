@@ -603,4 +603,8 @@
     <string name="faq_title">Su\'aalaha Badiya La Weydiiyo</string>
     <string name="faq_description">Haddii aad dhibaato kala kulanto isticmaalka abka, hubi inaad hubiso jawaabahan su\'aalaha la yaqaan!</string>
     <string name="faq">Ka eeg bogga internetka</string>
+    <string name="keep_live_video_in_background_title">Fiidiyowga tooska ah diyaar ku hay xaga dambe</string>
+    <string name="keep_live_video_in_background_summary">Isla markiiba wuxuu tusayaa sawirka markaad ku soo noqoto baahinta tooska ah. Wuxuu isticmaalaa xog iyo baytari badan, weligiis kama shaqeeyo khadadka xadidan</string>
+    <string name="feed_background_update_interval_title">Cusboonaysii quudinta xaga dambe</string>
+    <string name="feed_background_update_interval_summary">Inta jeer ee la soo rarayo fiidiyowyada cusub marka app-ka xidhan yahay, kaliya khadadka aan xadidnayn — %s</string>
 </resources>

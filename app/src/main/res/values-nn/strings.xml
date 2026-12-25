@@ -152,4 +152,8 @@
     <string name="brightness">Ljosstyrke</string>
     <string name="volume">Ljodstyrke</string>
     <string name="settings_category_updates_title">Oppdateringar</string>
+    <string name="keep_live_video_in_background_title">Hald videoen frå direktesendingar klar i bakgrunnen</string>
+    <string name="keep_live_video_in_background_summary">Viser biletet med ein gong når du kjem tilbake til ei direktesending. Brukar meir data og batteri, aldri aktiv på nett med datagrense</string>
+    <string name="feed_background_update_interval_title">Oppdater straumen i bakgrunnen</string>
+    <string name="feed_background_update_interval_summary">Kor ofte nye videoar skal lastast inn medan appen er lukka, berre på nett utan datagrense — %s</string>
 </resources>

@@ -896,4 +896,8 @@
     <string name="channel_tab_courses">الدورات</string>
     <string name="channel_tab_podcasts">البودكاست</string>
     <string name="kao_dialog_warning">بدأت Google في تطبيق متطلبات جديدة للتحقق من مطوري Android، مما يجعل تثبيت NewPipe أكثر صعوبة في البرازيل وإندونيسيا وسنغافورة وتايلاند، مع التخطيط لتعميمها عالميًا في عام 2027.\n\nما لم يتم تغيير هذه المتطلبات، فقد يصبح تثبيت NewPipe أكثر صعوبة أو مستحيلًا على أجهزة Android المعتمدة في المستقبل القريب.</string>
+    <string name="keep_live_video_in_background_title">إبقاء فيديو البث المباشر جاهزًا في الخلفية</string>
+    <string name="keep_live_video_in_background_summary">يعرض الصورة فورًا عند العودة إلى البث المباشر. يستهلك المزيد من البيانات والبطارية، ولا يعمل أبدًا على الشبكات ذات الاستخدام المحدود</string>
+    <string name="feed_background_update_interval_title">تحديث التغذية في الخلفية</string>
+    <string name="feed_background_update_interval_summary">عدد مرات تحميل الفيديوهات الجديدة أثناء إغلاق التطبيق، فقط على الشبكات غير المحدودة الاستخدام — %s</string>
 </resources>

@@ -845,4 +845,8 @@
     <string name="channel_tab_podcasts">Podcast</string>
     <string name="channel_tab_courses">Corsi</string>
     <string name="kao_dialog_warning">Google ha iniziato ad applicare un nuovo requisito di verifica degli sviluppatori Android che rende più difficile installare NewPipe in Brasile, Indonesia, Singapore e Thailandia, con un lancio globale previsto per il 2027.\n\nA meno che i requisiti non vengano modificati, in un prossimo futuro NewPipe potrebbe diventare più difficile o impossibile da installare sui dispositivi Android certificati.</string>
+    <string name="keep_live_video_in_background_title">Tieni pronto in sottofondo il video delle dirette</string>
+    <string name="keep_live_video_in_background_summary">Mostra subito l\'immagine quando torni a una trasmissione in diretta. Usa più dati e batteria, mai attivo con connessioni a consumo</string>
+    <string name="feed_background_update_interval_title">Aggiorna feed in sottofondo</string>
+    <string name="feed_background_update_interval_summary">Ogni quanto caricare i nuovi video quando l\'app è chiusa, solo con connessioni non a consumo — %s</string>
 </resources>

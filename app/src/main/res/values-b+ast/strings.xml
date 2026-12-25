@@ -526,4 +526,8 @@
     <string name="install">Instalar</string>
     <string name="no_player_found">Nun s\'atopó nengún reproductor de fluxos. ¿Instalar VLC?</string>
     <string name="main_bg_subtitle">Toca «Buscar» pa entamar</string>
+    <string name="keep_live_video_in_background_title">Tener preparáu en segundu planu\'l videu de los direutos</string>
+    <string name="keep_live_video_in_background_summary">Amuesa la imaxe nel intre al volver a un direutu. Usa más datos y batería, nunca s\'activa nes redes midíes</string>
+    <string name="feed_background_update_interval_title">Anovar el feed en segundu planu</string>
+    <string name="feed_background_update_interval_summary">Cada cuánto se carguen los vídeos nuevos cola aplicación zarrada, namás nes redes ensin midir — %s</string>
 </resources>

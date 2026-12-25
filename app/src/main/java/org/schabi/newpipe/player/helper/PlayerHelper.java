@@ -269,6 +269,18 @@ public final class PlayerHelper {
         }
     }
 
+    /**
+     * @param context the context to use
+     * @return whether the video of livestreams should be kept loaded while the main player is in
+     * background, so that it is visible immediately when coming back to the app; this is never done
+     * on metered networks
+     */
+    public static boolean shouldKeepLiveVideoInBackground(@NonNull final Context context) {
+        return getPreferences(context).getBoolean(
+                context.getString(R.string.keep_live_video_in_background_key), true)
+                && !ListHelper.isMeteredNetwork(context);
+    }
+
     @AutoplayType
     public static int getAutoplayType(@NonNull final Context context) {
         final String type = getPreferences(context).getString(

@@ -155,4 +155,8 @@
     <string name="faq">Aspicere in situ interretiale</string>
     <string name="ok">Recte est</string>
     <string name="mark_as_watched">Aspectum signare</string>
+    <string name="keep_live_video_in_background_title">Pelliculam emissionis vivae in recessu paratam tenere</string>
+    <string name="keep_live_video_in_background_summary">Imaginem statim ostendit cum ad emissionem vivam redis. Plus datorum et pilae consumit, numquam in retibus mensis agit</string>
+    <string name="feed_background_update_interval_title">Fluxum in recessu renovare</string>
+    <string name="feed_background_update_interval_summary">Quotiens novae pelliculae onerentur dum applicatio clausa est, tantum in retibus non mensis — %s</string>
 </resources>

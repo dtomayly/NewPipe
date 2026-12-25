@@ -799,4 +799,8 @@
     <string name="import_subscriptions_summary">Nhập kênh đăng ký từ file .json đã xuất trước đó</string>
     <string name="export_subscriptions_summary">Xuất kênh đăng ký của bạn thành file .json</string>
     <string name="import_from_previous_export">Nhập từ bản đã xuất trước đó</string>
+    <string name="keep_live_video_in_background_title">Giữ sẵn hình ảnh luồng trực tiếp trong nền</string>
+    <string name="keep_live_video_in_background_summary">Hiển thị hình ảnh ngay khi bạn quay lại luồng trực tiếp. Tốn thêm dữ liệu và pin, không bao giờ hoạt động trên mạng có giới hạn dữ liệu</string>
+    <string name="feed_background_update_interval_title">Cập nhật nguồn cấp dữ liệu trong nền</string>
+    <string name="feed_background_update_interval_summary">Tần suất tải video mới khi ứng dụng đã đóng, chỉ trên mạng không giới hạn dữ liệu — %s</string>
 </resources>

@@ -828,4 +828,8 @@
     <string name="api23_requirement_dialog_blogpost">Објава на блогот</string>
     <string name="channel_tab_podcasts">Подкасти</string>
     <string name="channel_tab_courses">Курсеви</string>
+    <string name="keep_live_video_in_background_title">Чувај го видеото од стримот во живо подготвено во позадина</string>
+    <string name="keep_live_video_in_background_summary">Веднаш ја прикажува сликата кога ќе се вратите на стрим во живо. Троши повеќе податоци и батерија, никогаш не е активно на мрежи со ограничен сообраќај</string>
+    <string name="feed_background_update_interval_title">Ажурирај ја лентата со новости во позадина</string>
+    <string name="feed_background_update_interval_summary">Колку често да се вчитуваат нови видеа додека апликацијата е затворена, само на мрежи со неограничен сообраќај — %s</string>
 </resources>

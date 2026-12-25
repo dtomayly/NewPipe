@@ -828,4 +828,8 @@
     <string name="channel_tab_podcasts">Podcasts</string>
     <string name="channel_tab_courses">Cursos</string>
     <string name="kao_dialog_warning">Google comezou a aplicar un novo requisito de verificación do programador de Android que dificulta a instalación de NewPipe en Brasil, Indonesia, Singapur e Tailandia, cunha implantación global prevista para 2027.\n\nA non ser que se modifiquen os requisitos, é posible que a instalación de NewPipe sexa máis difícil ou imposible de instalar en dispositivos Android certificados nun futuro próximo.</string>
+    <string name="keep_live_video_in_background_title">Manter listo o vídeo das emisións en directo en segundo plano</string>
+    <string name="keep_live_video_in_background_summary">Mostra a imaxe ao instante cando volves a unha emisión en directo. Consome máis datos e batería, nunca se activa en redes con uso medido</string>
+    <string name="feed_background_update_interval_title">Actualizar o feed en segundo plano</string>
+    <string name="feed_background_update_interval_summary">Con que frecuencia cargar vídeos novos coa aplicación pechada, só en redes sen uso medido — %s</string>
 </resources>

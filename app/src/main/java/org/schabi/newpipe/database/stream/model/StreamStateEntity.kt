@@ -59,6 +59,21 @@ data class StreamStateEntity(
             progressMillis >= durationInSeconds * 1000 * 3 / 4
     }
 
+    /**
+     * Whether the player should resume from this state when the user opens the stream again.
+     * This is more generous than [isFinished] (which is meant for marking streams as watched), so
+     * that stopping e.g. in the last minute of a four minutes long video does not restart it.
+     * @param durationInSeconds the duration of the stream connected with this state, in seconds
+     * @return whether playback should be resumed from [progressMillis]; always false if the
+     * duration is unknown, which is also the case for livestreams
+     */
+    fun isResumable(durationInSeconds: Long): Boolean {
+        val durationMillis = durationInSeconds * 1000
+        val endThresholdMillis = (durationMillis / PLAYBACK_RESUME_END_DURATION_DIVISOR)
+            .coerceAtMost(PLAYBACK_FINISHED_END_MILLISECONDS)
+        return isValid(durationInSeconds) && progressMillis < durationMillis - endThresholdMillis
+    }
+
     companion object {
         const val STREAM_STATE_TABLE = "stream_state"
         const val JOIN_STREAM_ID = "stream_id"
@@ -80,5 +95,11 @@ data class StreamStateEntity(
          * @see org.schabi.newpipe.database.stream.model.StreamStateEntity.isFinished
          */
         const val PLAYBACK_FINISHED_END_MILLISECONDS = 60000L
+
+        /**
+         * Playback will not be resumed in the last 1/20 of a stream, or in its last
+         * [PLAYBACK_FINISHED_END_MILLISECONDS], whichever is shorter.
+         */
+        private const val PLAYBACK_RESUME_END_DURATION_DIVISOR = 20
     }
 }

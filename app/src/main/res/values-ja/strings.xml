@@ -811,4 +811,8 @@
     <string name="channel_tab_podcasts">ポッドキャスト</string>
     <string name="channel_tab_courses">コース</string>
     <string name="kao_dialog_warning">GoogleはAndroid開発者の新たな確認要件の適用を開始しました。これにより、ブラジル、インドネシア、シンガポール、タイでNewPipeのインストールが難しくなっており、2027年には世界全体への適用が予定されています。\n\nこの要件が変更されない限り、近い将来、認定済みAndroid端末へのNewPipeのインストールが困難、または不可能になる可能性があります。</string>
+    <string name="keep_live_video_in_background_title">ライブ配信の映像をバックグラウンドで準備しておく</string>
+    <string name="keep_live_video_in_background_summary">ライブ配信に戻ったときにすぐ映像を表示します。データ通信量とバッテリーの消費が増えます。従量制ネットワークでは動作しません</string>
+    <string name="feed_background_update_interval_title">バックグラウンドでフィードを更新</string>
+    <string name="feed_background_update_interval_summary">アプリを閉じている間に新しい動画を読み込む頻度（定額制ネットワークのみ） — %s</string>
 </resources>

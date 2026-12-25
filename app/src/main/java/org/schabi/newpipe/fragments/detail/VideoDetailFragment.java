@@ -38,6 +38,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
+import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.FrameLayout;
@@ -53,6 +54,7 @@ import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.widget.Toolbar;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.WindowCompat;
 import androidx.fragment.app.Fragment;
 import androidx.preference.PreferenceManager;
 
@@ -1595,13 +1597,14 @@ public final class VideoDetailFragment
 
         if (info.getDuration() > 0) {
             binding.detailDurationView.setText(Localization.getDurationString(info.getDuration()));
-            binding.detailDurationView.setBackgroundColor(
-                    ContextCompat.getColor(activity, R.color.duration_background_color));
+            binding.detailDurationView.setBackgroundTintList(
+                    ContextCompat.getColorStateList(activity, R.color.duration_background_color));
             animate(binding.detailDurationView, true, 100);
         } else if (info.getStreamType() == StreamType.LIVE_STREAM) {
             binding.detailDurationView.setText(R.string.duration_live);
-            binding.detailDurationView.setBackgroundColor(
-                    ContextCompat.getColor(activity, R.color.live_duration_background_color));
+            binding.detailDurationView.setBackgroundTintList(
+                    ContextCompat.getColorStateList(activity,
+                            R.color.live_duration_background_color));
             animate(binding.detailDurationView, true, 100);
         } else {
             binding.detailDurationView.setVisibility(View.GONE);
@@ -1999,9 +2002,20 @@ public final class VideoDetailFragment
                     WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_DEFAULT;
         }
         activity.getWindow().getDecorView().setSystemUiVisibility(0);
+        setLightSystemBars(ThemeHelper.isLightThemeSelected(activity));
         activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN);
         activity.getWindow().setStatusBarColor(ThemeHelper.resolveColorFromAttr(
-                requireContext(), android.R.attr.colorPrimary));
+                requireContext(), R.attr.toolbar_background));
+    }
+
+    /**
+     * @param light whether the system bars have a light background and thus need dark icons
+     */
+    private void setLightSystemBars(final boolean light) {
+        final Window window = activity.getWindow();
+        final var controller = WindowCompat.getInsetsController(window, window.getDecorView());
+        controller.setAppearanceLightStatusBars(light);
+        controller.setAppearanceLightNavigationBars(light);
     }
 
     private void hideSystemUi() {
@@ -2031,6 +2045,8 @@ public final class VideoDetailFragment
             visibility |= View.SYSTEM_UI_FLAG_FULLSCREEN;
         }
         activity.getWindow().getDecorView().setSystemUiVisibility(visibility);
+        // the video is behind the system bars, so their icons need to be white in all themes
+        setLightSystemBars(false);
 
         if (isInMultiWindow || isFullscreen()) {
             activity.getWindow().setStatusBarColor(Color.TRANSPARENT);

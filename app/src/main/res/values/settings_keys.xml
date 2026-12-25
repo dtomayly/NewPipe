@@ -71,6 +71,7 @@
         <item>@string/progressive_load_interval_exoplayer_default_value</item>
     </string-array>
 
+    <string name="keep_live_video_in_background_key">keep_live_video_in_background</string>
     <string name="minimize_on_exit_key">minimize_on_exit_key</string>
     <string name="minimize_on_exit_value">@string/minimize_on_exit_background_key</string>
     <string name="minimize_on_exit_none_key">minimize_on_exit_none_key</string>
@@ -285,7 +286,7 @@
     <string name="caption_user_set_key">caption_user_set_key</string>
 
     <!-- Main-Tabs Position -->
-    <string name="main_tabs_position_key">main_tabs_position</string>
+    <string name="main_tabs_position_key">main_tabs_position_bottom</string>
 
     <!-- Content & History -->
     <string name="show_channel_tabs_key">channel_tabs</string>
@@ -390,6 +391,26 @@
         <item>300</item>
         <item>900</item>
         <item>3600</item>
+        <item>21600</item>
+        <item>43200</item>
+        <item>86400</item>
+    </string-array>
+    <string name="feed_background_update_interval_key">feed_background_update_interval</string>
+    <string name="feed_background_update_interval_default_value">10800</string>
+    <!-- Values will be localized in runtime -->
+    <string-array name="feed_background_update_interval_options">
+        <item>@string/off</item>
+        <item>1 hour</item>
+        <item>3 hours</item>
+        <item>6 hours</item>
+        <item>12 hours</item>
+        <item>1 day</item>
+    </string-array>
+    <!-- Interval values in seconds -->
+    <string-array name="feed_background_update_interval_values">
+        <item>0</item>
+        <item>3600</item>
+        <item>10800</item>
         <item>21600</item>
         <item>43200</item>
         <item>86400</item>

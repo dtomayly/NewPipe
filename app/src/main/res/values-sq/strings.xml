@@ -636,4 +636,8 @@
     <string name="prefer_descriptive_audio_title">Prefero audio përshkruese</string>
     <string name="none">Asnjë</string>
     <string name="local_search_suggestions">Sugjerime lokale për kërkim</string>
+    <string name="keep_live_video_in_background_title">Mbaje gati në sfond videon e transmetimeve të drejtpërdrejta</string>
+    <string name="keep_live_video_in_background_summary">Shfaq pamjen menjëherë kur ktheheni te një transmetim i drejtpërdrejtë. Përdor më shumë të dhëna dhe bateri, asnjëherë aktive në rrjete të limituara</string>
+    <string name="feed_background_update_interval_title">Përditëso listën në sfond</string>
+    <string name="feed_background_update_interval_summary">Sa shpesh të ngarkohen video të reja kur aplikacioni është i mbyllur, vetëm në rrjete të palimituara — %s</string>
 </resources>

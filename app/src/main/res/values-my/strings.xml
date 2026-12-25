@@ -21,4 +21,8 @@
     <string name="main_bg_subtitle">စတင်ရန် ဖောက်ထွင်းမှန်ကိုထိပါ။</string>
     <string name="share_dialog_title">ဖြင့် မျှဝေမည်</string>
     <string name="use_external_video_player_title">အခြားဗီဒီယိုပလေယာ အားသုံးမည်</string>
+    <string name="keep_live_video_in_background_title">တိုက်ရိုက်လွှင့် ဗီဒီယိုကို နောက်ခံတွင် အသင့်ထားရန်</string>
+    <string name="keep_live_video_in_background_summary">တိုက်ရိုက်လွှင့်မှုသို့ ပြန်လာသည့်အခါ ရုပ်ပုံကို ချက်ချင်းပြသည်။ ဒေတာနှင့် ဘက်ထရီ ပိုသုံးပြီး အကန့်အသတ်ရှိသော ကွန်ရက်များတွင် ဘယ်တော့မျှ အလုပ်မလုပ်ပါ</string>
+    <string name="feed_background_update_interval_title">ဖိဒ်ကို နောက်ခံတွင် အပ်ဒိတ်လုပ်ရန်</string>
+    <string name="feed_background_update_interval_summary">အက်ပ်ပိတ်ထားစဉ် ဗီဒီယိုအသစ်များကို မည်မျှမကြာခဏ ဖွင့်တင်မည်၊ အကန့်အသတ်မရှိသော ကွန်ရက်များတွင်သာ — %s</string>
 </resources>

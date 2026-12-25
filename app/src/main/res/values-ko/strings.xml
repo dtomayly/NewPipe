@@ -811,4 +811,8 @@
     <string name="channel_tab_courses">학습 프로그램</string>
     <string name="kao_dialog_warning">Google은 브라질, 인도네시아, 싱가포르, 태국에서 NewPipe 설치를 더욱 어렵게 만드는 새로운 Android 개발자 인증 요구사항을 강요하기 시작했으며, 2027년에는 전 세계로 확대할 계획입니다.\n\n요구사항이 바뀌지 않는 한, 조만간 NewPipe를 인증된 Android 기기에 설치하는 것이 더 어려워지거나 불가능해질 수 있습니다.</string>
     <string name="charset_letters_and_digits">영숫자</string>
+    <string name="keep_live_video_in_background_title">실시간 스트림 영상을 백그라운드에서 준비해 두기</string>
+    <string name="keep_live_video_in_background_summary">실시간 스트림으로 돌아오면 화면을 바로 표시합니다. 데이터와 배터리를 더 많이 사용하며, 과금 네트워크에서는 작동하지 않습니다</string>
+    <string name="feed_background_update_interval_title">백그라운드에서 피드 업데이트</string>
+    <string name="feed_background_update_interval_summary">앱이 닫혀 있는 동안 새 동영상을 불러오는 빈도, 무과금 네트워크에서만 — %s</string>
 </resources>

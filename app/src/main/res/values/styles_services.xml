@@ -2,21 +2,18 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- YouTube -->
     <style name="LightTheme.YouTube" parent="LightTheme" tools:keep="@style/LightTheme_YouTube">
-        <item name="colorPrimaryDark">@color/light_youtube_primary_color</item>
     </style>
 
     <style name="DarkTheme.YouTube" parent="DarkTheme" tools:keep="@style/DarkTheme_YouTube">
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
     </style>
 
     <style name="BlackTheme.YouTube" parent="BlackTheme" tools:keep="@style/BlackTheme_YouTube">
-        <item name="colorPrimaryDark">@color/dark_youtube_primary_color</item>
     </style>
 
     <!-- SoundCloud -->
     <style name="LightTheme.SoundCloud" parent="LightTheme" tools:keep="@style/LightTheme_SoundCloud">
         <item name="colorPrimary">@color/light_soundcloud_primary_color</item>
-        <item name="colorPrimaryDark">@color/light_soundcloud_primary_color</item>
+        <item name="brand_color">@color/light_soundcloud_primary_color</item>
         <item name="colorAccent">@color/light_soundcloud_accent_color</item>
         <item name="progress_horizontal_drawable">@drawable/progress_soundcloud_horizontal_light
         </item>
@@ -24,7 +21,7 @@
 
     <style name="DarkTheme.SoundCloud" parent="DarkTheme" tools:keep="@style/DarkTheme_SoundCloud">
         <item name="colorPrimary">@color/dark_soundcloud_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_soundcloud_primary_color</item>
+        <item name="brand_color">@color/light_soundcloud_primary_color</item>
         <item name="colorAccent">@color/dark_soundcloud_accent_color</item>
         <item name="progress_horizontal_drawable">@drawable/progress_soundcloud_horizontal_dark
         </item>
@@ -32,7 +29,7 @@
 
     <style name="BlackTheme.SoundCloud" parent="BlackTheme" tools:keep="@style/BlackTheme_SoundCloud">
         <item name="colorPrimary">@color/dark_soundcloud_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_soundcloud_primary_color</item>
+        <item name="brand_color">@color/light_soundcloud_primary_color</item>
         <item name="colorAccent">@color/dark_soundcloud_accent_color</item>
         <item name="progress_horizontal_drawable">@drawable/progress_soundcloud_horizontal_dark
         </item>
@@ -41,19 +38,19 @@
     <!-- PeerTube -->
     <style name="LightTheme.PeerTube" parent="LightTheme" tools:keep="@style/LightTheme_PeerTube">
         <item name="colorPrimary">@color/light_peertube_primary_color</item>
-        <item name="colorPrimaryDark">@color/light_peertube_primary_color</item>
+        <item name="brand_color">@color/light_peertube_primary_color</item>
         <item name="colorAccent">@color/light_peertube_accent_color</item>
     </style>
 
     <style name="DarkTheme.PeerTube" parent="DarkTheme" tools:keep="@style/DarkTheme_PeerTube">
         <item name="colorPrimary">@color/dark_peertube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_peertube_primary_color</item>
+        <item name="brand_color">@color/light_peertube_primary_color</item>
         <item name="colorAccent">@color/dark_peertube_accent_color</item>
     </style>
 
     <style name="BlackTheme.PeerTube" parent="BlackTheme" tools:keep="@style/BlackTheme_PeerTube">
         <item name="colorPrimary">@color/dark_peertube_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_peertube_primary_color</item>
+        <item name="brand_color">@color/light_peertube_primary_color</item>
         <item name="colorAccent">@color/dark_peertube_accent_color</item>
     </style>
 
@@ -79,19 +76,19 @@
     <!-- Bandcamp -->
     <style name="LightTheme.Bandcamp" parent="LightTheme" tools:keep="@style/LightTheme_Bandcamp">
         <item name="colorPrimary">@color/light_bandcamp_primary_color</item>
-        <item name="colorPrimaryDark">@color/light_bandcamp_primary_color</item>
+        <item name="brand_color">@color/light_bandcamp_primary_color</item>
         <item name="colorAccent">@color/light_bandcamp_accent_color</item>
     </style>
 
     <style name="DarkTheme.Bandcamp" parent="DarkTheme" tools:keep="@style/DarkTheme_Bandcamp">
         <item name="colorPrimary">@color/dark_bandcamp_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_bandcamp_primary_color</item>
+        <item name="brand_color">@color/light_bandcamp_primary_color</item>
         <item name="colorAccent">@color/dark_bandcamp_accent_color</item>
     </style>
 
     <style name="BlackTheme.Bandcamp" parent="BlackTheme" tools:keep="@style/BlackTheme_Bandcamp">
         <item name="colorPrimary">@color/dark_bandcamp_primary_color</item>
-        <item name="colorPrimaryDark">@color/dark_bandcamp_primary_color</item>
+        <item name="brand_color">@color/light_bandcamp_primary_color</item>
         <item name="colorAccent">@color/dark_bandcamp_accent_color</item>
     </style>
 

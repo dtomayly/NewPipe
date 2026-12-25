@@ -845,4 +845,8 @@
     <string name="channel_tab_podcasts">Raidieraksti</string>
     <string name="channel_tab_courses">Kursi</string>
     <string name="kao_dialog_warning">Google ir sākusi pieprasīt, lai Android lietotņu izstrādātāji apliecinātu savu identitāti. Šī prasība jau apgrūtina NewPipe uzstādīšanu Brazīlijā, Indonēzijā, Singapūrā un Taizemē. Plānots, ka 2027. gadā prasību attiecinās uz visu pasauli.\n\nJa Google šo prasību nemainīs, turpmāk NewPipe uzstādīšana sertificētās Android ierīcēs var kļūt vēl sarežģītāka vai pat neiespējama.</string>
+    <string name="keep_live_video_in_background_title">Turēt tiešraides video gatavu fonā</string>
+    <string name="keep_live_video_in_background_summary">Uzreiz parāda attēlu, kad atgriežaties tiešraidē. Patērē vairāk datu un akumulatora, nekad nedarbojas ierobežotajos tīklos</string>
+    <string name="feed_background_update_interval_title">Atjaunināt plūsmu fonā</string>
+    <string name="feed_background_update_interval_summary">Cik bieži ielādēt jaunus video, kamēr lietotne ir aizvērta, tikai neierobežotajos tīklos — %s</string>
 </resources>

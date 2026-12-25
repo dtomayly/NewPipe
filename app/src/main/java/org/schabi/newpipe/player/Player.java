@@ -99,6 +99,7 @@ import org.schabi.newpipe.player.event.PlayerEventListener;
 import org.schabi.newpipe.player.event.PlayerServiceEventListener;
 import org.schabi.newpipe.player.helper.AudioReactor;
 import org.schabi.newpipe.player.helper.CustomRenderersFactory;
+import org.schabi.newpipe.player.helper.ForbiddenStreamRetryPolicy;
 import org.schabi.newpipe.player.helper.LoadController;
 import org.schabi.newpipe.player.helper.PlayerDataSource;
 import org.schabi.newpipe.player.helper.PlayerHelper;
@@ -121,6 +122,7 @@ import org.schabi.newpipe.player.ui.PopupPlayerUi;
 import org.schabi.newpipe.player.ui.VideoPlayerUi;
 import org.schabi.newpipe.util.DependentPreferenceHelper;
 import org.schabi.newpipe.util.ExtractorHelper;
+import org.schabi.newpipe.util.InfoCache;
 import org.schabi.newpipe.util.ListHelper;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.SerializedCache;
@@ -134,6 +136,7 @@ import java.util.stream.IntStream;
 
 import coil3.target.Target;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
+import io.reactivex.rxjava3.core.Completable;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
@@ -239,6 +242,10 @@ public final class Player implements PlaybackListener, Listener {
     private boolean isAudioOnly = false;
     private boolean isPrepared = false;
 
+    @NonNull
+    private final ForbiddenStreamRetryPolicy forbiddenStreamRetryPolicy =
+            new ForbiddenStreamRetryPolicy();
+
     /*//////////////////////////////////////////////////////////////////////////
     // UIs, listeners and disposables
     //////////////////////////////////////////////////////////////////////////*/
@@ -257,6 +264,8 @@ public final class Player implements PlaybackListener, Listener {
     private final SerialDisposable progressUpdateDisposable = new SerialDisposable();
     @NonNull
     private final CompositeDisposable databaseUpdateDisposable = new CompositeDisposable();
+    @NonNull
+    private Completable lastProgressSave = Completable.complete();
     @NonNull
     private final CompositeDisposable streamItemDisposable = new CompositeDisposable();
 
@@ -482,7 +491,9 @@ public final class Player implements PlaybackListener, Listener {
                 && newQueue.size() == 1 && newQueue.getItem() != null
                 && playQueue != null && playQueue.size() == 1 && playQueue.getItem() != null
                 && newQueue.getItem().isSameItem(playQueue.getItem())
-                && newQueue.getItem().getRecoveryPosition() != PlayQueueItem.RECOVERY_UNSET) {
+                && newQueue.getItem().getRecoveryPosition() != PlayQueueItem.RECOVERY_UNSET
+                // livestreams just continue, seeking would only make them buffer again
+                && !isPlayingLiveSource()) {
             // Player can have state = IDLE when playback is stopped or failed
             // and we should retry in this case
             if (simpleExoPlayer.getPlaybackState()
@@ -512,18 +523,14 @@ public final class Player implements PlaybackListener, Listener {
                 && !newQueue.isEmpty()
                 && newQueue.getItem() != null
                 && newQueue.getItem().getRecoveryPosition() == PlayQueueItem.RECOVERY_UNSET) {
-            databaseUpdateDisposable.add(recordManager.loadStreamState(newQueue.getItem())
+            databaseUpdateDisposable.add(recordManager.loadResumePosition(newQueue.getItem())
                     .observeOn(AndroidSchedulers.mainThread())
                     // Do not place initPlayback() in doFinally() because
                     // it restarts playback after destroy()
                     //.doFinally()
                     .subscribe(
-                            state -> {
-                                if (!state.isFinished(newQueue.getItem().getDuration())) {
-                                    // resume playback only if the stream was not played to the end
-                                    newQueue.setRecovery(newQueue.getIndex(),
-                                            state.getProgressMillis());
-                                }
+                            resumePosition -> {
+                                newQueue.setRecovery(newQueue.getIndex(), resumePosition);
                                 initPlayback(newQueue, playWhenReady);
                             },
                             error -> {
@@ -549,13 +556,39 @@ public final class Player implements PlaybackListener, Listener {
 
     public void handleIntentPost(final PlayerType oldPlayerType) {
         if (oldPlayerType != playerType && playQueue != null) {
-            // If playerType changes from one to another we should reload the player
-            // (to disable/enable video stream or to set quality)
-            reloadPlayQueueManager();
+            if (isPlayingLiveSource()) {
+                // All players use the same source for livestreams, so it's enough to disable/enable
+                // the video. Reloading would interrupt the playback and skip what is streamed in
+                // the meantime. The new player UI missed the previous events, so update it.
+                useVideoAndSubtitles(!audioPlayerSelected());
+                getCurrentStreamInfo().ifPresent(info ->
+                        UIs.call(playerUi -> playerUi.onMetadataChanged(info)));
+                UIs.call(PlayerUi::onPrepared);
+                changeState(currentState);
+            } else {
+                // If playerType changes from one to another we should reload the player
+                // (to disable/enable video stream or to set quality)
+                reloadPlayQueueManager();
+            }
         }
 
         UIs.call(PlayerUi::setupAfterIntent);
         NavigationHelper.sendPlayerStartedEvent(context);
+    }
+
+    /**
+     * @return whether a livestream is loaded from a live source (i.e. a DASH or HLS manifest),
+     * which contains both audio and video and is thus the same for all player types
+     */
+    public boolean isPlayingLiveSource() {
+        return !exoPlayerIsNull()
+                && simpleExoPlayer.getPlaybackState()
+                        != com.google.android.exoplayer2.Player.STATE_IDLE
+                && simpleExoPlayer.isCurrentMediaItemLive()
+                && getCurrentStreamInfo()
+                        .map(info -> info.getStreamType() == StreamType.LIVE_STREAM
+                                && !(info.getDashMpdUrl().isEmpty() && info.getHlsUrl().isEmpty()))
+                        .orElse(false);
     }
 
     @Nullable
@@ -612,6 +645,7 @@ public final class Player implements PlaybackListener, Listener {
         final PlaybackParameters savedParameters = retrievePlaybackParametersFromPrefs(this);
         setPlaybackParameters(savedParameters.speed, savedParameters.pitch, playbackSkipSilence);
 
+        forbiddenStreamRetryPolicy.reset();
         playQueue = queue;
         playQueue.init();
         reloadPlayQueueManager();
@@ -721,6 +755,16 @@ public final class Player implements PlaybackListener, Listener {
         final int queuePos = playQueue.getIndex();
         final long windowPos = simpleExoPlayer.getCurrentPosition();
         final long duration = simpleExoPlayer.getDuration();
+
+        if (duration == C.TIME_UNSET) {
+            // The stream is still loading (or its duration is unknown), so do not clamp to the
+            // duration. Also, a position of 0 only means that nothing was played yet: do not
+            // overwrite the position from which the stream is going to be resumed.
+            if (windowPos > 0) {
+                setRecovery(queuePos, windowPos);
+            }
+            return;
+        }
 
         // No checks due to https://github.com/TeamNewPipe/NewPipe/pull/7195#issuecomment-962624380
         setRecovery(queuePos, MathUtils.clamp(windowPos, 0, duration));
@@ -1530,7 +1574,10 @@ public final class Player implements PlaybackListener, Listener {
      * <li>From {@link PlaybackException#ERROR_CODE_IO_INVALID_HTTP_CONTENT_TYPE BAD_IO} to
      * {@link PlaybackException#ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED UNSUPPORTED_FORMATS}:
      * If the stream source is validated by the extractor but not recognized by the player,
-     * then we can try to recover playback by signaling an error on the {@link PlayQueue}.</li>
+     * then we can try to recover playback by signaling an error on the {@link PlayQueue}.
+     * If the server refused the stream with HTTP 403, we first try a few times to resume playback
+     * with newly extracted stream URLs, see {@link ForbiddenStreamRetryPolicy}. In that case this
+     * error is <b>catchable</b>.</li>
      * <li>For {@link PlaybackException#ERROR_CODE_TIMEOUT PLAYER_TIMEOUT},
      * {@link PlaybackException#ERROR_CODE_IO_UNSPECIFIED MEDIA_SOURCE_RESOLVER_TIMEOUT} and
      * {@link PlaybackException#ERROR_CODE_IO_NETWORK_CONNECTION_FAILED NO_NETWORK}:
@@ -1577,6 +1624,10 @@ public final class Player implements PlaybackListener, Listener {
             case ERROR_CODE_PARSING_MANIFEST_MALFORMED:
             case ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED:
             case ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED:
+                if (ForbiddenStreamRetryPolicy.isForbidden(error) && retryForbiddenStream()) {
+                    isCatchableException = true;
+                    break;
+                }
                 // Source errors, signal on playQueue and move on:
                 if (!exoPlayerIsNull() && playQueue != null) {
                     playQueue.error();
@@ -1604,6 +1655,40 @@ public final class Player implements PlaybackListener, Listener {
         if (fragmentListener != null) {
             fragmentListener.onPlayerError(error, isCatchableException);
         }
+    }
+
+    /**
+     * Drop the cached info of the current stream, since the server refuses its URLs, and try to
+     * resume playback from the current position with newly extracted ones.
+     *
+     * @return whether playback is being retried, false if there are no attempts left
+     */
+    private boolean retryForbiddenStream() {
+        if (exoPlayerIsNull() || playQueue == null || playQueue.getItem() == null) {
+            return false;
+        }
+
+        final PlayQueueItem item = playQueue.getItem();
+        // Do this even if there are no attempts left, so that the refused URLs are not used again
+        // if the user opens the stream again
+        InfoCache.getInstance()
+                .removeInfo(item.getServiceId(), item.getUrl(), InfoCache.Type.STREAM);
+
+        final long position = Math.max(0, simpleExoPlayer.getCurrentPosition());
+        if (!forbiddenStreamRetryPolicy.shouldRetry(
+                item.getServiceId(), item.getUrl(), position)) {
+            return false;
+        }
+
+        if (StreamTypeUtil.isLiveStream(item.getStreamType())) {
+            setRecovery();
+        } else {
+            // Do not use setRecovery(), as it loses the position if the duration is still unknown,
+            // which is the case if the stream was refused while it was being prepared
+            setRecovery(playQueue.getIndex(), position);
+        }
+        reloadPlayQueueManager();
+        return true;
     }
 
     private void createErrorNotification(@NonNull final PlaybackException error) {
@@ -1877,16 +1962,27 @@ public final class Player implements PlaybackListener, Listener {
                         + ", currentMetadata=[" + info.getName() + "]");
             }
 
-            databaseUpdateDisposable.add(recordManager.saveStreamState(info, progressMillis)
-                    .observeOn(AndroidSchedulers.mainThread())
+            // Do not add this to databaseUpdateDisposable: the last position is saved while the
+            // player is being destroyed, and disposing would cancel that before it is written.
+            lastProgressSave = recordManager.saveStreamState(info, progressMillis)
                     .doOnError(e -> {
                         if (DEBUG) {
                             Log.e(TAG, "Failed to save stream progress state", e);
                         }
                     })
                     .onErrorComplete()
-                    .subscribe());
+                    .cache();
+            lastProgressSave.subscribe();
         });
+    }
+
+    /**
+     * Wait until the last playback position has been written to the database. Only needed before
+     * killing the process, which would otherwise lose the position.
+     * @param timeoutMillis the maximum time to block for
+     */
+    public void awaitLastProgressSave(final long timeoutMillis) {
+        lastProgressSave.blockingAwait(timeoutMillis, MILLISECONDS);
     }
 
     public void saveStreamProgressState() {
@@ -2231,7 +2327,8 @@ public final class Player implements PlaybackListener, Listener {
                 setRecovery();
             }
 
-            if (playQueueManagerReloadingNeeded(sourceType, info, getVideoRendererIndex())) {
+            if (!isPlayingLiveSource()
+                    && playQueueManagerReloadingNeeded(sourceType, info, getVideoRendererIndex())) {
                 reloadPlayQueueManager();
             }
         }, () -> {

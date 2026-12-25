@@ -811,4 +811,8 @@
     <string name="channel_tab_podcasts">Podcast</string>
     <string name="channel_tab_courses">Kursus</string>
     <string name="kao_dialog_warning">Google telah mulai memberlakukan persyaratan verifikasi pengembang Android baru yang mempersulit pemasangan NewPipe di Brasil, Indonesia, Singapura, dan Thailand, dengan peluncuran global yang direncanakan pada tahun 2027.\n\nKecuali persyaratan diubah, NewPipe mungkin akan semakin sulit atau bahkan tidak mungkin di pasang pada perangkat Android bersertifikasi dalam waktu dekat.</string>
+    <string name="keep_live_video_in_background_title">Siapkan video siaran langsung di latar belakang</string>
+    <string name="keep_live_video_in_background_summary">Langsung menampilkan gambar saat Anda kembali ke siaran langsung. Menggunakan lebih banyak data dan baterai, tidak pernah aktif pada jaringan terbatas</string>
+    <string name="feed_background_update_interval_title">Perbarui langganan di latar belakang</string>
+    <string name="feed_background_update_interval_summary">Seberapa sering memuat video baru saat aplikasi ditutup, hanya pada jaringan tak terbatas — %s</string>
 </resources>

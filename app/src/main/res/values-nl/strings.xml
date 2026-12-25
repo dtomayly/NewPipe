@@ -827,4 +827,8 @@
     <string name="api23_requirement_dialog_blogpost">Blogbericht</string>
     <string name="channel_tab_podcasts">Podcasts</string>
     <string name="channel_tab_courses">Cursussen</string>
+    <string name="keep_live_video_in_background_title">Video van livestreams gereedhouden op de achtergrond</string>
+    <string name="keep_live_video_in_background_summary">Toont het beeld meteen wanneer je terugkeert naar een livestream. Verbruikt meer data en batterij, nooit actief op netwerken met een datalimiet</string>
+    <string name="feed_background_update_interval_title">Feed bijwerken op de achtergrond</string>
+    <string name="feed_background_update_interval_summary">Hoe vaak nieuwe video\'s worden geladen terwijl de app gesloten is, alleen op netwerken zonder datalimiet — %s</string>
 </resources>

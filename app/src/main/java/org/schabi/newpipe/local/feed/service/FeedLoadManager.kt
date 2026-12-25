@@ -44,6 +44,7 @@ class FeedLoadManager(private val context: Context) {
     private val maxProgress = AtomicInteger(-1)
     private val cancelSignal = AtomicBoolean()
     private val feedResultsHolder = FeedResultsHolder()
+    private var silent = false
 
     val notification: Flowable<FeedLoadState> = notificationUpdater.map { description ->
         FeedLoadState(description, maxProgress.get(), currentProgress.get())
@@ -59,11 +60,18 @@ class FeedLoadManager(private val context: Context) {
      * @param ignoreOutdatedThreshold When `false`, only subscriptions which have not been updated
      * within the `feed_update_threshold` are checked for updates. This threshold can be set by
      * the user in the app settings. When `true`, all subscriptions are checked for new streams.
+     * @param customOutdatedThresholdSeconds If not `null`, used instead of the threshold set by
+     * the user.
+     * @param silent When `true`, neither the progress nor the errors are shown in the feed, which
+     * only gets to know when there is something new to show.
      */
     fun startLoading(
         groupId: Long = FeedGroupEntity.GROUP_ALL_ID,
-        ignoreOutdatedThreshold: Boolean = false
+        ignoreOutdatedThreshold: Boolean = false,
+        customOutdatedThresholdSeconds: Long? = null,
+        silent: Boolean = false
     ): Single<List<Notification<FeedUpdateInfo>>> {
+        this.silent = silent
         val defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
         val useFeedExtractor = defaultSharedPreferences.getBoolean(
             context.getString(R.string.feed_use_dedicated_fetch_method_key),
@@ -73,11 +81,12 @@ class FeedLoadManager(private val context: Context) {
         val outdatedThreshold = if (ignoreOutdatedThreshold) {
             OffsetDateTime.now(ZoneOffset.UTC)
         } else {
-            val thresholdOutdatedSeconds = defaultSharedPreferences.getStringSafe(
-                context.getString(R.string.feed_update_threshold_key),
-                context.getString(R.string.feed_update_threshold_default_value)
-            ).toInt()
-            OffsetDateTime.now(ZoneOffset.UTC).minusSeconds(thresholdOutdatedSeconds.toLong())
+            val thresholdOutdatedSeconds = customOutdatedThresholdSeconds
+                ?: defaultSharedPreferences.getStringSafe(
+                    context.getString(R.string.feed_update_threshold_key),
+                    context.getString(R.string.feed_update_threshold_default_value)
+                ).toLong()
+            OffsetDateTime.now(ZoneOffset.UTC).minusSeconds(thresholdOutdatedSeconds)
         }
 
         /**
@@ -147,12 +156,18 @@ class FeedLoadManager(private val context: Context) {
     }
 
     private fun broadcastProgress() {
-        FeedEventManager.postEvent(
+        postProgressEvent(
             FeedEventManager.Event.ProgressEvent(
                 currentProgress.get(),
                 maxProgress.get()
             )
         )
+    }
+
+    private fun postProgressEvent(event: FeedEventManager.Event.ProgressEvent) {
+        if (!silent) {
+            FeedEventManager.postEvent(event)
+        }
     }
 
     private fun loadStreams(
@@ -265,16 +280,20 @@ class FeedLoadManager(private val context: Context) {
      * Remove streams from the database which are not linked / used by any table.
      */
     private fun postProcessFeed() = Completable.fromRunnable {
-        FeedEventManager.postEvent(FeedEventManager.Event.ProgressEvent(R.string.feed_processing_message))
+        postProgressEvent(FeedEventManager.Event.ProgressEvent(R.string.feed_processing_message))
         feedDatabaseManager.removeOrphansOrOlderStreams()
 
-        FeedEventManager.postEvent(FeedEventManager.Event.SuccessResultEvent(feedResultsHolder.itemsErrors))
+        if (silent) {
+            FeedEventManager.postEventIfNotLoading(FeedEventManager.Event.SuccessResultEvent())
+        } else {
+            FeedEventManager.postEvent(FeedEventManager.Event.SuccessResultEvent(feedResultsHolder.itemsErrors))
+        }
     }.doOnSubscribe {
         currentProgress.set(-1)
         maxProgress.set(-1)
 
         notificationUpdater.onNext(context.getString(R.string.feed_processing_message))
-        FeedEventManager.postEvent(FeedEventManager.Event.ProgressEvent(R.string.feed_processing_message))
+        postProgressEvent(FeedEventManager.Event.ProgressEvent(R.string.feed_processing_message))
     }.subscribeOn(Schedulers.io())
 
     private inner class NotificationConsumer : Consumer<Notification<FeedUpdateInfo>> {

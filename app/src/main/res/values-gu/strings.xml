@@ -83,4 +83,8 @@
     <string name="fragment_feed_title">નવું શું છે</string>
     <string name="downloads">ડાઉનલોડ્સ</string>
     <string name="downloads_title">ડાઉનલોડ્સ</string>
+    <string name="keep_live_video_in_background_title">લાઇવસ્ટ્રીમનો વિડિઓ બેકગ્રાઉન્ડમાં તૈયાર રાખો</string>
+    <string name="keep_live_video_in_background_summary">લાઇવસ્ટ્રીમ પર પાછા આવો ત્યારે તરત ચિત્ર બતાવે છે. વધુ ડેટા અને બેટરી વાપરે છે, મીટરવાળા નેટવર્ક પર ક્યારેય સક્રિય થતું નથી</string>
+    <string name="feed_background_update_interval_title">બેકગ્રાઉન્ડમાં ફીડ અપડેટ કરો</string>
+    <string name="feed_background_update_interval_summary">ઍપ બંધ હોય ત્યારે નવા વિડિઓ કેટલી વાર લોડ કરવા, ફક્ત મીટર વગરના નેટવર્ક પર — %s</string>
 </resources>

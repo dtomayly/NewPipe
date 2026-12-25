@@ -10,17 +10,28 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:background="?attr/colorPrimary"
-        app:tabRippleColor="@color/white"
-        app:tabIconTint="@color/white"
-        app:tabIndicatorColor="@color/white"
+        android:background="?attr/toolbar_background"
+        app:tabRippleColor="?attr/colorControlHighlight"
+        app:tabIconTint="@color/tab_color"
+        app:tabIndicatorColor="?attr/brand_color"
+        app:tabIndicatorFullWidth="false"
         app:tabGravity="fill"
-        app:tabMinWidth="60dp" />
+        app:tabMinWidth="60dp"
+        app:tabPaddingEnd="0dp"
+        app:tabPaddingStart="0dp" />
 
     <androidx.viewpager.widget.ViewPager
         android:id="@+id/pager"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/main_tab_layout" />
+
+    <View
+        android:id="@+id/bottom_tabs_separator"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_alignTop="@id/main_tab_layout"
+        android:background="?attr/separator_color"
+        android:visibility="gone" />
 
 </RelativeLayout>

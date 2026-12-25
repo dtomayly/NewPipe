@@ -80,10 +80,16 @@ class FeedDatabaseManager(context: Context) {
         return streamTable.exists(stream.serviceId, stream.url)
     }
 
+    /**
+     * @param isComplete whether [items] contains the streams of all of the tabs of the channel. If
+     * not, livestreams are kept, since they may just be in another tab, and the subscription is
+     * marked as outdated, so that everything else is loaded with the next update of the feed.
+     */
     fun upsertAll(
         subscriptionId: Long,
         items: List<StreamInfoItem>,
-        oldestAllowedDate: OffsetDateTime = FEED_OLDEST_ALLOWED_DATE
+        oldestAllowedDate: OffsetDateTime = FEED_OLDEST_ALLOWED_DATE,
+        isComplete: Boolean = true
     ) {
         val itemsToInsert = items.mapNotNull { stream ->
             val uploadDate = stream.uploadDate
@@ -95,7 +101,9 @@ class FeedDatabaseManager(context: Context) {
             }
         }
 
-        feedTable.unlinkOldLivestreams(subscriptionId)
+        if (isComplete) {
+            feedTable.unlinkOldLivestreams(subscriptionId)
+        }
 
         if (itemsToInsert.isNotEmpty()) {
             val streamEntities = itemsToInsert.map { StreamEntity(it) }
@@ -105,9 +113,13 @@ class FeedDatabaseManager(context: Context) {
             feedTable.insertAll(feedEntities)
         }
 
-        feedTable.setLastUpdatedForSubscription(
-            FeedLastUpdatedEntity(subscriptionId, OffsetDateTime.now(ZoneOffset.UTC))
-        )
+        if (isComplete) {
+            feedTable.setLastUpdatedForSubscription(
+                FeedLastUpdatedEntity(subscriptionId, OffsetDateTime.now(ZoneOffset.UTC))
+            )
+        } else {
+            markAsOutdated(subscriptionId)
+        }
     }
 
     fun removeOrphansOrOlderStreams(oldestAllowedDate: OffsetDateTime = FEED_OLDEST_ALLOWED_DATE) {

@@ -808,4 +808,8 @@
     <string name="share_playlist_content_details">%1$s \n%2$s</string>
     <string name="share_playlist">شارِك قائمة التشغيل</string>
     <string name="video_details_list_item">- %1$s: %2$s</string>
+    <string name="keep_live_video_in_background_title">إبقاء فيديو البث المباشر جاهزًا في الخلفية</string>
+    <string name="keep_live_video_in_background_summary">يعرض الصورة فورًا عند العودة إلى البث المباشر. يستهلك المزيد من البيانات والبطارية، ولا يعمل أبدًا على الشبكات المقيسة</string>
+    <string name="feed_background_update_interval_title">تحديث الموجز في الخلفية</string>
+    <string name="feed_background_update_interval_summary">عدد مرات تحميل الفيديوهات الجديدة أثناء إغلاق التطبيق، فقط على الشبكات غير المقيسة — %s</string>
 </resources>

@@ -56,4 +56,8 @@
     <string name="grid">Grid</string>
     <string name="card">Kaartjie</string>
     <string name="cancel">Kanselleer</string>
+    <string name="keep_live_video_in_background_title">Hou regstreekse video gereed in die agtergrond</string>
+    <string name="keep_live_video_in_background_summary">Wys die beeld onmiddellik wanneer jy na \'n regstreekse stroom terugkeer. Gebruik meer data en batterykrag, nooit aktief op netwerke met beperkte data nie</string>
+    <string name="feed_background_update_interval_title">Werk voer in die agtergrond by</string>
+    <string name="feed_background_update_interval_summary">Hoe gereeld nuwe video\'s gelaai word terwyl die app toe is, slegs op netwerke sonder databeperking — %s</string>
 </resources>

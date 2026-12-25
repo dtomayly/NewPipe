@@ -74,7 +74,7 @@ configure<ApplicationExtension> {
         release {
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
-                resValue("string", "app_name", "NewPipe $suffix")
+                resValue("string", "app_name", System.getProperty("appName") ?: "NewPipe $suffix")
             }
             isMinifyEnabled = true
             isShrinkResources = true

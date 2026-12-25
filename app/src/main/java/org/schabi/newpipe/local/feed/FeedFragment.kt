@@ -39,6 +39,7 @@ import android.widget.Button
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.edit
 import androidx.core.os.bundleOf
+import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
 import androidx.lifecycle.ViewModelProvider
 import androidx.preference.PreferenceManager
@@ -104,7 +105,6 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     private var onSettingsChangeListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
     private var updateListViewModeOnResume = false
-    private var isRefreshing = false
 
     private var lastNewItemsCount = 0
 
@@ -319,11 +319,13 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     override fun showLoading() {
         super.showLoading()
-        feedBinding.itemsList.animateHideRecyclerViewAllowingScrolling()
-        feedBinding.refreshRootView.animate(false, 0)
-        feedBinding.loadingProgressText.animate(true, 200)
-        feedBinding.swipeRefreshLayout.isRefreshing = true
-        isRefreshing = true
+        // refreshing may take minutes, so let the user watch the videos which are already there
+        feedBinding.itemsList.animate(true, 0)
+        feedBinding.refreshRootView.animate(true, 0)
+        feedBinding.loadingProgressText.animate(true, 0)
+        feedBinding.refreshIcon.isInvisible = true
+        // the progress is shown in the header
+        feedBinding.swipeRefreshLayout.isRefreshing = false
     }
 
     override fun hideLoading() {
@@ -331,8 +333,8 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         feedBinding.itemsList.animate(true, 0)
         feedBinding.refreshRootView.animate(true, 200)
         feedBinding.loadingProgressText.animate(false, 0)
+        feedBinding.refreshIcon.isInvisible = false
         feedBinding.swipeRefreshLayout.isRefreshing = false
-        isRefreshing = false
     }
 
     override fun showEmptyState() {
@@ -340,6 +342,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         feedBinding.itemsList.animateHideRecyclerViewAllowingScrolling()
         feedBinding.refreshRootView.animate(true, 200)
         feedBinding.loadingProgressText.animate(false, 0)
+        feedBinding.refreshIcon.isInvisible = false
         feedBinding.swipeRefreshLayout.isRefreshing = false
     }
 
@@ -359,11 +362,15 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         feedBinding.refreshRootView.animate(false, 0)
         feedBinding.loadingProgressText.animate(false, 0)
         feedBinding.swipeRefreshLayout.isRefreshing = false
-        isRefreshing = false
     }
 
     private fun handleProgressState(progressState: FeedState.ProgressState) {
         showLoading()
+
+        if (groupAdapter.itemCount == 0) {
+            // the feed was opened during a refresh
+            viewModel.lastLoadedState?.let { showItems(it.items) }
+        }
 
         val isIndeterminate = progressState.currentProgress == -1 &&
             progressState.maxProgress == -1
@@ -393,7 +400,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
     private val listenerStreamItem = object : OnItemClickListener, OnItemLongClickListener {
         override fun onItemClick(item: Item<*>, view: View) {
-            if (item is StreamItem && !isRefreshing) {
+            if (item is StreamItem) {
                 val stream = item.streamWithState.stream
                 NavigationHelper.openVideoDetailFragment(
                     requireContext(),
@@ -408,7 +415,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         }
 
         override fun onItemLongClick(item: Item<*>, view: View): Boolean {
-            if (item is StreamItem && !isRefreshing) {
+            if (item is StreamItem) {
                 showInfoItemDialog(item.streamWithState.stream.toStreamInfoItem())
                 return true
             }
@@ -416,27 +423,41 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         }
     }
 
-    @SuppressLint("StringFormatMatches")
-    private fun handleLoadedState(loadedState: FeedState.LoadedState) {
+    private fun showItems(items: List<StreamItem>, onItemsShown: () -> Unit = {}) {
         val itemVersion = when (getItemViewMode(requireContext())) {
             ItemViewMode.GRID -> StreamItem.ItemVersion.GRID
             ItemViewMode.CARD -> StreamItem.ItemVersion.CARD
             else -> StreamItem.ItemVersion.NORMAL
         }
-        loadedState.items.forEach { it.itemVersion = itemVersion }
+        items.forEach { it.itemVersion = itemVersion }
 
-        // This need to be saved in a variable as the update occurs async
-        val oldOldestSubscriptionUpdate = oldestSubscriptionUpdate
+        // New items are inserted above the ones being shown. If the user is at the top of the list,
+        // stay there, as otherwise e.g. new livestreams would be hidden above the visible items.
+        val stayAtTop = listState == null && groupAdapter.itemCount > 0 &&
+            !feedBinding.itemsList.canScrollVertically(-1)
 
-        groupAdapter.updateAsync(loadedState.items, false) {
-            oldOldestSubscriptionUpdate?.run {
-                highlightNewItemsAfter(oldOldestSubscriptionUpdate)
+        groupAdapter.updateAsync(items, false) {
+            if (stayAtTop) {
+                _feedBinding?.itemsList?.scrollToPosition(0)
             }
+            onItemsShown()
         }
 
         listState?.run {
             feedBinding.itemsList.layoutManager?.onRestoreInstanceState(listState)
             listState = null
+        }
+    }
+
+    @SuppressLint("StringFormatMatches")
+    private fun handleLoadedState(loadedState: FeedState.LoadedState) {
+        // This need to be saved in a variable as the update occurs async
+        val oldOldestSubscriptionUpdate = oldestSubscriptionUpdate
+
+        showItems(loadedState.items) {
+            oldOldestSubscriptionUpdate?.run {
+                highlightNewItemsAfter(oldOldestSubscriptionUpdate)
+            }
         }
 
         val feedsNotLoaded = loadedState.notLoadedCount > 0

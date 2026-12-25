@@ -844,4 +844,8 @@
     <string name="api23_requirement_dialog_blogpost">Objava na blogu</string>
     <string name="channel_tab_podcasts">Podcasti</string>
     <string name="channel_tab_courses">Tečajevi</string>
+    <string name="keep_live_video_in_background_title">Drži video prijenosa uživo spremnim u pozadini</string>
+    <string name="keep_live_video_in_background_summary">Odmah prikazuje sliku kad se vratiš na prijenos uživo. Troši više podataka i baterije, nikada nije aktivno na mrežama s ograničenim prometom</string>
+    <string name="feed_background_update_interval_title">Aktualiziraj feed u pozadini</string>
+    <string name="feed_background_update_interval_summary">Koliko često učitavati nova videa dok je aplikacija zatvorena, samo na mrežama s neograničenim prometom — %s</string>
 </resources>

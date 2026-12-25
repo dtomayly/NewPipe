@@ -781,4 +781,8 @@
     <string name="migration_info_6_7_message">SoundCloud-მა შეწყვიტა ორიგინალი ტოპ 50 ჩარტების გამოშვება. შესაბამისი ჩანართი წაიშალა თქვენი მთავარი გვერდიდან.</string>
     <string name="migration_info_7_8_title">YouTube-ის კომბინირებული ტრენდული გვერდი წაშლილია</string>
     <string name="migration_info_7_8_message">YouTube-მა 2025 წლის 21 ივლისიდან შეწყვიტა კომბინირებული ტრენდული გვერდის არსებობა. NewPipe-მა ნაგულისხმევი ტრენდული გვერდი ტრენდული პირდაპირი ტრანსლაციებით ჩაანაცვლა.\n\nასევე შეგიძლიათ აირჩიოთ სხვადასხვა ტრენდული გვერდები „პარამეტრები &gt; მასალა &gt; მთავარი გვერდის შინაარსი“-ში.</string>
+    <string name="keep_live_video_in_background_title">პირდაპირი ტრანსლაციის ვიდეოს მზადყოფნა ფონზე</string>
+    <string name="keep_live_video_in_background_summary">პირდაპირ ტრანსლაციაში დაბრუნებისას გამოსახულებას მაშინვე აჩვენებს. იყენებს მეტ მონაცემს და ბატარეას, არასოდეს მუშაობს მრიცხველიან ქსელებში</string>
+    <string name="feed_background_update_interval_title">არხის განახლება ფონზე</string>
+    <string name="feed_background_update_interval_summary">რამდენად ხშირად ჩაიტვირთოს ახალი ვიდეოები, როცა აპი დახურულია, მხოლოდ უმრიცხველო ქსელებში — %s</string>
 </resources>

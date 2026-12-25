@@ -752,4 +752,8 @@
     <string name="settings_category_exoplayer_summary">Håndter noen ExoPlayer-innstillinger. Disse endringeren krever omstart av avspilleren.</string>
     <string name="show_channel_tabs_summary">Hvilke faner som vises på kanalsidene</string>
     <string name="settings_category_backup_restore_title">Sikkerhetskopi og gjenopprett</string>
+    <string name="keep_live_video_in_background_title">Hold direktestrømmens video klar i bakgrunnen</string>
+    <string name="keep_live_video_in_background_summary">Viser bildet umiddelbart når du kommer tilbake til en direktestrøm. Bruker mer data og batteri, aldri aktiv på kvotebasert nett</string>
+    <string name="feed_background_update_interval_title">Oppdater strømmen i bakgrunnen</string>
+    <string name="feed_background_update_interval_summary">Hvor ofte nye videoer skal lastes inn mens appen er lukket, kun på nett uten kvote — %s</string>
 </resources>

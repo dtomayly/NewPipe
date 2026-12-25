@@ -825,4 +825,8 @@
     <string name="api23_requirement_dialog_title">Το NewPipe καταργεί την υποστήριξη για το Android 5</string>
     <string name="api23_requirement_dialog_message">Δυστυχώς, το NewPipe βασίζεται σε ορισμένες βιβλιοθήκες που έχουν σταματήσει να υποστηρίζουν τα Android 5.0 και 5.1. Ως εκ τούτου, η επόμενη έκδοση του NewPipe θα λειτουργεί μόνο σε συσκευές με Android 6 ή νεότερη έκδοση, δυστυχώς. Διαβάστε περισσότερα στην ανάρτηση του ιστολογίου.</string>
     <string name="api23_requirement_dialog_blogpost">Δημοσίευση στο ιστολόγιο</string>
+    <string name="keep_live_video_in_background_title">Διατήρηση βίντεο ζωντανής ροής σε ετοιμότητα στο παρασκήνιο</string>
+    <string name="keep_live_video_in_background_summary">Εμφανίζει αμέσως την εικόνα όταν επιστρέφετε σε μια ζωντανή ροή. Καταναλώνει περισσότερα δεδομένα και μπαταρία, δεν ενεργοποιείται ποτέ σε δίκτυα με ογκοχρέωση</string>
+    <string name="feed_background_update_interval_title">Ενημέρωση ροής στο παρασκήνιο</string>
+    <string name="feed_background_update_interval_summary">Πόσο συχνά θα φορτώνονται νέα βίντεο όσο η εφαρμογή είναι κλειστή, μόνο σε δίκτυα χωρίς ογκοχρέωση — %s</string>
 </resources>

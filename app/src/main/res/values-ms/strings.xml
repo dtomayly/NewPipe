@@ -512,4 +512,8 @@
     <string name="prefer_original_audio_summary">Pilih trek audio asal tanpa mengira bahasa</string>
     <string name="prefer_descriptive_audio_title">Pilih audio deskriptif</string>
     <string name="prefer_descriptive_audio_summary">Pilih audio dengan deskripsi untuk golongan kurang upaya penglihatan jika ada</string>
+    <string name="keep_live_video_in_background_title">Sediakan video strim langsung di latar belakang</string>
+    <string name="keep_live_video_in_background_summary">Memaparkan gambar serta-merta apabila anda kembali ke strim langsung. Menggunakan lebih banyak data dan bateri, tidak sekali-kali aktif pada rangkaian bermeter</string>
+    <string name="feed_background_update_interval_title">Kemas kini suapan di latar belakang</string>
+    <string name="feed_background_update_interval_summary">Kekerapan memuatkan video baharu semasa aplikasi ditutup, hanya pada rangkaian tidak bermeter — %s</string>
 </resources>

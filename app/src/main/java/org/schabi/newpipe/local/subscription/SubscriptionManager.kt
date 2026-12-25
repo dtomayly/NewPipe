@@ -61,7 +61,8 @@ class SubscriptionManager(context: Context) {
                 if (info.second == null) return@forEachIndexed
 
                 val streams = info.second!!.relatedItems.filterIsInstance<StreamInfoItem>()
-                feedDatabaseManager.upsertAll(listEntities[index].uid, streams)
+                // only the first tab of the channel was loaded, so e.g. livestreams are missing
+                feedDatabaseManager.upsertAll(listEntities[index].uid, streams, isComplete = false)
             }
         }
     }

@@ -117,4 +117,8 @@
     <string name="detail_thumbnail_view_description">Lenn ar video, pad:</string>
     <string name="what_device_headline">Titouroù:</string>
     <string name="video">Video</string>
+    <string name="keep_live_video_in_background_title">Derc\'hel video ar skignañ war-eeun prest en drekleur</string>
+    <string name="keep_live_video_in_background_summary">Diskouez a ra ar skeudenn diouzhtu pa zistroit d\'ur skignañ war-eeun. Implijout a ra muioc\'h a roadennoù hag a dredan, morse oberiant war rouedadoù muzuliet</string>
+    <string name="feed_background_update_interval_title">Hizivaat al lanv en drekleur</string>
+    <string name="feed_background_update_interval_summary">Pegen alies kargañ videoioù nevez pa vez serret an arload, war rouedadoù anvuzuliet hepken — %s</string>
 </resources>

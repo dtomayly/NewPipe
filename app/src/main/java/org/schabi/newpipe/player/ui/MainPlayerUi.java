@@ -13,6 +13,7 @@ import static org.schabi.newpipe.player.helper.PlayerHelper.MinimizeMode.MINIMIZ
 import static org.schabi.newpipe.player.helper.PlayerHelper.getMinimizeOnExitAction;
 import static org.schabi.newpipe.player.helper.PlayerHelper.getTimeString;
 import static org.schabi.newpipe.player.helper.PlayerHelper.globalScreenOrientationLocked;
+import static org.schabi.newpipe.player.helper.PlayerHelper.shouldKeepLiveVideoInBackground;
 import static org.schabi.newpipe.player.notification.NotificationConstants.ACTION_PLAY_PAUSE;
 
 import android.app.Activity;
@@ -92,6 +93,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
     private boolean isFullscreen = false;
     private boolean isVerticalVideo = false;
     private boolean fragmentIsVisible = false;
+    private boolean isLiveVideoKeptInBackground = false;
 
     private ContentObserver settingsContentObserver;
 
@@ -358,6 +360,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         } else if (VideoDetailFragment.ACTION_VIDEO_FRAGMENT_RESUMED.equals(intent.getAction())) {
             // Restore video source when user returns to the fragment
             fragmentIsVisible = true;
+            isLiveVideoKeptInBackground = false;
             player.useVideoAndSubtitles(true);
 
             // When a user returns from background, the system UI will always be shown even if
@@ -397,7 +400,11 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         if (player.isPlaying() || player.isLoading()) {
             switch (getMinimizeOnExitAction(context)) {
                 case MINIMIZE_ON_EXIT_MODE_BACKGROUND:
-                    player.useVideoAndSubtitles(false);
+                    isLiveVideoKeptInBackground = player.isPlayingLiveSource()
+                            && shouldKeepLiveVideoInBackground(context);
+                    if (!isLiveVideoKeptInBackground) {
+                        player.useVideoAndSubtitles(false);
+                    }
                     break;
                 case MINIMIZE_ON_EXIT_MODE_POPUP:
                     getParentActivity().ifPresent(activity -> {
@@ -425,6 +432,11 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
                                  final int bufferPercent) {
         super.onUpdateProgress(currentProgress, duration, bufferPercent);
 
+        if (isLiveVideoKeptInBackground && !shouldKeepLiveVideoInBackground(context)) {
+            // the device switched to a metered network while the app was in background
+            isLiveVideoKeptInBackground = false;
+            player.useVideoAndSubtitles(false);
+        }
         if (areSegmentsVisible) {
             segmentAdapter.selectSegmentAt(getNearestStreamSegmentPosition(currentProgress));
         }

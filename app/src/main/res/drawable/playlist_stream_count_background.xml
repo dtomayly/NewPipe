@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/playlist_stream_count_background_color" />
+    <corners
+        android:bottomRightRadius="@dimen/thumbnail_corner_radius"
+        android:topRightRadius="@dimen/thumbnail_corner_radius" />
+</shape>

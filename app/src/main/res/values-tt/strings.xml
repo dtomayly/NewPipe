@@ -49,4 +49,8 @@
     <string name="unknown_content">[Билгесез]</string>
     <string name="play_all">Барысын да уйнату</string>
     <string name="always">Һәрвакыт</string>
+    <string name="keep_live_video_in_background_title">Туры эфир видеосын фонда әзер тоту</string>
+    <string name="keep_live_video_in_background_summary">Туры эфирга кире кайткач, сурәтне шунда ук күрсәтә. Күбрәк трафик һәм батарея куллана, чикләнгән челтәрләрдә беркайчан да эшләми</string>
+    <string name="feed_background_update_interval_title">Тасманы фонда яңарту</string>
+    <string name="feed_background_update_interval_summary">Кушымта ябык вакытта яңа видеоларны никадәр еш йөкләргә, чикләнмәгән челтәрләрдә генә — %s</string>
 </resources>

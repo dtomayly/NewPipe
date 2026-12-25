@@ -789,4 +789,8 @@
     <string name="trending_podcasts">Podcasts de tendèntzia</string>
     <string name="trending_movies">Films e programmas de tendèntzia</string>
     <string name="trending_music">Mùsica de tendèntzia</string>
+    <string name="keep_live_video_in_background_title">Mantene su vìdeu de sas diretas prontu in s\'isfundu</string>
+    <string name="keep_live_video_in_background_summary">Mustrat s\'immàgine deretu cando torras a unu flussu in direta. Impreat prus datos e bateria, mai ativu cun sas connessiones a consumu</string>
+    <string name="feed_background_update_interval_title">Agiorna sa fonte de cuntenutos in s\'isfundu</string>
+    <string name="feed_background_update_interval_summary">Cada cantu carrigare sos vìdeos noos cando s\'aplicatzione est serrada, isceti cun sas connessiones chene consumu — %s</string>
 </resources>

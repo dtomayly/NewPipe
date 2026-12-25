@@ -759,4 +759,8 @@
     <string name="reset_settings_summary">顛覆所有設定，光復成預設值重新開始</string>
     <string name="short_thousand">%s千</string>
     <string name="short_million">%s百萬</string>
+    <string name="keep_live_video_in_background_title">喺幕後預備好直播畫面</string>
+    <string name="keep_live_video_in_background_summary">返去直播嗰陣即刻有畫面。會用多啲數據同電量，按用量收費嘅網絡就一定唔會用</string>
+    <string name="feed_background_update_interval_title">喺幕後更新摘要</string>
+    <string name="feed_background_update_interval_summary">閂咗個 app 嗰陣，隔幾耐載入新影片，淨係限唔係按用量收費嘅網絡 — %s</string>
 </resources>

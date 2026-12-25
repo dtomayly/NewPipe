@@ -474,4 +474,8 @@
     <string name="artists">ศิลปิน</string>
     <string name="short_thousand">%sK</string>
     <string name="short_billion">%sB</string>
+    <string name="keep_live_video_in_background_title">เตรียมภาพสตรีมสดให้พร้อมในพื้นหลัง</string>
+    <string name="keep_live_video_in_background_summary">แสดงภาพทันทีเมื่อคุณกลับมายังสตรีมสด ใช้ข้อมูลและแบตเตอรี่มากขึ้น และจะไม่ทำงานบนเครือข่ายที่คิดค่าบริการตามปริมาณการใช้</string>
+    <string name="feed_background_update_interval_title">อัปเดตฟีดในพื้นหลัง</string>
+    <string name="feed_background_update_interval_summary">ความถี่ในการโหลดวิดีโอใหม่ขณะปิดแอป เฉพาะบนเครือข่ายที่ไม่จำกัดปริมาณข้อมูล — %s</string>
 </resources>

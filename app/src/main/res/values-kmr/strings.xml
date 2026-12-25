@@ -541,4 +541,8 @@
     <string name="copyright">© %1$s bi %2$s di bin %3$s de</string>
     <string name="title_licenses">Lîsansên partiya sêyemîn</string>
     <string name="crash_the_app">Serlêdanê kilît bikin</string>
+    <string name="keep_live_video_in_background_title">Vîdyoya weşana zindî di paşayê de amade bihêle</string>
+    <string name="keep_live_video_in_background_summary">Gava tu vegerî weşana zindî, dîmenê yekser nîşan dide. Zêdetir dane û pîlê bi kar tîne, li ser torên pîvandî qet ne çalak e</string>
+    <string name="feed_background_update_interval_title">Xwediyê di paşayê de nû bike</string>
+    <string name="feed_background_update_interval_summary">Dema sepan girtî be, vîdyoyên nû çend caran bên barkirin, tenê li ser torên nepîvandî — %s</string>
 </resources>

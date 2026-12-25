@@ -843,4 +843,8 @@
     <string name="api23_requirement_dialog_title">NewPipe מורידה את התמיכה באנדרואיד 5</string>
     <string name="api23_requirement_dialog_message">למרבה הצער, NewPipe תלויה במספר ספריות שהורידו את התמיכה באנדרואיד 5.0 ו־5.1. הגירסה החדשה הבאה תעבוד רק על מכשירים עם אנדרואיד 6 ומעלה, למרבה הצער. קרא עוד בבלוג.</string>
     <string name="api23_requirement_dialog_blogpost">פוסט בבלוג</string>
+    <string name="keep_live_video_in_background_title">להשאיר את הווידאו של שידור חי מוכן ברקע</string>
+    <string name="keep_live_video_in_background_summary">מציג את התמונה מיד עם החזרה לשידור חי. צורך יותר נתונים וסוללה, אף פעם לא פעיל ברשתות מדודות</string>
+    <string name="feed_background_update_interval_title">עדכון ההזנה ברקע</string>
+    <string name="feed_background_update_interval_summary">באיזו תדירות לטעון סרטונים חדשים כשהיישומון סגור, רק ברשתות שאינן מדודות — %s</string>
 </resources>

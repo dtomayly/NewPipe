@@ -458,4 +458,8 @@
     <string name="prefer_original_audio_title">అసలు శ్రావ్యయానికి ప్రాధాన్యత ఇవ్వండి</string>
     <string name="limit_mobile_data_usage_title">మొబైల్ డేటా వాడుతున్నప్పుడు స్పష్టతకు హద్దుపెట్టు</string>
     <string name="import_subscriptions_hint">3-చుక్కల మెనూలో సభ్యత్వాలను ఎగుమతి లేదా దిగుమతి చేయండి</string>
+    <string name="keep_live_video_in_background_title">లైవ్ స్ట్రీమ్ వీడియోను నేపథ్యంలో సిద్ధంగా ఉంచండి</string>
+    <string name="keep_live_video_in_background_summary">మీరు లైవ్ స్ట్రీమ్‌కు తిరిగి వచ్చినప్పుడు వెంటనే చిత్రాన్ని చూపుతుంది. ఎక్కువ డేటా మరియు బ్యాటరీని ఉపయోగిస్తుంది, మీటర్ ఉన్న నెట్‌వర్క్‌లలో ఎప్పుడూ పనిచేయదు</string>
+    <string name="feed_background_update_interval_title">నేపథ్యంలో ఫీడ్‌ను అప్‌డేట్ చేయండి</string>
+    <string name="feed_background_update_interval_summary">యాప్ మూసి ఉన్నప్పుడు కొత్త వీడియోలను ఎంత తరచుగా లోడ్ చేయాలి, మీటర్ లేని నెట్‌వర్క్‌లలో మాత్రమే — %s</string>
 </resources>

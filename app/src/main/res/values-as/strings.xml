@@ -96,4 +96,8 @@
     <string name="show_comments_summary">মন্তব্য লুকুৱাবলৈ বন্ধ কৰক</string>
     <string name="show_next_and_similar_title">\'পৰৱৰ্তী\' আৰু \'সাদৃশ্য থকা\' ভিডিঅ\' দেখুৱাওক</string>
     <string name="show_meta_info_summary">ষ্ট্ৰিমৰ সৃষ্টিকৰ্তা, ষ্ট্ৰিমৰ বিষয়বস্তু বা এটা সন্ধান অনুৰোধৰ বিষয়ে অতিৰিক্ত তথ্যৰ সৈতে মেটা তথ্যৰ বাকচসমূহ লুকুৱাবলৈ বন্ধ কৰক</string>
+    <string name="keep_live_video_in_background_title">লাইভষ্ট্ৰীমৰ ভিডিঅ\' নেপথ্যত সাজু ৰাখক</string>
+    <string name="keep_live_video_in_background_summary">লাইভষ্ট্ৰীমলৈ উভতি আহিলে ছবি তৎক্ষণাৎ দেখুৱায়। অধিক ডাটা আৰু বেটাৰী ব্যৱহাৰ কৰে, মিটাৰযুক্ত নেটৱৰ্কত কেতিয়াও সক্ৰিয় নহয়</string>
+    <string name="feed_background_update_interval_title">নেপথ্যত ফিড আপডেট কৰক</string>
+    <string name="feed_background_update_interval_summary">এপ বন্ধ থাকোঁতে নতুন ভিডিঅ\' কিমান সঘনাই ল\'ড কৰা হ\'ব, কেৱল মিটাৰবিহীন নেটৱৰ্কত — %s</string>
 </resources>

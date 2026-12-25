@@ -14,6 +14,9 @@
     <attr name="windowBackground" format="color" />
     <attr name="colorPrimary" format="color" />
     <attr name="toolbarSearchColor" format="reference|color" />
+    <attr name="toolbar_background" format="color" />
+    <!-- Like colorPrimary, but bright enough to be readable on the background of all themes -->
+    <attr name="brand_color" format="color" />
 
     <attr name="card_item_background_color" format="color" />
     <attr name="card_item_contrast_color" format="color" />

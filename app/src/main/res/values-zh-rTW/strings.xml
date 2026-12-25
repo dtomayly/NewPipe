@@ -811,4 +811,8 @@
     <string name="channel_tab_podcasts">Podcast</string>
     <string name="channel_tab_courses">課程</string>
     <string name="kao_dialog_warning">Google 已開始實施一項新的 Android 開發者驗證要求，這使得在巴西、印尼、新加坡與泰國安裝 NewPipe 變得更加困難，且預計將於2027年在全球全面推行。\n\n除非相關要求有所變更，否則在不久的將來，NewPipe 可能變得更難甚至無法安裝在經過認證的 Android 裝置上。</string>
+    <string name="keep_live_video_in_background_title">在背景保持直播畫面就緒</string>
+    <string name="keep_live_video_in_background_summary">返回直播時立即顯示畫面。會使用更多數據與電量，在計量收費網路上絕不啟用</string>
+    <string name="feed_background_update_interval_title">在背景更新 Feed</string>
+    <string name="feed_background_update_interval_summary">應用程式關閉時載入新影片的頻率，僅限非計量收費網路 — %s</string>
 </resources>

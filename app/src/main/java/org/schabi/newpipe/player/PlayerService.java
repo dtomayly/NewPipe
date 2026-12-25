@@ -36,6 +36,7 @@ import androidx.media.MediaBrowserServiceCompat;
 import com.google.android.exoplayer2.ext.mediasession.MediaSessionConnector;
 
 import org.schabi.newpipe.ktx.BundleKt;
+import org.schabi.newpipe.player.helper.PlayerHolder;
 import org.schabi.newpipe.player.mediabrowser.MediaBrowserImpl;
 import org.schabi.newpipe.player.mediabrowser.MediaBrowserPlaybackPreparer;
 import org.schabi.newpipe.player.mediasession.MediaSessionPlayerUi;
@@ -53,6 +54,7 @@ import java.util.function.Consumer;
  */
 public final class PlayerService extends MediaBrowserServiceCompat {
     private static final String TAG = PlayerService.class.getSimpleName();
+    private static final long PROGRESS_SAVE_TIMEOUT_MILLIS = 1000;
     private static final boolean DEBUG = Player.DEBUG;
 
     public static final String SHOULD_START_FOREGROUND_EXTRA = "should_start_foreground_extra";
@@ -198,9 +200,18 @@ public final class PlayerService extends MediaBrowserServiceCompat {
         if (player != null && !player.videoPlayerSelected()) {
             return;
         }
-        onDestroy();
-        // Unload from memory completely
-        Runtime.getRuntime().halt(0);
+
+        final Player playerToDestroy = player;
+        // Stop the service properly, instead of just killing the process: Android would consider
+        // it as crashed and restart it, only to be told again that the task was removed. The
+        // process would then be killed a few more times, even if the user reopened the app already.
+        PlayerHolder.getInstance().stopService(); // also removes the binding to the service
+        destroyPlayerAndStopService(); // in case the player holder was not bound
+
+        if (playerToDestroy != null) {
+            // The position is saved asynchronously, but from now on Android may kill the process
+            playerToDestroy.awaitLastProgressSave(PROGRESS_SAVE_TIMEOUT_MILLIS);
+        }
     }
 
     @Override

@@ -2,4 +2,5 @@
 <resources>
     <color name="contrastColor">@color/white</color>
     <color name="defaultIconTint">@color/white</color>
+    <color name="dialog_background_color">@color/dark_dialog_background_color</color>
 </resources>

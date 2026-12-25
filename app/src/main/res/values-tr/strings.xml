@@ -828,4 +828,8 @@
     <string name="channel_tab_podcasts">Podcastler</string>
     <string name="channel_tab_courses">Dersler</string>
     <string name="kao_dialog_warning">Google; Brezilya, Endonezya, Singapur ve Tayland\'da NewPipe\'ın kurulumunu zorlaştıran yeni Android geliştirici doğrulama koşulunu uygulamaya başladı; küresel çapta yaygınlaştırma ise 2027\'de planlanıyor.\n\nKoşullar değişmezse NewPipe\'ın sertifikalı Android aygıtlara kurulumu yakın gelecekte daha da zorlaşabilir ya da olanaksızlaşabilir.</string>
+    <string name="keep_live_video_in_background_title">Canlı akış görüntüsünü arka planda hazır tut</string>
+    <string name="keep_live_video_in_background_summary">Canlı akışa döndüğünüzde görüntüyü anında gösterir. Daha çok veri ve pil kullanır, kotalı bağlantılarda asla etkin olmaz</string>
+    <string name="feed_background_update_interval_title">Beslemeyi arka planda güncelle</string>
+    <string name="feed_background_update_interval_summary">Uygulama kapalıyken yeni videoların ne sıklıkta yükleneceği, yalnızca kotasız bağlantılarda — %s</string>
 </resources>

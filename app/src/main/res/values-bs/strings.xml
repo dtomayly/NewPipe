@@ -817,4 +817,8 @@
     </plurals>
     <string name="migration_info_7_8_message">YouTube je ukinuo kombinovanu stranicu s trendovima od 21. jula 2025. NewPipe je zamijenio zadanu stranicu s trendovima s trendovima uživo prijenosa.\n\nTakođer možete odabrati različite stranice s trendovima u \"Postavke &gt; Sadržaj &gt; Sadržaj glavne stranice\".</string>
     <string name="unsupported_content_in_country">Ovaj sadržaj nije dostupan za trenutno odabranu zemlju sadržaja.\n\nPromijenite svoj odabir u \"Postavke &gt; Sadržaj &gt; Zadana zemlja sadržaja\".</string>
+    <string name="keep_live_video_in_background_title">Drži video prijenosa uživo spremnim u pozadini</string>
+    <string name="keep_live_video_in_background_summary">Odmah prikazuje sliku kada se vratite na prijenos uživo. Troši više podataka i baterije, nikada nije aktivno na mrežama s ograničenim prometom</string>
+    <string name="feed_background_update_interval_title">Ažuriraj feed u pozadini</string>
+    <string name="feed_background_update_interval_summary">Koliko često učitavati nove videozapise dok je aplikacija zatvorena, samo na mrežama bez ograničenja — %s</string>
 </resources>

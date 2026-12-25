@@ -225,7 +225,7 @@ public abstract class Tab {
         @DrawableRes
         @Override
         public int getTabIconRes(final Context context) {
-            return R.drawable.ic_tv;
+            return R.drawable.ic_tv_tab;
         }
 
         @Override
@@ -251,7 +251,7 @@ public abstract class Tab {
         @DrawableRes
         @Override
         public int getTabIconRes(final Context context) {
-            return R.drawable.ic_subscriptions;
+            return R.drawable.ic_subscriptions_tab;
         }
 
         @Override
@@ -276,7 +276,7 @@ public abstract class Tab {
         @DrawableRes
         @Override
         public int getTabIconRes(final Context context) {
-            return R.drawable.ic_bookmark;
+            return R.drawable.ic_bookmark_tab;
         }
 
         @Override
@@ -431,7 +431,7 @@ public abstract class Tab {
         @DrawableRes
         @Override
         public int getTabIconRes(final Context context) {
-            return R.drawable.ic_tv;
+            return R.drawable.ic_tv_tab;
         }
 
         @Override
@@ -573,7 +573,7 @@ public abstract class Tab {
         @DrawableRes
         @Override
         public int getTabIconRes(final Context context) {
-            return R.drawable.ic_bookmark;
+            return R.drawable.ic_bookmark_tab;
         }
 
         @Override

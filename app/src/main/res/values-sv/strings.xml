@@ -828,4 +828,8 @@
     <string name="channel_tab_podcasts">Poddar</string>
     <string name="channel_tab_courses">Kurser</string>
     <string name="kao_dialog_warning">Google har börjat tillämpa ett nytt krav på utvecklarverifiering för Android. Det gör det svårare att installera NewPipe i Brasilien, Indonesien, Singapore och Thailand. En global utrullning planeras till 2027.\n\nOm kraven inte ändras kan det inom kort bli svårare eller omöjligt att installera NewPipe på certifierade Android-enheter.</string>
+    <string name="keep_live_video_in_background_title">Håll livesändningens bild redo i bakgrunden</string>
+    <string name="keep_live_video_in_background_summary">Visar bilden direkt när du återvänder till en livesändning. Använder mer data och batteri, är aldrig aktivt i nätverk med datamätning</string>
+    <string name="feed_background_update_interval_title">Uppdatera flödet i bakgrunden</string>
+    <string name="feed_background_update_interval_summary">Hur ofta nya videor ska läsas in medan appen är stängd, endast i nätverk utan datamätning — %s</string>
 </resources>

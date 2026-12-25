@@ -862,4 +862,8 @@
     <string name="channel_tab_podcasts">Падкасты</string>
     <string name="channel_tab_courses">Курсы</string>
     <string name="kao_dialog_warning">Google ажыццяўляе новае патрабаванне наконт абавязковай рэгістрацыі распрацоўшчыкаў Android, ужо цяпер стала складаней ўсталяваць NewPipe у Бразіліі, Інданезіі, Сінгапуры і Тайландзе. Глабальны запуск плануецца на 2027 год.\n\nКалі патрабаванні не зменяцца, усталяваць NewPipe на сертыфікаваных прыладах Android неўзабаве стане складаней або зусім немагчыма.</string>
+    <string name="keep_live_video_in_background_title">Трымаць відэа трансляцыі гатовым у фонавым рэжыме</string>
+    <string name="keep_live_video_in_background_summary">Адразу паказвае відарыс пры вяртанні да трансляцыі. Спажывае больш трафіку і зараду, ніколі не працуе ў сетках з тарыфікацыяй</string>
+    <string name="feed_background_update_interval_title">Абнаўляць стужку ў фонавым рэжыме</string>
+    <string name="feed_background_update_interval_summary">Як часта загружаць новыя відэа, пакуль праграма закрыта, толькі ў сетках без тарыфікацыі — %s</string>
 </resources>

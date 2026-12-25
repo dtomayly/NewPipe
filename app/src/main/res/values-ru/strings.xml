@@ -862,4 +862,8 @@
     <string name="channel_tab_podcasts">Подкасты</string>
     <string name="channel_tab_courses">Курсы</string>
     <string name="kao_dialog_warning">Google начала применять новое требование к разработчикам приложений для Android, из-за которого установка NewPipe в Бразилии, Индонезии, Сингапуре и Таиланде стала более сложной. К 2027 году это требование планируется распространить на весь мир.\n\nЕсли правила не изменятся, то в ближайшем будущем установка NewPipe на сертифицированные Android-устройства может стать затруднительной или вовсе невозможной.</string>
+    <string name="keep_live_video_in_background_title">Держать видео трансляции наготове в фоне</string>
+    <string name="keep_live_video_in_background_summary">Сразу показывает картинку при возвращении к прямой трансляции. Расходует больше трафика и заряда батареи, никогда не работает в сетях с лимитным трафиком</string>
+    <string name="feed_background_update_interval_title">Обновлять подписки в фоне</string>
+    <string name="feed_background_update_interval_summary">Как часто загружать новые видео, пока приложение закрыто, только в сетях с безлимитным трафиком — %s</string>
 </resources>

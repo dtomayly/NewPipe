@@ -42,4 +42,8 @@
     <string name="notification_action_buffering">Buffering</string>
     <string name="notification_action_nothing">Hakuna</string>
     <string name="use_inexact_seek_title">Use fast inexact seek</string>
+    <string name="keep_live_video_in_background_title">Weka video ya matangazo ya moja kwa moja tayari chinichini</string>
+    <string name="keep_live_video_in_background_summary">Huonyesha picha mara moja unaporudi kwenye matangazo ya moja kwa moja. Hutumia data na betri zaidi, haitumiki kamwe kwenye mitandao yenye kikomo cha data</string>
+    <string name="feed_background_update_interval_title">Sasisha mlisho chinichini</string>
+    <string name="feed_background_update_interval_summary">Mara ngapi video mpya zipakiwe programu ikiwa imefungwa, kwenye mitandao isiyo na kikomo cha data pekee — %s</string>
 </resources>

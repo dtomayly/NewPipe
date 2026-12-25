@@ -862,4 +862,8 @@
     <string name="channel_tab_podcasts">Подкасти</string>
     <string name="channel_tab_courses">Курси</string>
     <string name="kao_dialog_warning">Google почала запроваджувати нову вимогу щодо верифікації розробників Android, через яку встановлення NewPipe стало складнішим у Бразилії, Індонезії, Сінгапурі та Таїланді. Глобальне впровадження заплановане на 2027 рік.\n\nЯкщо вимоги не буде змінено, найближчим часом встановлення NewPipe на сертифіковані пристрої Android може стати складнішим або взагалі неможливим.</string>
+    <string name="keep_live_video_in_background_title">Тримати відео трансляції напоготові у фоні</string>
+    <string name="keep_live_video_in_background_summary">Одразу показує зображення, коли ви повертаєтеся до трансляції наживо. Використовує більше трафіку та заряду акумулятора, ніколи не працює в мережах із лімітованим трафіком</string>
+    <string name="feed_background_update_interval_title">Оновлювати стрічку у фоні</string>
+    <string name="feed_background_update_interval_summary">Як часто завантажувати нові відео, поки застосунок закрито, лише в мережах із безлімітним трафіком — %s</string>
 </resources>

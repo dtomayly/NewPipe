@@ -845,4 +845,8 @@
     <string name="channel_tab_podcasts">Podcasturi</string>
     <string name="channel_tab_courses">Cursuri</string>
     <string name="kao_dialog_warning">Google a început să aplice o nouă cerință de verificare a dezvoltatorilor Android, care îngreunează instalarea aplicației NewPipe în Brazilia, Indonezia, Singapore și Thailanda, urmând ca această măsură să fie extinsă la nivel global în 2027.\n\nDacă cerințele nu vor fi modificate, instalarea aplicației NewPipe pe dispozitivele Android certificate ar putea deveni mai dificilă sau chiar imposibilă în viitorul apropiat.</string>
+    <string name="keep_live_video_in_background_title">Păstrează pregătită în fundal imaginea transmisiunilor în direct</string>
+    <string name="keep_live_video_in_background_summary">Afișează imaginea imediat ce reveniți la o transmisiune în direct. Consumă mai multe date și baterie, nu este niciodată activ pe rețelele contorizate</string>
+    <string name="feed_background_update_interval_title">Actualizează fluxul în fundal</string>
+    <string name="feed_background_update_interval_summary">Cât de des se încarcă videoclipuri noi cât timp aplicația este închisă, numai pe rețele necontorizate — %s</string>
 </resources>

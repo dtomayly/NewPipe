@@ -778,4 +778,8 @@
     <string name="select_a_feed_group">தீவனக் குழுவைத் தேர்ந்தெடுக்கவும்</string>
     <string name="no_feed_group_created_yet">இதுவரை எந்த ஊட்டக் குழுவும் உருவாக்கப்படவில்லை</string>
     <string name="feed_group_page_summary">சேனல் குழு பக்கம்</string>
+    <string name="keep_live_video_in_background_title">நேரலை காணொளியைப் பின்னணியில் தயாராக வைத்திரு</string>
+    <string name="keep_live_video_in_background_summary">நேரலைக்குத் திரும்பும்போது படத்தை உடனடியாகக் காட்டும். அதிகத் தரவு மற்றும் மின்கலத்தைப் பயன்படுத்தும், மீட்டர் நெட்வொர்க்குகளில் ஒருபோதும் செயல்படாது</string>
+    <string name="feed_background_update_interval_title">பின்னணியில் ஊட்டத்தைப் புதுப்பி</string>
+    <string name="feed_background_update_interval_summary">செயலி மூடியிருக்கும்போது புதிய காணொளிகளை எவ்வளவு அடிக்கடி ஏற்ற வேண்டும், மீட்டர் இல்லாத நெட்வொர்க்குகளில் மட்டும் — %s</string>
 </resources>

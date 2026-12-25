@@ -42,4 +42,8 @@
     <string name="unsubscribe">ಅನ್‌ಸಬ್‌ಸ್ಕ್ರೈಬ್ ಮಾಡಿ</string>
     <string name="yes">ಹೌದು</string>
     <string name="no">ಇಲ್ಲ</string>
+    <string name="keep_live_video_in_background_title">ಲೈವ್‌ಸ್ಟ್ರೀಮ್ ವೀಡಿಯೊವನ್ನು ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಸಿದ್ಧವಾಗಿಡಿ</string>
+    <string name="keep_live_video_in_background_summary">ನೀವು ಲೈವ್‌ಸ್ಟ್ರೀಮ್‌ಗೆ ಹಿಂತಿರುಗಿದಾಗ ತಕ್ಷಣ ಚಿತ್ರವನ್ನು ತೋರಿಸುತ್ತದೆ. ಹೆಚ್ಚು ಡೇಟಾ ಮತ್ತು ಬ್ಯಾಟರಿ ಬಳಸುತ್ತದೆ, ಮೀಟರ್ ಇರುವ ನೆಟ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಎಂದಿಗೂ ಸಕ್ರಿಯವಾಗಿರುವುದಿಲ್ಲ</string>
+    <string name="feed_background_update_interval_title">ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಫೀಡ್ ನವೀಕರಿಸಿ</string>
+    <string name="feed_background_update_interval_summary">ಆ್ಯಪ್ ಮುಚ್ಚಿರುವಾಗ ಹೊಸ ವೀಡಿಯೊಗಳನ್ನು ಎಷ್ಟು ಬಾರಿ ಲೋಡ್ ಮಾಡಬೇಕು, ಮೀಟರ್ ಇಲ್ಲದ ನೆಟ್‌ವರ್ಕ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ — %s</string>
 </resources>

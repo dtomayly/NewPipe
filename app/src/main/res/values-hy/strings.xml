@@ -278,4 +278,8 @@
     <string name="error_snackbar_action">Ազդարարել</string>
     <string name="invalid_directory">Այդպիսի պանակ չկա</string>
     <string name="tab_bookmarks_short">Նվագացանկեր</string>
+    <string name="keep_live_video_in_background_title">Ուղիղ հեռարձակման տեսանյութը պատրաստ պահել ֆոնում</string>
+    <string name="keep_live_video_in_background_summary">Անմիջապես ցույց է տալիս պատկերը, երբ վերադառնում եք ուղիղ հեռարձակմանը։ Ավելի շատ տվյալներ և մարտկոց է ծախսում, երբեք ակտիվ չէ սահմանափակ ցանցերում</string>
+    <string name="feed_background_update_interval_title">Թարմացնել լրահոսը ֆոնում</string>
+    <string name="feed_background_update_interval_summary">Որքան հաճախ բեռնել նոր տեսանյութերը, երբ հավելվածը փակ է, միայն անսահմանափակ ցանցերում — %s</string>
 </resources>

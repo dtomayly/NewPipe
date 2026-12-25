@@ -765,4 +765,8 @@
     <string name="question_mark">\?</string>
     <string name="audio_track_type_secondary">toissijainen</string>
     <string name="tab_bookmarks_short">Soittolistat</string>
+    <string name="keep_live_video_in_background_title">Pidä livestreamin video valmiina taustalla</string>
+    <string name="keep_live_video_in_background_summary">Näyttää kuvan heti, kun palaat livestreamiin. Kuluttaa enemmän dataa ja akkua, ei koskaan käytössä, kun yhteys on käytön mukaan laskutettava</string>
+    <string name="feed_background_update_interval_title">Päivitä syöte taustalla</string>
+    <string name="feed_background_update_interval_summary">Kuinka usein uudet videot ladataan sovelluksen ollessa suljettuna, vain rajoittamattomissa verkoissa — %s</string>
 </resources>

@@ -538,4 +538,8 @@
     <string name="tab_bookmarks_short">پلے لسٹ</string>
     <string name="yes">ہاں</string>
     <string name="no">نہیں</string>
+    <string name="keep_live_video_in_background_title">لائیو سٹریم کی ویڈیو پس منظر میں تیار رکھیں</string>
+    <string name="keep_live_video_in_background_summary">لائیو سٹریم پر واپس آتے ہی تصویر دکھاتا ہے۔ زیادہ ڈیٹا اور بیٹری استعمال کرتا ہے، میٹر والے نیٹ ورک پر کبھی فعال نہیں ہوتا</string>
+    <string name="feed_background_update_interval_title">پس منظر میں فیڈ اپ ڈیٹ کریں</string>
+    <string name="feed_background_update_interval_summary">ایپ بند ہونے پر نئی ویڈیوز کتنی بار لوڈ کی جائیں، صرف بغیر میٹر والے نیٹ ورک پر — %s</string>
 </resources>

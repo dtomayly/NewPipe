@@ -61,4 +61,8 @@
     <string name="show_comments_title">Afichar los comentaris</string>
     <string name="show_comments_summary">Desactivar per afichar pas mai los comentaris</string>
     <string name="auto_queue_title">Apondre la vidèo seguenta dins la coa de lectura</string>
+    <string name="keep_live_video_in_background_title">Gardar la vidèo dels dirèctes prèsta en rèireplan</string>
+    <string name="keep_live_video_in_background_summary">Mòstra l\'imatge còp sec quand tornatz a un dirècte. Consomís mai de donadas e de batariá, jamai actiu suls rets limitats</string>
+    <string name="feed_background_update_interval_title">Metre a jorn lo flux en rèireplan</string>
+    <string name="feed_background_update_interval_summary">Quant sovent cargar las vidèos novèlas quand l\'aplicacion es tampada, sonque suls rets pas limitats — %s</string>
 </resources>

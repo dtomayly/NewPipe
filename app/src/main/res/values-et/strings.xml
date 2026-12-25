@@ -828,4 +828,8 @@
     <string name="channel_tab_podcasts">Taskuhäälingud</string>
     <string name="channel_tab_courses">Kursused</string>
     <string name="kao_dialog_warning">Google on hakanud rakendama uut Androidi arendajate kinnitamise nõuet, mis raskendab NewPipe\'i paigaldamist Brasiilias, Indoneesias, Singapuris ja Tais ning ülemaailmne kasutuselevõtt on kavandatud 2027. aastaks.\n\nKui nõudeid ei muudeta, võib NewPipeii paigaldamine sertifitseeritud Android-seadmetesse lähitulevikus muutuda raskemaks või võimatuks.</string>
+    <string name="keep_live_video_in_background_title">Hoia otseülekande videot taustal valmis</string>
+    <string name="keep_live_video_in_background_summary">Näitab pilti kohe, kui pöördud otseülekande juurde tagasi. Kasutab rohkem andmemahtu ja akut, pole kunagi kasutusel mahupiiranguga võrkudes</string>
+    <string name="feed_background_update_interval_title">Värskenda voogu taustal</string>
+    <string name="feed_background_update_interval_summary">Kui sageli laaditakse uusi videoid, kui rakendus on suletud, ainult mahupiiranguta võrkudes — %s</string>
 </resources>

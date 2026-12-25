@@ -15,15 +15,18 @@ public final class AnimatedProgressBar extends ProgressBar {
 
     public AnimatedProgressBar(final Context context) {
         super(context);
+        setClipToOutline(true);
     }
 
     public AnimatedProgressBar(final Context context, final AttributeSet attrs) {
         super(context, attrs);
+        setClipToOutline(true);
     }
 
     public AnimatedProgressBar(final Context context, final AttributeSet attrs,
                                final int defStyleAttr) {
         super(context, attrs, defStyleAttr);
+        setClipToOutline(true);
     }
 
     public synchronized void setProgressAnimated(final int progress) {

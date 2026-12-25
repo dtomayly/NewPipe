@@ -259,4 +259,8 @@
     <string name="no_one_watching">Walang nanonood</string>
     <string name="empty_list_subtitle">Wala dito</string>
     <string name="invalid_directory">Walang folder na ganoon</string>
+    <string name="keep_live_video_in_background_title">Panatilihing handa sa background ang video ng livestream</string>
+    <string name="keep_live_video_in_background_summary">Ipinapakita agad ang larawan kapag bumalik ka sa isang livestream. Gumagamit ng mas maraming data at baterya, hindi kailanman aktibo sa mga metered na network</string>
+    <string name="feed_background_update_interval_title">I-update ang feed sa background</string>
+    <string name="feed_background_update_interval_summary">Gaano kadalas magkakarga ng mga bagong video habang sarado ang app, sa mga unmetered na network lamang — %s</string>
 </resources>

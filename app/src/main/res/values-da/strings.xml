@@ -796,4 +796,8 @@
     <string name="trending_podcasts">Trending podcasts</string>
     <string name="channel_tab_podcasts">Podcasts</string>
     <string name="channel_tab_courses">Kurser</string>
+    <string name="keep_live_video_in_background_title">Hold livestreamvideo klar i baggrunden</string>
+    <string name="keep_live_video_in_background_summary">Viser billedet med det samme, når du vender tilbage til en livestream. Bruger mere data og batteri, er aldrig aktiv på forbrugsafregnede netværk</string>
+    <string name="feed_background_update_interval_title">Opdater feed i baggrunden</string>
+    <string name="feed_background_update_interval_summary">Hvor ofte nye videoer skal indlæses, mens appen er lukket, kun på netværk uden forbrugsafregning — %s</string>
 </resources>

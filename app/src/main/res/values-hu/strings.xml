@@ -828,4 +828,8 @@
     <string name="channel_tab_podcasts">Podcastok</string>
     <string name="channel_tab_courses">Tanfolyamok</string>
     <string name="kao_dialog_warning">A Google megkezdte egy új Android-fejlesztői ellenőrzési követelmény bevezetését, amely megnehezíti a NewPipe telepítését Brazíliában, Indonéziában, Szingapúrban és Thaiföldön. A szabályozás globális bevezetését 2027-re tervezik.\n\nAmennyiben a követelményeken nem változtatnak, a közeljövőben a NewPipe telepítése nehezebbé, vagy akár lehetetlenné is válhat a tanúsított Android-eszközökön.</string>
+    <string name="keep_live_video_in_background_title">Élő közvetítés képének készenlétben tartása a háttérben</string>
+    <string name="keep_live_video_in_background_summary">Azonnal megjeleníti a képet, amikor visszatér egy élő közvetítéshez. Több adatot és akkumulátort használ, forgalomkorlátos hálózatokon sosem aktív</string>
+    <string name="feed_background_update_interval_title">Hírfolyam frissítése a háttérben</string>
+    <string name="feed_background_update_interval_summary">Milyen gyakran töltse be az új videókat, amikor az alkalmazás be van zárva, csak nem forgalomkorlátos hálózatokon – %s</string>
 </resources>

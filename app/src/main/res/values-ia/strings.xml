@@ -251,4 +251,8 @@
     <string name="settings_category_player_notification_summary">Configurar le notification del fluxo in reproduction</string>
     <string name="settings_category_player_notification_title">Notification de reproductor</string>
     <string name="settings_category_backup_restore_title">Facer un copia de securitate e restaurar</string>
+    <string name="keep_live_video_in_background_title">Mantener le video del transmissiones in directo preste in fundo</string>
+    <string name="keep_live_video_in_background_summary">Monstra le imagine immediatemente quando tu retorna a un transmission in directo. Usa plus de datos e batteria, nunquam active sur retes limitate</string>
+    <string name="feed_background_update_interval_title">Actualisar le fluxo in fundo</string>
+    <string name="feed_background_update_interval_summary">Con qual frequentia cargar nove videos quando le application es claudite, solmente sur retes non limitate — %s</string>
 </resources>

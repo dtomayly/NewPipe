@@ -811,4 +811,8 @@
     <string name="channel_tab_podcasts">播客</string>
     <string name="channel_tab_courses">课程</string>
     <string name="kao_dialog_warning">Google 已经开始在巴西、印尼、新加坡和泰国强制实施一项新的安卓开发者验证要求，该要求增加了安装 NewPipe 的难度；这项要求计划 2027 年在全球推出。\n\n除非该要求出现变化，否则不久将来在特定安卓设备上安装本应用可能变得更加困难或根本不可能。</string>
+    <string name="keep_live_video_in_background_title">在后台保持直播画面就绪</string>
+    <string name="keep_live_video_in_background_summary">返回直播时立即显示画面。会消耗更多流量和电量，在按流量计费网络上绝不启用</string>
+    <string name="feed_background_update_interval_title">后台更新订阅源</string>
+    <string name="feed_background_update_interval_summary">应用关闭时加载新视频的频率，仅限不按流量计费的网络 — %s</string>
 </resources>

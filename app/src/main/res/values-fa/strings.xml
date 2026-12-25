@@ -824,4 +824,8 @@
     <string name="youtube_player_http_403">هنگام پخش کردن از کارساز خطای ۴۰۳ گرفته شد. احتمالاً به خاطر مشکلات رفع ابهام نشانی جریان یا انسداد آی‌پی</string>
     <string name="player_http_403">هنگام پخش کردن از کارساز خطای ۴۰۳ گرفته شد. احتمالاً به خاطر انقضای نشانی جریان یا انسداد آی‌پی</string>
     <string name="list_view_mode">حالت نمایش سیاهه</string>
+    <string name="keep_live_video_in_background_title">آماده نگه‌داشتن ویدیوی پخش زنده در پس‌زمینه</string>
+    <string name="keep_live_video_in_background_summary">هنگام بازگشت به پخش زنده، تصویر را بی‌درنگ نشان می‌دهد. داده و باتری بیشتری مصرف می‌کند و هرگز روی شبکه‌های محدودشده فعال نیست</string>
+    <string name="feed_background_update_interval_title">به‌روزرسانی خوراک در پس‌زمینه</string>
+    <string name="feed_background_update_interval_summary">هر چند وقت یک‌بار ویدیوهای جدید هنگام بسته بودن برنامه بار شوند، تنها روی شبکه‌های نامحدود — %s</string>
 </resources>

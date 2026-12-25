@@ -236,4 +236,8 @@
     <string name="play_queue_stream_detail">माहिती</string>
     <string name="enqueued">रांगेत आहे</string>
     <string name="close">बंद करा</string>
+    <string name="keep_live_video_in_background_title">लाइव्हस्ट्रीमचा व्हिडिओ पार्श्वभूमीत तयार ठेवा</string>
+    <string name="keep_live_video_in_background_summary">लाइव्हस्ट्रीमवर परत आल्यावर चित्र लगेच दाखवते. अधिक डेटा आणि बॅटरी वापरते, मीटर असलेल्या नेटवर्कवर कधीही सक्रिय नसते</string>
+    <string name="feed_background_update_interval_title">पार्श्वभूमीत फीड अपडेट करा</string>
+    <string name="feed_background_update_interval_summary">अ‍ॅप बंद असताना नवीन व्हिडिओ किती वेळा लोड करायचे, फक्त मीटर नसलेल्या नेटवर्कवर — %s</string>
 </resources>

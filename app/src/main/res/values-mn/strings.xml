@@ -40,4 +40,8 @@
     <string name="play_with_kodi_title">Kodi-р тоглуулах</string>
     <string name="kore_not_found">Байхгүй Kore апп-ийг суулгах уу?</string>
     <string name="show_play_with_kodi_title">\"Kodi-р тоглуулах\" цэсийг харуулах</string>
+    <string name="keep_live_video_in_background_title">Шууд дамжуулалтын видеог дэвсгэрт бэлэн байлгах</string>
+    <string name="keep_live_video_in_background_summary">Шууд дамжуулалт руу буцаж ороход дүрсийг шууд харуулна. Илүү их дата болон батарей зарцуулна, хязгаартай сүлжээнд хэзээ ч ажиллахгүй</string>
+    <string name="feed_background_update_interval_title">Мэдээний урсгалыг дэвсгэрт шинэчлэх</string>
+    <string name="feed_background_update_interval_summary">Апп хаалттай үед шинэ видеог хэр олон удаа ачаалах, зөвхөн хязгааргүй сүлжээнд — %s</string>
 </resources>

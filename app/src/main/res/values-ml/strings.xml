@@ -604,4 +604,8 @@
     <string name="crash_the_player">പ്ലേയർ തകർക്കുക</string>
     <string name="prefer_original_audio_title">യഥാർത്ഥ ശബ്ദത്തിന് പരിഗണന കൊടുക്കുക</string>
     <string name="prefer_original_audio_summary">ഭാഷ ഏതായാലും യഥാർത്ഥ ശബ്ദം തിരഞ്ഞെടുക്കുക</string>
+    <string name="keep_live_video_in_background_title">ലൈവ് സ്ട്രീമിന്റെ വീഡിയോ പശ്ചാത്തലത്തിൽ തയ്യാറാക്കി വയ്ക്കുക</string>
+    <string name="keep_live_video_in_background_summary">ലൈവ് സ്ട്രീമിലേക്ക് മടങ്ങുമ്പോൾ ഉടൻ ചിത്രം കാണിക്കുന്നു. കൂടുതൽ ഡാറ്റയും ബാറ്ററിയും ഉപയോഗിക്കുന്നു, മീറ്റർ ചെയ്ത നെറ്റ്‌വർക്കുകളിൽ ഒരിക്കലും സജീവമാകില്ല</string>
+    <string name="feed_background_update_interval_title">പശ്ചാത്തലത്തിൽ ഫീഡ് അപ്‌ഡേറ്റ് ചെയ്യുക</string>
+    <string name="feed_background_update_interval_summary">ആപ്പ് അടച്ചിരിക്കുമ്പോൾ പുതിയ വീഡിയോകൾ എത്ര ഇടവേളയിൽ ലോഡ് ചെയ്യണം, മീറ്റർ ചെയ്യാത്ത നെറ്റ്‌വർക്കുകളിൽ മാത്രം — %s</string>
 </resources>

@@ -452,4 +452,8 @@
     <string name="mark_as_watched">Označi kot že ogledano</string>
     <string name="use_inexact_seek_title">Uporabite hitro nenatančno iskanje</string>
     <string name="crash_the_player">Sesuj predvajalnik</string>
+    <string name="keep_live_video_in_background_title">Ohrani sliko prenosa v živo pripravljeno v ozadju</string>
+    <string name="keep_live_video_in_background_summary">Ob vrnitvi na prenos v živo takoj prikaže sliko. Porabi več podatkov in baterije, nikoli ni dejavno v omrežjih z omejenim prenosom</string>
+    <string name="feed_background_update_interval_title">Posodabljaj vir v ozadju</string>
+    <string name="feed_background_update_interval_summary">Kako pogosto naložiti nove videoposnetke, ko je aplikacija zaprta, samo v omrežjih brez omejitve prenosa — %s</string>
 </resources>

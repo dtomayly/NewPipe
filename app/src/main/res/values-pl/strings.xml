@@ -862,4 +862,8 @@
     <string name="channel_tab_podcasts">Podcasty</string>
     <string name="channel_tab_courses">Kursy</string>
     <string name="kao_dialog_warning">Google zaczęło wymuszać nowy wymóg weryfikacji programistów androidowych, co utrudnia instalację NewPipe w Brazylii, Indonezji, Singapurze i Tajlandii, a jego globalne wdrożenie jest planowane na 2027 r.\n\nJeśli wymóg ten nie ulegnie zmianie, NewPipe może stać się trudniejszy lub niemożliwy do instalowania na certyfikowanych urządzeniach z Androidem w najbliższej przyszłości.</string>
+    <string name="keep_live_video_in_background_title">Utrzymuj obraz transmisji na żywo gotowy w tle</string>
+    <string name="keep_live_video_in_background_summary">Pokazuje obraz natychmiast po powrocie do transmisji na żywo. Zużywa więcej danych i baterii, nigdy nie działa w sieciach z ograniczonym transferem</string>
+    <string name="feed_background_update_interval_title">Aktualizuj kanał w tle</string>
+    <string name="feed_background_update_interval_summary">Jak często wczytywać nowe filmy, gdy aplikacja jest zamknięta, tylko w sieciach bez ograniczeń transferu — %s</string>
 </resources>

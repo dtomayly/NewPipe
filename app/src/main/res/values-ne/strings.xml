@@ -500,4 +500,8 @@
     <string name="search_showing_result_for">%s : का लागि परिणामहरु देखाइँदैछ</string>
     <string name="open_with">सँँग खोल्नुहोस्</string>
     <string name="mark_as_watched">हेरेको भनि चिन्ह लगाउनुहोस्</string>
+    <string name="keep_live_video_in_background_title">लाइभ स्ट्रिमको भिडियो पृष्ठभूमिमा तयार राख्नुहोस्</string>
+    <string name="keep_live_video_in_background_summary">लाइभ स्ट्रिममा फर्कँदा तुरुन्तै तस्बिर देखाउँछ। बढी डाटा र ब्याट्री प्रयोग गर्छ, मीटर गरिएको नेटमा कहिल्यै सक्रिय हुँदैन</string>
+    <string name="feed_background_update_interval_title">पृष्ठभूमिमा फिड अपडेट गर्नुहोस्</string>
+    <string name="feed_background_update_interval_summary">एप बन्द हुँदा नयाँ भिडियोहरू कति पटक लोड गर्ने, मीटर नगरिएको नेटमा मात्र — %s</string>
 </resources>
