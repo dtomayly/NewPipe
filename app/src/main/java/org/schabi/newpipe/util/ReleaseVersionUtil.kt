@@ -6,23 +6,29 @@ import java.time.Instant
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import org.schabi.newpipe.App
+import org.schabi.newpipe.BuildConfig
 import org.schabi.newpipe.error.ErrorInfo
 import org.schabi.newpipe.error.ErrorUtil.Companion.createNotification
 import org.schabi.newpipe.error.UserAction
 
 object ReleaseVersionUtil {
-    // Public key of the certificate that is used in NewPipe release versions
+    // SHA-256 of the certificate that is used to sign the releases of this fork
     private const val RELEASE_CERT_PUBLIC_KEY_SHA256 =
-        "cb84069bd68116bafae5ee4ee5b08a567aa6d898404e7cb12f9e756df5cf5cab"
+        "3d0306df392ac77106ac1125048809d5af56c979ac7bd243bddc40a29a0dfec0"
+
+    val isReleaseApk by lazy {
+        // local debug builds are signed with the same key, but can't be updated to a release
+        !BuildConfig.DEBUG && isSignedWithReleaseKey()
+    }
 
     @OptIn(ExperimentalStdlibApi::class)
-    val isReleaseApk by lazy {
+    private fun isSignedWithReleaseKey(): Boolean {
         @Suppress("NewApi")
         val certificates = mapOf(
             RELEASE_CERT_PUBLIC_KEY_SHA256.hexToByteArray() to PackageManager.CERT_INPUT_SHA256
         )
         val app = App.instance
-        try {
+        return try {
             PackageInfoCompat.hasSignatures(app.packageManager, app.packageName, certificates, false)
         } catch (e: PackageManager.NameNotFoundException) {
             createNotification(

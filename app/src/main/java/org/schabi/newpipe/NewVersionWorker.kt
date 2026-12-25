@@ -89,7 +89,7 @@ class NewVersionWorker(
 
     @Throws(IOException::class, ReCaptchaException::class)
     private fun checkNewVersion() {
-        // Check if the current apk is a github one or not.
+        // Check if the current apk is one of the releases of this fork or not.
         if (!ReleaseVersionUtil.isReleaseApk) {
             return
         }
@@ -159,7 +159,10 @@ class NewVersionWorker(
     companion object {
         private val DEBUG = MainActivity.DEBUG
         private val TAG = NewVersionWorker::class.java.simpleName
-        private const val NEWPIPE_API_URL = "https://newpipe.net/api/data.json"
+
+        // This file is added to every release by .github/workflows/release.yml
+        private const val NEWPIPE_API_URL =
+            "https://github.com/dtomayly/NewPipe/releases/latest/download/update.json"
         private const val IS_MANUAL = "isManual"
 
         /**
@@ -169,8 +172,8 @@ class NewVersionWorker(
          * <br></br>
          * Following conditions need to be met, before data is requested from the server:
          *
-         *  *  The app is signed with the correct signing key (by TeamNewPipe / schabi).
-         * If the signing key differs from the one used upstream, the update cannot be installed.
+         *  *  The app is signed with the signing key of the releases of this fork.
+         * If the signing key differs from that one, the update cannot be installed.
          *  * The user enabled searching for and notifying about updates in the settings.
          *  * The app did not recently check for updates.
          * We do not want to make unnecessary connections and DOS our servers.
