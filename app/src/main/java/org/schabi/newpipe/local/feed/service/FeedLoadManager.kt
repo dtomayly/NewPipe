@@ -44,7 +44,8 @@ class FeedLoadManager(private val context: Context) {
     private val maxProgress = AtomicInteger(-1)
     private val cancelSignal = AtomicBoolean()
     private val feedResultsHolder = FeedResultsHolder()
-    private var silent = false
+    private var inBackground = false
+    private var isFinished = false
 
     val notification: Flowable<FeedLoadState> = notificationUpdater.map { description ->
         FeedLoadState(description, maxProgress.get(), currentProgress.get())
@@ -62,16 +63,23 @@ class FeedLoadManager(private val context: Context) {
      * the user in the app settings. When `true`, all subscriptions are checked for new streams.
      * @param customOutdatedThresholdSeconds If not `null`, used instead of the threshold set by
      * the user.
-     * @param silent When `true`, neither the progress nor the errors are shown in the feed, which
-     * only gets to know when there is something new to show.
+     * @param inBackground When `true`, the user did not ask for this load: errors are not shown in
+     * the feed, and the progress only while the user is not loading the feed themselves. If they
+     * start to load all subscriptions, this load ends early and leaves the rest to that one.
      */
     fun startLoading(
         groupId: Long = FeedGroupEntity.GROUP_ALL_ID,
         ignoreOutdatedThreshold: Boolean = false,
         customOutdatedThresholdSeconds: Long? = null,
-        silent: Boolean = false
+        inBackground: Boolean = false
     ): Single<List<Notification<FeedUpdateInfo>>> {
-        this.silent = silent
+        this.inBackground = inBackground
+        if (inBackground) {
+            backgroundLoad = this
+        } else if (groupId == FeedGroupEntity.GROUP_ALL_ID) {
+            backgroundLoad?.cancel()
+        }
+
         val defaultSharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
         val useFeedExtractor = defaultSharedPreferences.getBoolean(
             context.getString(R.string.feed_use_dedicated_fetch_method_key),
@@ -149,6 +157,14 @@ class FeedLoadManager(private val context: Context) {
             .subscribeOn(Schedulers.io())
             .toList()
             .flatMap { x -> postProcessFeed().toSingleDefault(x.flatten()) }
+            .doOnError {
+                if (inBackground) {
+                    // not shown to the user, but the feed should not wait for this load anymore
+                    postFinalEvent(FeedEventManager.Event.SuccessResultEvent())
+                }
+            }
+            // e.g. Android stopped the worker: show what was loaded until now
+            .doOnDispose { postFinalEvent(FeedEventManager.Event.SuccessResultEvent()) }
     }
 
     fun cancel() {
@@ -159,13 +175,45 @@ class FeedLoadManager(private val context: Context) {
         postProgressEvent(
             FeedEventManager.Event.ProgressEvent(
                 currentProgress.get(),
-                maxProgress.get()
+                maxProgress.get(),
+                isBackground = inBackground
             )
         )
     }
 
+    private fun broadcastProcessing() {
+        postProgressEvent(
+            FeedEventManager.Event.ProgressEvent(
+                progressMessage = R.string.feed_processing_message,
+                isBackground = inBackground
+            )
+        )
+    }
+
+    @Synchronized
     private fun postProgressEvent(event: FeedEventManager.Event.ProgressEvent) {
-        if (!silent) {
+        // after the last event the feed would show the progress of this load forever, and a cancelled
+        // load in background was replaced by the one of the user
+        if (!isFinished && !(inBackground && cancelSignal.get())) {
+            postEvent(event)
+        }
+    }
+
+    @Synchronized
+    private fun postFinalEvent(event: FeedEventManager.Event) {
+        if (!isFinished) {
+            isFinished = true
+            postEvent(event)
+        }
+        if (backgroundLoad === this) {
+            backgroundLoad = null
+        }
+    }
+
+    private fun postEvent(event: FeedEventManager.Event) {
+        if (inBackground) {
+            FeedEventManager.postBackgroundEvent(event)
+        } else {
             FeedEventManager.postEvent(event)
         }
     }
@@ -280,20 +328,20 @@ class FeedLoadManager(private val context: Context) {
      * Remove streams from the database which are not linked / used by any table.
      */
     private fun postProcessFeed() = Completable.fromRunnable {
-        postProgressEvent(FeedEventManager.Event.ProgressEvent(R.string.feed_processing_message))
+        broadcastProcessing()
         feedDatabaseManager.removeOrphansOrOlderStreams()
 
-        if (silent) {
-            FeedEventManager.postEventIfNotLoading(FeedEventManager.Event.SuccessResultEvent())
-        } else {
-            FeedEventManager.postEvent(FeedEventManager.Event.SuccessResultEvent(feedResultsHolder.itemsErrors))
-        }
+        postFinalEvent(
+            FeedEventManager.Event.SuccessResultEvent(
+                if (inBackground) emptyList() else feedResultsHolder.itemsErrors
+            )
+        )
     }.doOnSubscribe {
         currentProgress.set(-1)
         maxProgress.set(-1)
 
         notificationUpdater.onNext(context.getString(R.string.feed_processing_message))
-        postProgressEvent(FeedEventManager.Event.ProgressEvent(R.string.feed_processing_message))
+        broadcastProcessing()
     }.subscribeOn(Schedulers.io())
 
     private inner class NotificationConsumer : Consumer<Notification<FeedUpdateInfo>> {
@@ -363,6 +411,12 @@ class FeedLoadManager(private val context: Context) {
     }
 
     companion object {
+
+        /**
+         * The load running in background, if any.
+         */
+        @Volatile
+        private var backgroundLoad: FeedLoadManager? = null
 
         /**
          * Constant used to check for updates of subscriptions with [NotificationMode.ENABLED].

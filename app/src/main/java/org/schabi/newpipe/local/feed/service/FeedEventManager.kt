@@ -16,10 +16,12 @@ object FeedEventManager {
     }
 
     /**
-     * Post an event, unless the user is currently being shown the progress of another load.
+     * Post an event of a load which was not started by the user, unless the user is currently being
+     * shown the progress of a load they started.
      */
-    fun postEventIfNotLoading(event: Event) {
-        if (processor.value !is Event.ProgressEvent) {
+    fun postBackgroundEvent(event: Event) {
+        val current = processor.value
+        if (current !is Event.ProgressEvent || current.isBackground) {
             postEvent(event)
         }
     }
@@ -36,9 +38,12 @@ object FeedEventManager {
 
     sealed class Event {
         data object IdleEvent : Event()
-        data class ProgressEvent(val currentProgress: Int = -1, val maxProgress: Int = -1, @StringRes val progressMessage: Int = 0) : Event() {
-            constructor(@StringRes progressMessage: Int) : this(-1, -1, progressMessage)
-        }
+        data class ProgressEvent(
+            val currentProgress: Int = -1,
+            val maxProgress: Int = -1,
+            @StringRes val progressMessage: Int = 0,
+            val isBackground: Boolean = false
+        ) : Event()
 
         data class SuccessResultEvent(val itemsErrors: List<Throwable> = emptyList()) : Event()
         data class ErrorResultEvent(val error: Throwable) : Event()

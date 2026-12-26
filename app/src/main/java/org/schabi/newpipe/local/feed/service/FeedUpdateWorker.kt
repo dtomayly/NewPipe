@@ -43,7 +43,7 @@ class FeedUpdateWorker(
             .startLoading(
                 // subscriptions which the user has refreshed recently can wait until the next time
                 customOutdatedThresholdSeconds = intervalSeconds / 2,
-                silent = true
+                inBackground = true
             )
             .observeOn(AndroidSchedulers.mainThread())
             .map { feed ->
