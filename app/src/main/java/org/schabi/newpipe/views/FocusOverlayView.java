@@ -26,6 +26,7 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
@@ -40,8 +41,10 @@ import android.view.Window;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
+import androidx.core.content.ContextCompat;
 
 import org.schabi.newpipe.R;
+import org.schabi.newpipe.util.ThemeHelper;
 
 import java.lang.ref.WeakReference;
 
@@ -54,8 +57,10 @@ public final class FocusOverlayView extends Drawable implements
     private boolean isInTouchMode;
 
     private final Rect focusRect = new Rect();
+    private final RectF frame = new RectF();
 
-    private final Paint rectPaint = new Paint();
+    private final Paint rectPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final float cornerRadius;
 
     private final Handler animator = new Handler(Looper.getMainLooper()) {
         @Override
@@ -68,8 +73,13 @@ public final class FocusOverlayView extends Drawable implements
 
     public FocusOverlayView(final Context context) {
         rectPaint.setStyle(Paint.Style.STROKE);
-        rectPaint.setStrokeWidth(2);
-        rectPaint.setColor(context.getResources().getColor(R.color.white));
+        rectPaint.setStrokeWidth(
+                context.getResources().getDimension(R.dimen.tv_focus_stroke_width));
+        // white can't be seen on the background of the light theme
+        rectPaint.setColor(ThemeHelper.isLightThemeSelected(context)
+                ? ThemeHelper.resolveColorFromAttr(context, R.attr.brand_color)
+                : ContextCompat.getColor(context, R.color.white));
+        cornerRadius = context.getResources().getDimension(R.dimen.tv_focus_corner_radius);
     }
 
     @Override
@@ -155,7 +165,13 @@ public final class FocusOverlayView extends Drawable implements
     @Override
     public void draw(@NonNull final Canvas canvas) {
         if (!isInTouchMode && focusRect.width() != 0) {
-            canvas.drawRect(focusRect, rectPaint);
+            // keep the whole width of the line inside of the focused view
+            final float inset = rectPaint.getStrokeWidth() / 2;
+            frame.set(focusRect);
+            frame.inset(inset, inset);
+            final float radius = Math.min(cornerRadius - inset,
+                    Math.min(frame.width(), frame.height()) / 2);
+            canvas.drawRoundRect(frame, radius, radius, rectPaint);
         }
     }
 

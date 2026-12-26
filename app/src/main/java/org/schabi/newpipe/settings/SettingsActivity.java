@@ -115,6 +115,11 @@ public class SettingsActivity extends AppCompatActivity implements
         }
 
         if (DeviceUtils.isTv(this)) {
+            // TVs may cut off the edges of the picture, so keep a distance from them
+            final int horizontal = getResources()
+                    .getDimensionPixelSize(R.dimen.tv_margin_horizontal);
+            final int vertical = getResources().getDimensionPixelSize(R.dimen.tv_margin_vertical);
+            settingsLayoutBinding.getRoot().setPadding(horizontal, vertical, horizontal, 0);
             FocusOverlayView.setupFocusObserver(this);
         }
     }

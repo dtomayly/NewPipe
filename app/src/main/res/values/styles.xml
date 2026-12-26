@@ -184,4 +184,10 @@
 
     <style name="RouterActivityThemeDark" parent="Base.RouterActivityThemeDark" />
 
+
+    <!-- Applied on top of the selected theme on Android TV -->
+    <style name="TvThemeOverlay" parent="">
+        <item name="selectableItemBackground">@drawable/tv_item_background</item>
+        <item name="android:selectableItemBackground">@drawable/tv_item_background</item>
+    </style>
 </resources>

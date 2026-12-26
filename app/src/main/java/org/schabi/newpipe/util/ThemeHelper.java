@@ -73,6 +73,10 @@ public final class ThemeHelper {
      */
     public static void setTheme(final Context context, final int serviceId) {
         context.setTheme(getThemeForService(context, serviceId));
+        if (DeviceUtils.isTv(context)) {
+            // make it easier to see which element is focused
+            context.getTheme().applyStyle(R.style.TvThemeOverlay, true);
+        }
     }
 
     /**
@@ -409,7 +413,13 @@ public final class ThemeHelper {
      * @return the span count of grid list items
      */
     public static int getGridSpanCount(final Context context, final int minWidth) {
-        return Math.max(1, context.getResources().getDisplayMetrics().widthPixels / minWidth);
+        final Resources res = context.getResources();
+        int width = res.getDisplayMetrics().widthPixels;
+        if (DeviceUtils.isTv(context)) {
+            width -= res.getDimensionPixelSize(R.dimen.tv_navigation_rail_width)
+                    + res.getDimensionPixelSize(R.dimen.tv_margin_horizontal) * 2;
+        }
+        return Math.max(1, width / minWidth);
     }
 
     @StyleRes

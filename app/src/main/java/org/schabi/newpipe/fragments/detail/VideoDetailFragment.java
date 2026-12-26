@@ -121,6 +121,7 @@ import org.schabi.newpipe.util.ThemeHelper;
 import org.schabi.newpipe.util.external_communication.KoreUtils;
 import org.schabi.newpipe.util.external_communication.ShareUtils;
 import org.schabi.newpipe.util.image.CoilHelper;
+import org.schabi.newpipe.views.FocusAwareCoordinator;
 
 import java.util.ArrayList;
 import java.util.Iterator;
@@ -203,6 +204,11 @@ public final class VideoDetailFragment
     protected PlayQueue playQueue = null;
     @State
     int bottomSheetState = BottomSheetBehavior.STATE_EXPANDED;
+    /**
+     * Whether a video is being loaded on a TV which will be played in fullscreen, so that the video
+     * details do not have to be shown until then.
+     */
+    private boolean isOpeningInFullscreen = false;
     @State
     int lastStableBottomSheetState = BottomSheetBehavior.STATE_EXPANDED;
     @State
@@ -835,6 +841,7 @@ public final class VideoDetailFragment
     public void startLoading(final boolean forceLoad) {
         super.startLoading(forceLoad);
 
+        setOpeningInFullscreen(willOpenInFullscreen());
         initTabs();
         currentInfo = null;
         if (currentWorker != null) {
@@ -847,6 +854,7 @@ public final class VideoDetailFragment
     private void startLoading(final boolean forceLoad, final boolean addToBackStack) {
         super.startLoading(forceLoad);
 
+        setOpeningInFullscreen(willOpenInFullscreen());
         initTabs();
         currentInfo = null;
         if (currentWorker != null) {
@@ -882,6 +890,8 @@ public final class VideoDetailFragment
 
                         if (isAutoplayEnabled() || forceFullscreen) {
                             openVideoPlayerAutoFullscreen();
+                        } else {
+                            setOpeningInFullscreen(false);
                         }
                     }
                 }, throwable -> showError(new ErrorInfo(throwable, UserAction.REQUESTED_STREAM,
@@ -961,7 +971,8 @@ public final class VideoDetailFragment
                 getChildFragmentManager().beginTransaction()
                         .replace(R.id.relatedItemsLayout, RelatedItemsFragment.getInstance(info))
                         .commitAllowingStateLoss();
-                binding.relatedItemsLayout.setVisibility(isFullscreen() ? View.GONE : View.VISIBLE);
+                binding.relatedItemsLayout.setVisibility(
+                        isFullscreen() || isOpeningInFullscreen ? View.GONE : View.VISIBLE);
             }
         }
 
@@ -1198,6 +1209,31 @@ public final class VideoDetailFragment
         ContextCompat.startForegroundService(activity, playerIntent);
     }
 
+    private boolean willOpenInFullscreen() {
+        return DeviceUtils.isTv(requireContext())
+                && autoPlayEnabled
+                && !isExternalPlayerEnabled()
+                && (!isPlayerAvailable() || player.videoPlayerSelected())
+                && PlayerHelper.isAutoplayAllowedByUser(requireContext())
+                && PlayerHelper.isStartMainPlayerFullscreenEnabled(requireContext());
+    }
+
+    private void setOpeningInFullscreen(final boolean opening) {
+        if (isOpeningInFullscreen == opening || binding == null) {
+            return;
+        }
+        isOpeningInFullscreen = opening;
+
+        if (binding.fullscreenLoadingView != null) {
+            binding.fullscreenLoadingView.setVisibility(opening ? View.VISIBLE : View.GONE);
+        }
+        if (binding.relatedItemsLayout != null && showRelatedItems) {
+            binding.relatedItemsLayout.setVisibility(
+                    opening || isFullscreen() ? View.GONE : View.VISIBLE);
+        }
+        setHeightThumbnail();
+    }
+
     /**
      * When the video detail fragment is already showing details for a video and the user opens a
      * new one, the video detail fragment changes all of its old data to the new stream, so if there
@@ -1358,7 +1394,7 @@ public final class VideoDetailFragment
         final boolean isPortrait = metrics.heightPixels > metrics.widthPixels;
         requireView().getViewTreeObserver().removeOnPreDrawListener(preDrawListener);
 
-        if (isFullscreen()) {
+        if (isFullscreen() || isOpeningInFullscreen) {
             final int height = (DeviceUtils.isInMultiWindow(activity)
                     ? requireView()
                     : activity.getWindow().getDecorView()).getHeight();
@@ -1417,6 +1453,7 @@ public final class VideoDetailFragment
     @Override
     public void handleError() {
         super.handleError();
+        setOpeningInFullscreen(false);
         setErrorImage(R.drawable.not_available_monkey);
 
         if (binding.relatedItemsLayout != null) { // hide related streams for tablets
@@ -1515,7 +1552,7 @@ public final class VideoDetailFragment
         if (binding.relatedItemsLayout != null) {
             if (showRelatedItems) {
                 binding.relatedItemsLayout.setVisibility(
-                        isFullscreen() ? View.GONE : View.INVISIBLE);
+                        isFullscreen() || isOpeningInFullscreen ? View.GONE : View.INVISIBLE);
             } else {
                 binding.relatedItemsLayout.setVisibility(View.GONE);
             }
@@ -1538,7 +1575,7 @@ public final class VideoDetailFragment
 
         updateTabs(info);
 
-        animate(binding.detailThumbnailPlayButton, true, 200);
+        animate(binding.detailThumbnailPlayButton, !isOpeningInFullscreen, 200);
         binding.detailVideoTitleView.setText(title);
 
         binding.detailSubChannelThumbnailView.setVisibility(View.GONE);
@@ -1896,6 +1933,7 @@ public final class VideoDetailFragment
         if (!isCatchableException) {
             // Properly exit from fullscreen
             toggleFullscreenIfInFullscreenMode();
+            setOpeningInFullscreen(false);
             hideMainPlayerOnLoadingNewStream();
         }
     }
@@ -1917,6 +1955,7 @@ public final class VideoDetailFragment
     @Override
     public void onFullscreenStateChanged(final boolean fullscreen) {
         setupBrightness();
+        setOpeningInFullscreen(false);
         if (!isPlayerAndPlayerServiceAvailable()
                 || player.UIs().get(MainPlayerUi.class).isEmpty()
                 || getRoot().map(View::getParent).isEmpty()) {
@@ -2128,6 +2167,8 @@ public final class VideoDetailFragment
             binding.detailControlsShare.setBackgroundColor(transparent);
             binding.detailControlsOpenInBrowser.setBackgroundColor(transparent);
             binding.detailControlsPlayWithKodi.setBackgroundColor(transparent);
+            // the frame around the video is enough to show that it is focused
+            binding.detailThumbnailRootLayout.setForeground(null);
         }
         if (DeviceUtils.isDesktopMode(getContext())) {
             // Remove the "hover" overlay (since it is visible on all mouse events and interferes
@@ -2179,6 +2220,7 @@ public final class VideoDetailFragment
                 && playerIsNotStopped()
                 && activeQueue != null
                 && !activeQueue.equalStreams(playQueue)) {
+            setOpeningInFullscreen(false);
             showClearingQueueConfirmation(onAllow);
         } else {
             onAllow.run();
@@ -2312,10 +2354,20 @@ public final class VideoDetailFragment
         final Toolbar toolbar = requireActivity().findViewById(R.id.toolbar);
         final int afterDescendants = ViewGroup.FOCUS_AFTER_DESCENDANTS;
         final int blockDescendants = ViewGroup.FOCUS_BLOCK_DESCENDANTS;
+        final boolean isTv = DeviceUtils.isTv(requireContext());
         if (toMain) {
             mainFragment.setDescendantFocusability(afterDescendants);
             toolbar.setDescendantFocusability(afterDescendants);
-            ((ViewGroup) requireView()).setDescendantFocusability(blockDescendants);
+            if (isTv && bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED) {
+                setMiniPlayerFocusable(true);
+            } else {
+                ((ViewGroup) requireView()).setDescendantFocusability(blockDescendants);
+            }
+            // go back to the element which was used to open the video
+            if (isTv && !mainFragment.hasFocus() && !toolbar.hasFocus()
+                    && mainFragment.getParent() instanceof FocusAwareCoordinator parent) {
+                parent.restoreMainFragmentFocus();
+            }
             // Only focus the mainFragment if the mainFragment (e.g. search-results)
             // or the toolbar (e.g. Textfield for search) don't have focus.
             // This was done to fix problems with the keyboard input, see also #7490
@@ -2323,6 +2375,9 @@ public final class VideoDetailFragment
                 mainFragment.requestFocus();
             }
         } else {
+            if (isTv) {
+                setMiniPlayerFocusable(false);
+            }
             mainFragment.setDescendantFocusability(blockDescendants);
             toolbar.setDescendantFocusability(blockDescendants);
             ((ViewGroup) requireView()).setDescendantFocusability(afterDescendants);
@@ -2331,6 +2386,25 @@ public final class VideoDetailFragment
                 binding.detailThumbnailRootLayout.requestFocus();
             }
         }
+    }
+
+    /**
+     * Chooses which part of this fragment can be reached with the remote control of a TV.
+     *
+     * @param focusable whether the mini player can be focused, or otherwise the video details
+     */
+    private void setMiniPlayerFocusable(final boolean focusable) {
+        final ViewGroup root = binding.getRoot();
+        final ViewGroup details = (ViewGroup) root.getChildAt(0);
+        root.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        details.setDescendantFocusability(focusable
+                ? ViewGroup.FOCUS_BLOCK_DESCENDANTS : ViewGroup.FOCUS_AFTER_DESCENDANTS);
+        details.setFocusable(!focusable);
+        binding.overlayLayout.setDescendantFocusability(focusable
+                ? ViewGroup.FOCUS_AFTER_DESCENDANTS : ViewGroup.FOCUS_BLOCK_DESCENDANTS);
+        // it is enough to focus the title and each of the buttons
+        binding.overlayThumbnail.setFocusable(false);
+        binding.overlayButtonsLayout.setFocusable(false);
     }
 
     /**

@@ -1556,7 +1556,19 @@ public abstract class VideoPlayerUi extends PlayerUi implements SeekBar.OnSeekBa
                 if (isControlsVisible()) {
                     hideControls(DEFAULT_CONTROLS_DURATION, DPAD_CONTROLS_HIDE_TIME);
                 } else {
-                    binding.playPauseButton.requestFocus();
+                    final boolean isRewindKey = keyCode == KeyEvent.KEYCODE_DPAD_LEFT;
+                    if (DeviceUtils.isTv(context)
+                            && (isRewindKey || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT)) {
+                        // seek right away, pressing the key again moves the focused seek bar
+                        if (isRewindKey) {
+                            player.fastRewind();
+                        } else {
+                            player.fastForward();
+                        }
+                        binding.playbackSeekBar.requestFocus();
+                    } else {
+                        binding.playPauseButton.requestFocus();
+                    }
                     showControlsThenHide();
                     showSystemUIPartially();
                     return true;

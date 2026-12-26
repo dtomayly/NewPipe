@@ -18,6 +18,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
@@ -32,12 +33,14 @@ import com.google.android.material.tabs.TabLayout;
 import org.schabi.newpipe.BaseFragment;
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.databinding.FragmentMainBinding;
+import org.schabi.newpipe.databinding.TvNavigationItemBinding;
 import org.schabi.newpipe.error.ErrorInfo;
 import org.schabi.newpipe.error.ErrorUtil;
 import org.schabi.newpipe.error.UserAction;
 import org.schabi.newpipe.local.playlist.LocalPlaylistFragment;
 import org.schabi.newpipe.settings.tabs.Tab;
 import org.schabi.newpipe.settings.tabs.TabsManager;
+import org.schabi.newpipe.util.DeviceUtils;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.ServiceHelper;
 import org.schabi.newpipe.views.ScrollableTabLayout;
@@ -45,7 +48,8 @@ import org.schabi.newpipe.views.ScrollableTabLayout;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MainFragment extends BaseFragment implements TabLayout.OnTabSelectedListener {
+public class MainFragment extends BaseFragment
+        implements TabLayout.OnTabSelectedListener, BackPressable {
     private FragmentMainBinding binding;
     private SelectedTabsPagerAdapter pagerAdapter;
 
@@ -60,6 +64,8 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
     private boolean mainTabsPositionBottom;
     private String mainTabsPositionKey;
     private Drawable defaultTabIndicator;
+    /** Whether to show the tabs in a navigation rail at the side of the screen. */
+    private boolean useNavigationRail;
 
     /*//////////////////////////////////////////////////////////////////////////
     // Fragment's LifeCycle
@@ -87,6 +93,7 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         youtubeRestrictedModeEnabled = prefs.getBoolean(youtubeRestrictedModeEnabledKey, false);
         mainTabsPositionKey = getString(R.string.main_tabs_position_key);
         mainTabsPositionBottom = prefs.getBoolean(mainTabsPositionKey, true);
+        useNavigationRail = DeviceUtils.isTv(requireContext());
     }
 
     @Override
@@ -101,6 +108,18 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         super.initViews(rootView, savedInstanceState);
 
         binding = FragmentMainBinding.bind(rootView);
+
+        if (useNavigationRail) {
+            initNavigationRail();
+            setupTabs();
+            // wait until the current tab has been restored
+            rootView.post(() -> {
+                if (binding != null && !binding.pager.hasFocus()) {
+                    focusNavigationRail();
+                }
+            });
+            return;
+        }
 
         defaultTabIndicator = binding.mainTabLayout.getTabSelectedIndicator();
         binding.mainTabLayout.setupWithViewPager(binding.pager);
@@ -124,7 +143,9 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
         final boolean newMainTabsPosition = prefs.getBoolean(mainTabsPositionKey, true);
         if (mainTabsPositionBottom != newMainTabsPosition) {
             mainTabsPositionBottom = newMainTabsPosition;
-            updateTabLayoutPosition();
+            if (!useNavigationRail) {
+                updateTabLayoutPosition();
+            }
         }
     }
 
@@ -157,6 +178,8 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
                     + "menu = [" + menu + "], inflater = [" + inflater + "]");
         }
         inflater.inflate(R.menu.menu_main_fragment, menu);
+        // the navigation rail has its own search button
+        menu.findItem(R.id.action_search).setVisible(!useNavigationRail);
 
         final ActionBar supportActionBar = activity.getSupportActionBar();
         if (supportActionBar != null) {
@@ -167,15 +190,89 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
     @Override
     public boolean onOptionsItemSelected(final MenuItem item) {
         if (item.getItemId() == R.id.action_search) {
-            try {
-                NavigationHelper.openSearchFragment(getFM(),
-                        ServiceHelper.getSelectedServiceId(activity), "");
-            } catch (final Exception e) {
-                ErrorUtil.showUiErrorSnackbar(this, "Opening search fragment", e);
-            }
+            openSearch();
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    private void openSearch() {
+        try {
+            NavigationHelper.openSearchFragment(getFM(),
+                    ServiceHelper.getSelectedServiceId(activity), "");
+        } catch (final Exception e) {
+            ErrorUtil.showUiErrorSnackbar(this, "Opening search fragment", e);
+        }
+    }
+
+    /*//////////////////////////////////////////////////////////////////////////
+    // Navigation rail
+    //////////////////////////////////////////////////////////////////////////*/
+
+    private void initNavigationRail() {
+        binding.mainTabLayout.setVisibility(View.GONE);
+        binding.navigationRail.setVisibility(View.VISIBLE);
+        final var pagerParams = (RelativeLayout.LayoutParams) binding.pager.getLayoutParams();
+        pagerParams.addRule(RelativeLayout.END_OF, R.id.navigation_rail);
+        binding.pager.setLayoutParams(pagerParams);
+        binding.pager.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() {
+            @Override
+            public void onPageSelected(final int position) {
+                updateTitleForTab(position);
+                updateNavigationRailSelection(position);
+            }
+        });
+    }
+
+    private void updateNavigationRailItems() {
+        final boolean hadFocus = binding.navigationRail.hasFocus();
+        binding.navigationRailItems.removeAllViews();
+        addNavigationRailItem(R.drawable.ic_search, getString(R.string.search),
+                v -> openSearch());
+        for (int i = 0; i < tabsList.size(); i++) {
+            final int position = i;
+            final Tab tab = tabsList.get(i);
+            addNavigationRailItem(tab.getTabIconRes(requireContext()), getTabLabel(tab),
+                    v -> binding.pager.setCurrentItem(position, false));
+        }
+        updateNavigationRailSelection(binding.pager.getCurrentItem());
+        if (hadFocus) {
+            focusNavigationRail();
+        }
+    }
+
+    private void addNavigationRailItem(@DrawableRes final int icon,
+                                       final String label,
+                                       final View.OnClickListener onClickListener) {
+        final TvNavigationItemBinding item = TvNavigationItemBinding.inflate(getLayoutInflater(),
+                binding.navigationRailItems, true);
+        item.navigationItemIcon.setImageResource(icon);
+        item.navigationItemLabel.setText(label);
+        item.getRoot().setOnClickListener(onClickListener);
+    }
+
+    private void updateNavigationRailSelection(final int tabPosition) {
+        for (int i = 0; i < tabsList.size(); i++) {
+            // the first item is the search button
+            binding.navigationRailItems.getChildAt(i + 1).setSelected(i == tabPosition);
+        }
+    }
+
+    /**
+     * Moves the focus to the item of the current tab.
+     * @return whether the focus could be moved
+     */
+    private boolean focusNavigationRail() {
+        final View item = binding.navigationRailItems
+                .getChildAt(binding.pager.getCurrentItem() + 1);
+        return item != null && item.requestFocus();
+    }
+
+    @Override
+    public boolean onBackPressed() {
+        // go to the navigation rail first, so that there is no need to scroll back to the top
+        return useNavigationRail && binding != null && !binding.navigationRail.hasFocus()
+                && focusNavigationRail();
     }
 
     /*//////////////////////////////////////////////////////////////////////////
@@ -201,6 +298,10 @@ public class MainFragment extends BaseFragment implements TabLayout.OnTabSelecte
     }
 
     private void updateTabsIconAndDescription() {
+        if (useNavigationRail) {
+            updateNavigationRailItems();
+            return;
+        }
         // the tabs are hidden if there is only one
         binding.bottomTabsSeparator.setVisibility(
                 mainTabsPositionBottom && tabsList.size() > 1 ? View.VISIBLE : View.GONE);

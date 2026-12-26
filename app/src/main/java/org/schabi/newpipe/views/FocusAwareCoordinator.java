@@ -20,6 +20,7 @@ package org.schabi.newpipe.views;
 import android.content.Context;
 import android.graphics.Rect;
 import android.util.AttributeSet;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
@@ -28,11 +29,20 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.schabi.newpipe.R;
+import org.schabi.newpipe.util.DeviceUtils;
+
+import java.lang.ref.WeakReference;
 
 public final class FocusAwareCoordinator extends CoordinatorLayout {
     private final Rect childFocus = new Rect();
+    /** The element of the main fragment which was selected most recently. */
+    private WeakReference<View> lastMainFragmentFocus = new WeakReference<>(null);
+    /** The list which contains that element, if any, and its position there. */
+    private WeakReference<RecyclerView> lastFocusedList = new WeakReference<>(null);
+    private int lastFocusedPosition = RecyclerView.NO_POSITION;
 
     public FocusAwareCoordinator(@NonNull final Context context) {
         super(context);
@@ -65,6 +75,56 @@ public final class FocusAwareCoordinator extends CoordinatorLayout {
             }
 
             requestChildRectangleOnScreen(child, childFocus, false);
+        }
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(final KeyEvent event) {
+        // The focus may move as soon as the selected element opens something (e.g. because its list
+        // is updated), so remember it before that happens.
+        final View child = getFocusedChild();
+        if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0
+                && DeviceUtils.isConfirmKey(event.getKeyCode())
+                && child != null && child.getId() == R.id.fragment_holder) {
+            saveMainFragmentFocus(child.findFocus());
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    private void saveMainFragmentFocus(@NonNull final View focused) {
+        lastMainFragmentFocus = new WeakReference<>(focused);
+        lastFocusedList = new WeakReference<>(null);
+        lastFocusedPosition = RecyclerView.NO_POSITION;
+
+        View item = focused;
+        while (item.getParent() instanceof View parent && parent != this) {
+            if (parent instanceof RecyclerView list) {
+                lastFocusedList = new WeakReference<>(list);
+                lastFocusedPosition = list.getChildAdapterPosition(item);
+                return;
+            }
+            item = parent;
+        }
+    }
+
+    /**
+     * Moves the focus back to the element of the main fragment which was selected most recently
+     * (e.g. to the video which was opened). The views of a list may have been replaced in the
+     * meantime, so in that case the element at the same position is used.
+     */
+    public void restoreMainFragmentFocus() {
+        final RecyclerView list = lastFocusedList.get();
+        if (list != null && list.isShown()) {
+            final RecyclerView.ViewHolder holder =
+                    list.findViewHolderForAdapterPosition(lastFocusedPosition);
+            if (holder != null && holder.itemView.requestFocus()) {
+                return;
+            }
+        }
+
+        final View lastFocus = lastMainFragmentFocus.get();
+        if (lastFocus != null && lastFocus.isShown()) {
+            lastFocus.requestFocus();
         }
     }
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- four videos fit next to the navigation rail -->
+    <dimen name="video_item_grid_thumbnail_image_width">188dp</dimen>
+    <dimen name="video_item_grid_thumbnail_image_height">106dp</dimen>
+</resources>

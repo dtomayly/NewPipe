@@ -34,6 +34,11 @@ import org.schabi.newpipe.util.DeviceUtils;
  * work with it.
   */
 public class FocusAwareSeekBar extends AppCompatSeekBar {
+    /** How long to wait for the next key press on a TV before the new position is used. */
+    private static final long KEY_SEEK_DELAY_MILLIS = 800;
+
+    private final Runnable releaseTrackRunnable = this::releaseTrack;
+
     private NestedListener listener;
 
     private ViewTreeObserver treeObserver;
@@ -64,7 +69,12 @@ public class FocusAwareSeekBar extends AppCompatSeekBar {
             releaseTrack();
         }
 
-        return super.onKeyDown(keyCode, event);
+        final boolean handled = super.onKeyDown(keyCode, event);
+        if (handled && DeviceUtils.isTv(getContext())) {
+            removeCallbacks(releaseTrackRunnable);
+            postDelayed(releaseTrackRunnable, KEY_SEEK_DELAY_MILLIS);
+        }
+        return handled;
     }
 
     @Override
@@ -104,6 +114,7 @@ public class FocusAwareSeekBar extends AppCompatSeekBar {
     }
 
     private void releaseTrack() {
+        removeCallbacks(releaseTrackRunnable);
         if (listener != null && listener.isSeeking) {
             listener.onStopTrackingTouch(this);
         }

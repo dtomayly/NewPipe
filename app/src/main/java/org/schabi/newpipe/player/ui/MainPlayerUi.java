@@ -91,6 +91,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
     private static final int DETAIL_TITLE_TEXT_SIZE_TABLET = 15; // sp
 
     private boolean isFullscreen = false;
+    private boolean openFullscreenOnInitPlayback = false;
     private boolean isVerticalVideo = false;
     private boolean fragmentIsVisible = false;
     private boolean isLiveVideoKeptInBackground = false;
@@ -123,11 +124,17 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
      * enough for phones, but not for tablets since the mini player can be also shown in landscape.
      */
     private void directlyOpenFullscreenIfNeeded() {
-        if (PlayerHelper.isStartMainPlayerFullscreenEnabled(player.getService())
-                && DeviceUtils.isTablet(player.getService())
-                && PlayerHelper.globalScreenOrientationLocked(player.getService())) {
-            player.getFragmentListener().ifPresent(
-                    PlayerServiceEventListener::onScreenRotationButtonClicked);
+        if (!isFullscreen
+                && PlayerHelper.isStartMainPlayerFullscreenEnabled(player.getService())
+                && (DeviceUtils.isTv(player.getService())
+                || DeviceUtils.isTablet(player.getService())
+                && PlayerHelper.globalScreenOrientationLocked(player.getService()))) {
+            // fullscreen can't be used while the position to resume from is still being loaded
+            openFullscreenOnInitPlayback = player.exoPlayerIsNull();
+            if (!openFullscreenOnInitPlayback) {
+                player.getFragmentListener().ifPresent(
+                        PlayerServiceEventListener::onScreenRotationButtonClicked);
+            }
         }
     }
 
@@ -203,6 +210,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
                             view.setPadding(view.getPaddingLeft(), view.getPaddingTop(),
                                     view.getPaddingRight(), gestureBottom);
                         }
+                        addTvMargins(view);
                     }
                     return result;
                 });
@@ -245,6 +253,10 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         // Make sure video and text tracks are enabled if the user is in the app, in the case user
         // switched from background player to main player
         player.useVideoAndSubtitles(fragmentIsVisible);
+
+        if (openFullscreenOnInitPlayback) {
+            directlyOpenFullscreenIfNeeded();
+        }
     }
 
     @Override
@@ -959,6 +971,7 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
             // how controls changes it's position from `0` to `nav bar height` padding.
             // So just hide the controls to hide this visual inconsistency
             hideControls(0, 0);
+            addTvMargins(binding.playbackControlRoot);
         } else {
             // Apply window insets because Android will not do it when orientation changes
             // from landscape to portrait (open vertical video to reproduce)
@@ -976,6 +989,20 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
                     PlayerHelper.restoreLockedOrientation(activity);
                 }
             });
+        }
+    }
+
+    /**
+     * TVs may cut off the edges of the picture, so keep the controls away from them.
+     * @param view the view to add the margins to, if the device is a TV
+     */
+    private void addTvMargins(@NonNull final View view) {
+        if (DeviceUtils.isTv(context)) {
+            final int horizontal = context.getResources()
+                    .getDimensionPixelSize(R.dimen.tv_margin_horizontal);
+            final int vertical = context.getResources()
+                    .getDimensionPixelSize(R.dimen.tv_margin_vertical);
+            view.setPadding(horizontal, vertical, horizontal, vertical);
         }
     }
 

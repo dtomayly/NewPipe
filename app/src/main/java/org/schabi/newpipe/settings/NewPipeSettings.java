@@ -49,6 +49,8 @@ public final class NewPipeSettings {
         // first run migrations, then setDefaultValues, since the latter requires the correct types
         MigrationManager.runMigrationsIfNeeded(context);
 
+        setTvDefaultsIfNeeded(context);
+
         // readAgain is true so that if new settings are added their default value is set
         PreferenceManager.setDefaultValues(context, R.xml.main_settings, true);
         PreferenceManager.setDefaultValues(context, R.xml.video_audio_settings, true);
@@ -65,6 +67,23 @@ public final class NewPipeSettings {
         saveDefaultAudioDownloadDirectory(context);
 
         disableMediaTunnelingIfNecessary(context);
+    }
+
+    /**
+     * Videos should fill the screen of a TV. This is only done once (and again after importing
+     * the settings of another device), so that the user can still change the option.
+     *
+     * @param context the context to get the preferences and resources from
+     */
+    private static void setTvDefaultsIfNeeded(final Context context) {
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        final String tvDefaultsSetKey = context.getString(R.string.tv_defaults_set_key);
+        if (DeviceUtils.isTv(context) && !prefs.getBoolean(tvDefaultsSetKey, false)) {
+            prefs.edit()
+                    .putBoolean(context.getString(R.string.start_main_player_fullscreen_key), true)
+                    .putBoolean(tvDefaultsSetKey, true)
+                    .apply();
+        }
     }
 
     static void saveDefaultVideoDownloadDirectory(final Context context) {

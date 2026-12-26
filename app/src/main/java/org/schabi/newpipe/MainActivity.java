@@ -185,6 +185,7 @@ public class MainActivity extends AppCompatActivity {
             ErrorUtil.showUiErrorSnackbar(this, "Setting up drawer", e);
         }
         if (DeviceUtils.isTv(this)) {
+            addTvMargins();
             FocusOverlayView.setupFocusObserver(this);
         }
         openMiniPlayerUponPlayerStarted();
@@ -596,6 +597,30 @@ public class MainActivity extends AppCompatActivity {
                     || super.onKeyDown(keyCode, event);
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+    /**
+     * TVs may cut off the edges of the picture, so keep a distance from them.
+     */
+    private void addTvMargins() {
+        final int horizontal = getResources().getDimensionPixelSize(R.dimen.tv_margin_horizontal);
+        final int vertical = getResources().getDimensionPixelSize(R.dimen.tv_margin_vertical);
+
+        final View toolbar = toolbarLayoutBinding.getRoot();
+        toolbar.setBackgroundColor(
+                ThemeHelper.resolveColorFromAttr(this, android.R.attr.windowBackground));
+        toolbar.setPaddingRelative(
+                getResources().getDimensionPixelSize(R.dimen.tv_toolbar_padding_start),
+                vertical, horizontal, 0);
+        // keep the text of the search field away from the frame around it
+        toolbar.findViewById(R.id.toolbar_search_edit_text)
+                .setPaddingRelative(vertical, 0, vertical, 0);
+
+        final View content = mainBinding.fragmentHolder;
+        final var params = (ViewGroup.MarginLayoutParams) content.getLayoutParams();
+        params.topMargin += vertical;
+        content.setLayoutParams(params);
+        content.setPaddingRelative(horizontal, 0, horizontal, 0);
     }
 
     @Override

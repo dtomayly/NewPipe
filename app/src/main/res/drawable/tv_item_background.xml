@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background of the elements which can be chosen with a remote control. The frame around the
+     focused one is drawn by FocusOverlayView. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:exitFadeDuration="@android:integer/config_shortAnimTime">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="@color/tv_focus_highlight_color" />
+            <corners android:radius="@dimen/tv_focus_corner_radius" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape>
+            <solid android:color="@color/tv_focus_highlight_color" />
+            <corners android:radius="@dimen/tv_focus_corner_radius" />
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

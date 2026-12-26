@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingVertical="8dp">
+
+    <ImageView
+        android:id="@+id/navigation_item_icon"
+        android:layout_width="56dp"
+        android:layout_height="30dp"
+        android:background="@drawable/tab_highlight"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        app:tint="@color/tab_color"
+        tools:src="@drawable/ic_tv" />
+
+    <org.schabi.newpipe.views.NewPipeTextView
+        android:id="@+id/navigation_item_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2"
+        android:paddingHorizontal="2dp"
+        android:textColor="@color/tab_color"
+        android:textSize="12sp"
+        tools:text="Subscriptions" />
+</LinearLayout>

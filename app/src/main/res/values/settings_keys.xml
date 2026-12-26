@@ -88,6 +88,7 @@
         <item>@string/minimize_on_exit_popup_description</item>
     </string-array>
 
+    <string name="tv_defaults_set_key">tv_defaults_set_key</string>
     <string name="start_main_player_fullscreen_key">start_main_player_fullscreen_key</string>
 
     <string name="autoplay_key">autoplay_key</string>
