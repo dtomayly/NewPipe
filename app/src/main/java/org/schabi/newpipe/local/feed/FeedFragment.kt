@@ -161,6 +161,7 @@ class FeedFragment : BaseStateFragment<FeedState>() {
 
         feedBinding.itemsList.adapter = groupAdapter
         setupListViewMode()
+        viewModel.streamProgressLiveData.observe(viewLifecycleOwner) { updateStreamProgress(it) }
     }
 
     override fun onPause() {
@@ -440,6 +441,8 @@ class FeedFragment : BaseStateFragment<FeedState>() {
             if (stayAtTop) {
                 _feedBinding?.itemsList?.scrollToPosition(0)
             }
+            // the progress may have changed while the items were being loaded
+            viewModel.streamProgressLiveData.value?.let { updateStreamProgress(it) }
             onItemsShown()
         }
 
@@ -566,6 +569,21 @@ class FeedFragment : BaseStateFragment<FeedState>() {
         }
         builder.setMessage(message)
             .show()
+    }
+
+    /**
+     * Shows the current playback positions, e.g. after a video of the list has been watched. The
+     * player is shown above this fragment, so there is no lifecycle event when it is closed.
+     */
+    private fun updateStreamProgress(streamProgress: Map<Long, Long>) {
+        for (i in 0 until groupAdapter.itemCount) {
+            val item = groupAdapter.getItem(i) as StreamItem
+            val progress = streamProgress[item.streamWithState.stream.uid]
+            if (item.stateProgressTime != progress) {
+                item.stateProgressTime = progress
+                groupAdapter.notifyItemChanged(i, StreamItem.UPDATE_PROGRESS)
+            }
+        }
     }
 
     private fun updateRelativeTimeViews() {

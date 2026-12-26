@@ -29,10 +29,16 @@ data class StreamItem(
 ) : BindableItem<ListStreamItemBinding>() {
     companion object {
         const val UPDATE_RELATIVE_TIME = 1
+        const val UPDATE_PROGRESS = 2
     }
 
     private val stream: StreamEntity = streamWithState.stream
-    private val stateProgressTime: Long? = streamWithState.stateProgressMillis
+
+    /**
+     * The playback position in milliseconds. It may have changed since the item was loaded, e.g.
+     * because the stream is being played.
+     */
+    var stateProgressTime: Long? = streamWithState.stateProgressMillis
 
     /**
      * Will be executed at the end of the [StreamItem.bind] (with (ListStreamItemBinding,Int)).
@@ -54,15 +60,21 @@ data class StreamItem(
     override fun initializeViewBinding(view: View) = ListStreamItemBinding.bind(view)
 
     override fun bind(viewBinding: ListStreamItemBinding, position: Int, payloads: MutableList<Any>) {
-        if (payloads.contains(UPDATE_RELATIVE_TIME)) {
-            if (itemVersion != ItemVersion.MINI) {
-                viewBinding.itemAdditionalDetails.text =
-                    getStreamInfoDetailLine(viewBinding.itemAdditionalDetails.context)
-            }
+        // both updates may arrive together
+        val updateRelativeTime = payloads.contains(UPDATE_RELATIVE_TIME)
+        val updateProgress = payloads.contains(UPDATE_PROGRESS)
+        if (!updateRelativeTime && !updateProgress) {
+            super.bind(viewBinding, position, payloads)
             return
         }
 
-        super.bind(viewBinding, position, payloads)
+        if (updateRelativeTime && itemVersion != ItemVersion.MINI) {
+            viewBinding.itemAdditionalDetails.text =
+                getStreamInfoDetailLine(viewBinding.itemAdditionalDetails.context)
+        }
+        if (updateProgress) {
+            bindProgress(viewBinding)
+        }
     }
 
     override fun bind(viewBinding: ListStreamItemBinding, position: Int) {
@@ -78,14 +90,6 @@ data class StreamItem(
                 )
             )
             viewBinding.itemDurationView.visibility = View.VISIBLE
-
-            if (stateProgressTime != null) {
-                viewBinding.itemProgressView.visibility = View.VISIBLE
-                viewBinding.itemProgressView.max = stream.duration.toInt()
-                viewBinding.itemProgressView.progress = TimeUnit.MILLISECONDS.toSeconds(stateProgressTime).toInt()
-            } else {
-                viewBinding.itemProgressView.visibility = View.GONE
-            }
         } else if (StreamTypeUtil.isLiveStream(stream.streamType)) {
             viewBinding.itemDurationView.setText(R.string.duration_live)
             viewBinding.itemDurationView.setBackgroundTintList(
@@ -95,11 +99,10 @@ data class StreamItem(
                 )
             )
             viewBinding.itemDurationView.visibility = View.VISIBLE
-            viewBinding.itemProgressView.visibility = View.GONE
         } else {
             viewBinding.itemDurationView.visibility = View.GONE
-            viewBinding.itemProgressView.visibility = View.GONE
         }
+        bindProgress(viewBinding)
 
         CoilHelper.loadThumbnail(viewBinding.itemThumbnailView, stream.thumbnailUrl)
 
@@ -109,6 +112,17 @@ data class StreamItem(
         }
 
         execBindEnd?.accept(viewBinding)
+    }
+
+    private fun bindProgress(viewBinding: ListStreamItemBinding) {
+        val progressTime = stateProgressTime
+        if (stream.duration > 0 && progressTime != null) {
+            viewBinding.itemProgressView.visibility = View.VISIBLE
+            viewBinding.itemProgressView.max = stream.duration.toInt()
+            viewBinding.itemProgressView.progress = TimeUnit.MILLISECONDS.toSeconds(progressTime).toInt()
+        } else {
+            viewBinding.itemProgressView.visibility = View.GONE
+        }
     }
 
     override fun isLongClickable() = when (stream.streamType) {

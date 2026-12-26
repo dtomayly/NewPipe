@@ -62,6 +62,19 @@ class FeedViewModel(
     private val mutableStateLiveData = MutableLiveData<FeedState>()
     val stateLiveData: LiveData<FeedState> = mutableStateLiveData
 
+    private val mutableStreamProgressLiveData = MutableLiveData<Map<Long, Long>>()
+
+    /**
+     * The current playback positions of the streams, so that they can be updated in the list
+     * without loading it again.
+     */
+    val streamProgressLiveData: LiveData<Map<Long, Long>> = mutableStreamProgressLiveData
+
+    private val streamProgressDisposable = feedDatabaseManager.streamProgress()
+        .throttleLatest(DEFAULT_THROTTLE_TIMEOUT, TimeUnit.MILLISECONDS, true)
+        .subscribeOn(Schedulers.io())
+        .subscribe(mutableStreamProgressLiveData::postValue)
+
     private var combineDisposable = Flowable
         .combineLatest(
             FeedEventManager.events(),
@@ -130,6 +143,7 @@ class FeedViewModel(
     override fun onCleared() {
         super.onCleared()
         combineDisposable.dispose()
+        streamProgressDisposable.dispose()
     }
 
     private data class CombineResultEventHolder(

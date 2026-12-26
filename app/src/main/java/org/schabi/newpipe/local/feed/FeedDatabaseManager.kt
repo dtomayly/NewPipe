@@ -54,6 +54,13 @@ class FeedDatabaseManager(context: Context) {
         )
     }
 
+    /**
+     * @return the playback positions in milliseconds of all streams, by the ids of the streams;
+     * emits them again whenever they change
+     */
+    fun streamProgress(): Flowable<Map<Long, Long>> = database.streamStateDAO().getAll()
+        .map { states -> states.associate { it.streamUid to it.progressMillis } }
+
     fun outdatedSubscriptions(outdatedThreshold: OffsetDateTime) = feedTable.getAllOutdated(outdatedThreshold)
 
     fun outdatedSubscriptionsWithNotificationMode(
