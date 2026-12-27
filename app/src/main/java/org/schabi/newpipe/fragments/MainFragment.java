@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -235,6 +236,14 @@ public class MainFragment extends BaseFragment
             addNavigationRailItem(tab.getTabIconRes(requireContext()), getTabLabel(tab),
                     v -> binding.pager.setCurrentItem(position, false));
         }
+        // go to the mini player, which would otherwise only be reached at the end of a list
+        binding.navigationRailItems.getChildAt(binding.navigationRailItems.getChildCount() - 1)
+                .setOnKeyListener((v, keyCode, event) -> {
+                    final View miniPlayer = activity.findViewById(R.id.overlay_metadata_layout);
+                    return keyCode == KeyEvent.KEYCODE_DPAD_DOWN
+                            && event.getAction() == KeyEvent.ACTION_DOWN
+                            && miniPlayer != null && miniPlayer.requestFocus();
+                });
         updateNavigationRailSelection(binding.pager.getCurrentItem());
         if (hadFocus) {
             focusNavigationRail();

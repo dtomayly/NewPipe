@@ -28,6 +28,8 @@ import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.StateListDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -37,11 +39,13 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.Window;
+import android.widget.SeekBar;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.schabi.newpipe.R;
 import org.schabi.newpipe.util.ThemeHelper;
@@ -54,13 +58,25 @@ public final class FocusOverlayView extends Drawable implements
         ViewTreeObserver.OnGlobalLayoutListener,
         ViewTreeObserver.OnScrollChangedListener, ViewTreeObserver.OnTouchModeChangeListener {
 
+    /** How much the focused card of a grid grows. */
+    private static final float CARD_SCALE = 1.04f;
+    private static final long CARD_SCALE_DURATION_MILLIS = 150;
+
     private boolean isInTouchMode;
 
     private final Rect focusRect = new Rect();
     private final RectF frame = new RectF();
 
-    private final Paint rectPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint linePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final int fillColor;
+    private final int playerFillColor;
     private final float cornerRadius;
+    /** Everything which is lower than this gets completely round ends. */
+    private final float maxPillHeight;
+    private final float cardElevation;
+    private final float seekBarThumbRadius;
+    private WeakReference<View> focusedCard = new WeakReference<>(null);
 
     private final Handler animator = new Handler(Looper.getMainLooper()) {
         @Override
@@ -72,14 +88,20 @@ public final class FocusOverlayView extends Drawable implements
     private WeakReference<View> focused;
 
     public FocusOverlayView(final Context context) {
-        rectPaint.setStyle(Paint.Style.STROKE);
-        rectPaint.setStrokeWidth(
+        linePaint.setStyle(Paint.Style.STROKE);
+        linePaint.setStrokeWidth(
                 context.getResources().getDimension(R.dimen.tv_focus_stroke_width));
         // white can't be seen on the background of the light theme
-        rectPaint.setColor(ThemeHelper.isLightThemeSelected(context)
+        linePaint.setColor(ThemeHelper.isLightThemeSelected(context)
                 ? ThemeHelper.resolveColorFromAttr(context, R.attr.brand_color)
                 : ContextCompat.getColor(context, R.color.white));
+        fillColor = ContextCompat.getColor(context, R.color.tv_focus_highlight_color);
+        playerFillColor = ContextCompat.getColor(context, R.color.tv_focus_highlight_player);
         cornerRadius = context.getResources().getDimension(R.dimen.tv_focus_corner_radius);
+        maxPillHeight = context.getResources().getDimension(R.dimen.tv_focus_max_pill_height);
+        cardElevation = context.getResources().getDimension(R.dimen.tv_focus_card_elevation);
+        seekBarThumbRadius = context.getResources()
+                .getDimension(R.dimen.tv_focus_seek_bar_thumb_radius);
     }
 
     @Override
@@ -90,9 +112,72 @@ public final class FocusOverlayView extends Drawable implements
             focused = null;
         }
 
+        updateFocusedCard(newFocus);
         updateRect();
 
         animator.sendEmptyMessageDelayed(0, 1000);
+    }
+
+    /**
+     * Lets the focused card of a grid grow a bit, and the one which was focused before shrink.
+     *
+     * @param newFocus the view which is focused now, if any
+     */
+    private void updateFocusedCard(@Nullable final View newFocus) {
+        final View oldCard = focusedCard.get();
+        final View newCard = !isInTouchMode && isCard(newFocus) ? newFocus : null;
+        if (oldCard == newCard) {
+            return;
+        }
+
+        if (oldCard != null) {
+            oldCard.animate().scaleX(1).scaleY(1).translationZ(0)
+                    .setDuration(CARD_SCALE_DURATION_MILLIS);
+        }
+        if (newCard != null) {
+            // the list cuts off everything outside of it, so grow away from its edges
+            final View list = (View) newCard.getParent();
+            final float growthX = newCard.getWidth() * (CARD_SCALE - 1) / 2;
+            newCard.setPivotX(newCard.getLeft() < growthX ? 0
+                    : list.getWidth() - newCard.getRight() < growthX ? newCard.getWidth()
+                    : newCard.getWidth() / 2f);
+            final float growthY = newCard.getHeight() * (CARD_SCALE - 1) / 2;
+            newCard.setPivotY(newCard.getTop() < growthY ? 0
+                    : list.getHeight() - newCard.getBottom() < growthY ? newCard.getHeight()
+                    : newCard.getHeight() / 2f);
+            newCard.animate().scaleX(CARD_SCALE).scaleY(CARD_SCALE).translationZ(cardElevation)
+                    .setDuration(CARD_SCALE_DURATION_MILLIS);
+        }
+        focusedCard = new WeakReference<>(newCard);
+    }
+
+    private static boolean isCard(@Nullable final View view) {
+        return view != null && view.getWidth() != 0
+                && view.getParent() instanceof RecyclerView list
+                && view.getWidth() < list.getWidth() * 0.6f;
+    }
+
+    /**
+     * @param view the focused view
+     * @return whether the background of the view already shows that it is focused, see
+     * {@code tv_item_background.xml}, or the rows of the settings
+     */
+    private static boolean hasOwnHighlight(@NonNull final View view) {
+        return view.getBackground() instanceof StateListDrawable
+                || view.getBackground() instanceof RippleDrawable
+                && view.getParent() instanceof RecyclerView;
+    }
+
+    private static boolean isInsidePlayer(@NonNull final View view) {
+        View current = view;
+        while (current.getParent() instanceof View parent) {
+            if (parent.getId() == R.id.playbackControlRoot
+                    || parent.getId() == R.id.itemsListPanel) {
+                return true;
+            }
+            current = parent;
+        }
+        return false;
     }
 
     private void updateRect() {
@@ -145,6 +230,7 @@ public final class FocusOverlayView extends Drawable implements
     public void onTouchModeChanged(final boolean inTouchMode) {
         this.isInTouchMode = inTouchMode;
 
+        updateFocusedCard(focused == null ? null : focused.get());
         if (inTouchMode) {
             updateRect();
         } else {
@@ -164,14 +250,37 @@ public final class FocusOverlayView extends Drawable implements
 
     @Override
     public void draw(@NonNull final Canvas canvas) {
-        if (!isInTouchMode && focusRect.width() != 0) {
-            // keep the whole width of the line inside of the focused view
-            final float inset = rectPaint.getStrokeWidth() / 2;
-            frame.set(focusRect);
+        final View focusedView = focused == null ? null : focused.get();
+        if (isInTouchMode || focusRect.width() == 0 || focusedView == null
+                || hasOwnHighlight(focusedView)) {
+            return;
+        }
+
+        frame.set(focusRect);
+        if (focusedView.getId() == R.id.detail_thumbnail_root_layout) {
+            // don't cover the video, a thin line around it is enough
+            final float inset = linePaint.getStrokeWidth() / 2;
             frame.inset(inset, inset);
-            final float radius = Math.min(cornerRadius - inset,
-                    Math.min(frame.width(), frame.height()) / 2);
-            canvas.drawRoundRect(frame, radius, radius, rectPaint);
+            canvas.drawRoundRect(frame, cornerRadius, cornerRadius, linePaint);
+        } else if (focusRect.height() < getBounds().height() / 2) {
+            // everything bigger is a page or a list without any elements
+            fillPaint.setColor(isInsidePlayer(focusedView) ? playerFillColor : fillColor);
+            if (focusedView instanceof SeekBar seekBar && seekBar.getThumb() != null) {
+                final float thumbX = seekBar.getThumb().getBounds().exactCenterX()
+                        + seekBar.getPaddingLeft() - seekBar.getThumbOffset();
+                canvas.drawCircle(frame.left + thumbX, frame.centerY(), seekBarThumbRadius,
+                        fillPaint);
+            } else if (focusedView.getBackground() instanceof RippleDrawable ripple
+                    && ripple.getNumberOfLayers() == 0) {
+                // Android already draws a fainter circle for these buttons, so use its size
+                canvas.drawCircle(frame.centerX(), frame.centerY(), ripple.getRadius() > 0
+                        ? ripple.getRadius()
+                        : (float) Math.hypot(frame.width(), frame.height()) / 2, fillPaint);
+            } else {
+                final float radius = frame.height() <= maxPillHeight
+                        ? Math.min(frame.width(), frame.height()) / 2 : cornerRadius;
+                canvas.drawRoundRect(frame, radius, radius, fillPaint);
+            }
         }
     }
 

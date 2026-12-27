@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Background of the elements which can be chosen with a remote control. The frame around the
-     focused one is drawn by FocusOverlayView. -->
+<!-- Background of the elements which can be chosen with a remote control. The highlight of
+     elements without this background is drawn by FocusOverlayView. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android"
     android:exitFadeDuration="@android:integer/config_shortAnimTime">
     <item android:state_focused="true">

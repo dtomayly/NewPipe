@@ -634,6 +634,12 @@ public class MainActivity extends AppCompatActivity {
                 mainBinding.getRoot().closeDrawers();
                 return;
             }
+            if (bottomSheetHiddenOrCollapsed() && mainBinding.fragmentPlayerHolder.hasFocus()) {
+                // the mini player is selected, close it
+                BottomSheetBehavior.from(mainBinding.fragmentPlayerHolder)
+                        .setState(BottomSheetBehavior.STATE_HIDDEN);
+                return;
+            }
         }
 
         // In case bottomSheet is not visible on the screen or collapsed we can assume that the user

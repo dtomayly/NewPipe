@@ -33,6 +33,7 @@ import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.util.TypedValue;
+import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -209,6 +210,12 @@ public final class VideoDetailFragment
      * details do not have to be shown until then.
      */
     private boolean isOpeningInFullscreen = false;
+    /** TV only: select the mini player when it appears, as it was opened with the back button. */
+    private boolean focusMiniPlayer = false;
+    /** TV only: the up button goes from the mini player to the video which was opened. */
+    private boolean returnFocusToOpenedVideo = false;
+    /** TV only: the mini player was selected, so go back to where it came from. */
+    private boolean returnToFullscreen = false;
     @State
     int lastStableBottomSheetState = BottomSheetBehavior.STATE_EXPANDED;
     @State
@@ -529,8 +536,11 @@ public final class VideoDetailFragment
                     VideoDetailPlayerCrasher.onCrashThePlayer(requireContext(), player));
         }
 
-        final View.OnClickListener overlayListener = v -> bottomSheetBehavior
-                .setState(BottomSheetBehavior.STATE_EXPANDED);
+        final View.OnClickListener overlayListener = v -> {
+            returnToFullscreen = DeviceUtils.isTv(requireContext())
+                    && PlayerHelper.isStartMainPlayerFullscreenEnabled(requireContext());
+            bottomSheetBehavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+        };
         binding.overlayThumbnail.setOnClickListener(overlayListener);
         binding.overlayMetadataLayout.setOnClickListener(overlayListener);
         binding.overlayButtonsLayout.setOnClickListener(overlayListener);
@@ -549,6 +559,17 @@ public final class VideoDetailFragment
 
             setOverlayPlayPauseImage(isPlayerAvailable() && player.isPlaying());
         });
+
+        if (DeviceUtils.isTv(requireContext())) {
+            final View.OnKeyListener overlayKeyListener = (v, keyCode, event) ->
+                    keyCode == KeyEvent.KEYCODE_DPAD_UP
+                            && event.getAction() == KeyEvent.ACTION_DOWN
+                            && focusOpenedVideo();
+            binding.overlayMetadataLayout.setOnKeyListener(overlayKeyListener);
+            binding.overlayPlayQueueButton.setOnKeyListener(overlayKeyListener);
+            binding.overlayPlayPauseButton.setOnKeyListener(overlayKeyListener);
+            binding.overlayCloseButton.setOnKeyListener(overlayKeyListener);
+        }
     }
 
     private View.OnClickListener makeOnClickListener(final Consumer<StreamInfo> consumer) {
@@ -736,6 +757,7 @@ public final class VideoDetailFragment
         // That means that we are on the start of the stack,
         if (stack.size() <= 1) {
             restoreDefaultOrientation();
+            focusMiniPlayer = DeviceUtils.isTv(activity);
             return false; // let MainActivity handle the onBack (e.g. to minimize the mini player)
         }
 
@@ -790,6 +812,13 @@ public final class VideoDetailFragment
                                    @Nullable final String newUrl,
                                    @NonNull final String newTitle,
                                    @Nullable final PlayQueue newQueue) {
+        if (DeviceUtils.isTv(requireContext())
+                && lastStableBottomSheetState == BottomSheetBehavior.STATE_COLLAPSED) {
+            // The video was opened from the page above the mini player, so the back button has to
+            // go back there, and not to the video of the mini player.
+            stack.clear();
+        }
+
         if (isPlayerAvailable() && newQueue != null && playQueue != null
                 && playQueue.getItem() != null && !playQueue.getItem().getUrl().equals(newUrl)) {
             // Preloading can be disabled since playback is surely being replaced.
@@ -2169,6 +2198,10 @@ public final class VideoDetailFragment
             binding.detailControlsPlayWithKodi.setBackgroundColor(transparent);
             // the frame around the video is enough to show that it is focused
             binding.detailThumbnailRootLayout.setForeground(null);
+            // keep the mini player away from the edges, and its text from those of the highlight
+            final int margin = getResources().getDimensionPixelSize(R.dimen.tv_margin_horizontal);
+            binding.overlayLayout.setPaddingRelative(margin, 0, margin, 0);
+            binding.overlayMetadataLayout.setPaddingRelative(margin, 0, margin, 0);
         }
         if (DeviceUtils.isDesktopMode(getContext())) {
             // Remove the "hover" overlay (since it is visible on all mouse events and interferes
@@ -2360,6 +2393,12 @@ public final class VideoDetailFragment
             toolbar.setDescendantFocusability(afterDescendants);
             if (isTv && bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED) {
                 setMiniPlayerFocusable(true);
+                returnFocusToOpenedVideo = focusMiniPlayer;
+                focusMiniPlayer = false;
+                // The mini player is below the whole list, so it would be hard to find otherwise.
+                if (returnFocusToOpenedVideo && binding.overlayMetadataLayout.requestFocus()) {
+                    return;
+                }
             } else {
                 ((ViewGroup) requireView()).setDescendantFocusability(blockDescendants);
             }
@@ -2382,9 +2421,44 @@ public final class VideoDetailFragment
             toolbar.setDescendantFocusability(blockDescendants);
             ((ViewGroup) requireView()).setDescendantFocusability(afterDescendants);
             // Only focus the player if it not already has focus
-            if (!binding.getRoot().hasFocus()) {
+            if (!binding.getRoot().hasFocus() || binding.overlayLayout.hasFocus()) {
                 binding.detailThumbnailRootLayout.requestFocus();
             }
+        }
+    }
+
+    /**
+     * Goes from the mini player to the video which was opened, once after the mini player has been
+     * selected automatically.
+     *
+     * @return whether the focus was moved
+     */
+    private boolean focusOpenedVideo() {
+        final ViewGroup mainFragment = requireActivity().findViewById(R.id.fragment_holder);
+        if (returnFocusToOpenedVideo
+                && mainFragment.getParent() instanceof FocusAwareCoordinator parent) {
+            returnFocusToOpenedVideo = false;
+            parent.restoreMainFragmentFocus();
+        }
+        return mainFragment.hasFocus();
+    }
+
+    /**
+     * Continues the video of the mini player in fullscreen.
+     */
+    private void returnToFullscreen() {
+        if (!isPlayerAvailable()) {
+            // the player was stopped in the meantime, e.g. with its notification
+            if (currentInfo != null) {
+                autoPlayEnabled = true;
+                setOpeningInFullscreen(willOpenInFullscreen());
+                openVideoPlayer(false);
+            }
+        } else if (player.videoPlayerSelected()) {
+            if (!isFullscreen()) {
+                player.UIs().get(MainPlayerUi.class).ifPresent(MainPlayerUi::toggleFullscreen);
+            }
+            player.play();
         }
     }
 
@@ -2407,6 +2481,22 @@ public final class VideoDetailFragment
         binding.overlayButtonsLayout.setFocusable(false);
     }
 
+    private float getMaxOverlayAlpha() {
+        // the page behind the mini player would make it harder to read from a distance
+        return DeviceUtils.isTv(activity) ? 1 : MAX_OVERLAY_ALPHA;
+    }
+
+    /**
+     * @return the height of the mini player including the margin below it, which is needed because
+     * TVs may cut off the edges of the picture
+     */
+    private int getMiniPlayerHeight() {
+        final int height = getResources().getDimensionPixelSize(R.dimen.mini_player_height);
+        return DeviceUtils.isTv(requireContext())
+                ? height + getResources().getDimensionPixelSize(R.dimen.tv_margin_vertical)
+                : height;
+    }
+
     /**
      * When the mini player exists the view underneath it is not touchable.
      * Bottom padding should be equal to the mini player's height in this case
@@ -2414,7 +2504,7 @@ public final class VideoDetailFragment
      * @param showMore whether main fragment should be expanded or not
      */
     private void manageSpaceAtTheBottom(final boolean showMore) {
-        final int peekHeight = getResources().getDimensionPixelSize(R.dimen.mini_player_height);
+        final int peekHeight = getMiniPlayerHeight();
         final ViewGroup holder = requireActivity().findViewById(R.id.fragment_holder);
         final int newBottomPadding;
         if (showMore) {
@@ -2441,12 +2531,12 @@ public final class VideoDetailFragment
         bottomSheetBehavior.setState(lastStableBottomSheetState);
         updateBottomSheetState(lastStableBottomSheetState);
 
-        final int peekHeight = getResources().getDimensionPixelSize(R.dimen.mini_player_height);
+        final int peekHeight = getMiniPlayerHeight();
         if (bottomSheetState != BottomSheetBehavior.STATE_HIDDEN) {
             manageSpaceAtTheBottom(false);
             bottomSheetBehavior.setPeekHeight(peekHeight);
             if (bottomSheetState == BottomSheetBehavior.STATE_COLLAPSED) {
-                binding.overlayLayout.setAlpha(MAX_OVERLAY_ALPHA);
+                binding.overlayLayout.setAlpha(getMaxOverlayAlpha());
             } else if (bottomSheetState == BottomSheetBehavior.STATE_EXPANDED) {
                 binding.overlayLayout.setAlpha(0);
                 setOverlayElementsClickable(false);
@@ -2477,7 +2567,10 @@ public final class VideoDetailFragment
                         setOverlayElementsClickable(false);
                         hideSystemUiIfNeeded();
                         // Conditions when the player should be expanded to fullscreen
-                        if (DeviceUtils.isLandscape(requireContext())
+                        if (returnToFullscreen) {
+                            returnToFullscreen = false;
+                            returnToFullscreen();
+                        } else if (DeviceUtils.isLandscape(requireContext())
                                 && isPlayerAvailable()
                                 && player.isPlaying()
                                 && !isFullscreen()
@@ -2571,7 +2664,7 @@ public final class VideoDetailFragment
         if (behavior == null || slideOffset < 0) {
             return;
         }
-        binding.overlayLayout.setAlpha(Math.min(MAX_OVERLAY_ALPHA, 1 - slideOffset));
+        binding.overlayLayout.setAlpha(Math.min(getMaxOverlayAlpha(), 1 - slideOffset));
         // These numbers are not special. They just do a cool transition
         behavior.setTopAndBottomOffset(
                 (int) (-binding.detailThumbnailImageView.getHeight() * 2 * (1 - slideOffset) / 3));
