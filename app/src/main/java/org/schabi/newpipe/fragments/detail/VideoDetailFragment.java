@@ -29,6 +29,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -57,6 +58,7 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.Lifecycle;
 import androidx.preference.PreferenceManager;
 
 import com.evernote.android.state.State;
@@ -148,6 +150,7 @@ public final class VideoDetailFragment
 
     private static final float MAX_OVERLAY_ALPHA = 0.9f;
     private static final float MAX_PLAYER_HEIGHT = 0.7f;
+    private static final long LOADING_WAKE_LOCK_TIMEOUT_MILLIS = TimeUnit.MINUTES.toMillis(1);
 
     public static final String ACTION_SHOW_MAIN_PLAYER =
             App.PACKAGE_NAME + ".VideoDetailFragment.ACTION_SHOW_MAIN_PLAYER";
@@ -225,6 +228,10 @@ public final class VideoDetailFragment
     @Nullable
     private StreamInfo currentInfo = null;
     private Disposable currentWorker;
+    /** Whether the player only runs to be able to finish loading the video in background. */
+    private boolean playerStartedForLoading = false;
+    @Nullable
+    private PowerManager.WakeLock loadingWakeLock = null;
     @NonNull
     private final CompositeDisposable disposables = new CompositeDisposable();
     @Nullable
@@ -261,6 +268,12 @@ public final class VideoDetailFragment
                                   final boolean playAfterConnect) {
         player = connectedPlayer;
 
+        if (playerStartedForLoading && !isLoading.get()) {
+            // loading the video failed before the player was ready
+            stopPlayerStartedForLoading();
+            return;
+        }
+
         // It will do nothing if the player is not in fullscreen mode
         hideSystemUiIfNeeded();
 
@@ -294,6 +307,16 @@ public final class VideoDetailFragment
     @Override
     public void onPlayerDisconnected() {
         player = null;
+        playerStartedForLoading = false;
+        if (isLoading.get() && !isResumed()) {
+            // The player was closed from its notification. Android does not allow to start it again
+            // from the background, so continue when the user returns.
+            wasLoading.set(true);
+            if (currentWorker != null) {
+                currentWorker.dispose();
+            }
+            releaseLoadingWakeLock();
+        }
         // the binding could be null at this point, if the app is finishing
         if (binding != null) {
             restoreDefaultBrightness();
@@ -365,7 +388,9 @@ public final class VideoDetailFragment
     @Override
     public void onPause() {
         super.onPause();
-        if (currentWorker != null) {
+        if (canKeepLoadingInBackground()) {
+            keepLoadingInBackground();
+        } else if (currentWorker != null) {
             currentWorker.dispose();
         }
         restoreDefaultBrightness();
@@ -382,6 +407,8 @@ public final class VideoDetailFragment
         if (DEBUG) {
             Log.d(TAG, "onResume() called");
         }
+
+        releaseLoadingWakeLock();
 
         activity.sendBroadcast(new Intent(ACTION_VIDEO_FRAGMENT_RESUMED));
 
@@ -415,6 +442,8 @@ public final class VideoDetailFragment
     @Override
     public void onDestroy() {
         super.onDestroy();
+
+        onNothingToPlayAfterLoading();
 
         // Stop the service when user leaves the app with double back press
         // if video player is selected. Otherwise unbind
@@ -827,6 +856,12 @@ public final class VideoDetailFragment
 
         setInitialData(newServiceId, newUrl, newTitle, newQueue);
         startLoading(false, true);
+
+        if (!isResumed() && !requirePowerManager().isInteractive()
+                && canKeepLoadingInBackground()) {
+            // the screen was turned off right after selecting the video, so onPause() isn't called
+            keepLoadingInBackground();
+        }
     }
 
     private void prepareAndHandleInfoIfNeededAfterDelay(final StreamInfo info,
@@ -893,6 +928,77 @@ public final class VideoDetailFragment
         runWorker(forceLoad, addToBackStack);
     }
 
+    /**
+     * @return whether the video which is being loaded should start playing even if the user turns
+     * the screen off or leaves the app, just like a video which is already playing would continue
+     */
+    private boolean canKeepLoadingInBackground() {
+        return isLoading.get()
+                && currentWorker != null && !currentWorker.isDisposed()
+                && !activity.isFinishing()
+                && !activity.isChangingConfigurations()
+                && !isRemoving()
+                && !DeviceUtils.isTv(activity)
+                && willPlayAfterLoading()
+                && PlayerHelper.getMinimizeOnExitAction(activity)
+                        == PlayerHelper.MinimizeMode.MINIMIZE_ON_EXIT_MODE_BACKGROUND
+                // the service could be running without a player, e.g. for Android Auto
+                && (isPlayerAvailable() || playerStartedForLoading || !playerHolder.isBound());
+    }
+
+    /**
+     * Makes sure that Android neither stops the app nor its network access before the video is
+     * loaded. The player has to be started now, since it's not allowed from the background.
+     */
+    private void keepLoadingInBackground() {
+        if (DEBUG) {
+            Log.d(TAG, "keepLoadingInBackground() called");
+        }
+        wasLoading.set(false); // there is no need to load again when the user returns
+
+        if (loadingWakeLock == null) {
+            loadingWakeLock = requirePowerManager().newWakeLock(
+                    PowerManager.PARTIAL_WAKE_LOCK, "NewPipe:LoadingVideo");
+            loadingWakeLock.setReferenceCounted(false);
+        }
+        // the player has its own wake lock as soon as it starts buffering
+        loadingWakeLock.acquire(LOADING_WAKE_LOCK_TIMEOUT_MILLIS);
+
+        if (!isPlayerAvailable() && !playerStartedForLoading) {
+            playerStartedForLoading = true;
+            playerHolder.startService(false, this);
+        }
+    }
+
+    @NonNull
+    private PowerManager requirePowerManager() {
+        return Objects.requireNonNull(
+                ContextCompat.getSystemService(requireContext(), PowerManager.class));
+    }
+
+    private void releaseLoadingWakeLock() {
+        if (loadingWakeLock != null) {
+            loadingWakeLock.release();
+            loadingWakeLock = null;
+        }
+    }
+
+    /**
+     * To be called if nothing will be played after all. If the player is still starting it can't be
+     * stopped yet, and {@link #onPlayerConnected(Player, boolean)} will do it.
+     */
+    private void stopPlayerStartedForLoading() {
+        if (playerStartedForLoading && isPlayerAvailable()) {
+            playerStartedForLoading = false;
+            playerHolder.stopService();
+        }
+    }
+
+    private void onNothingToPlayAfterLoading() {
+        releaseLoadingWakeLock();
+        stopPlayerStartedForLoading();
+    }
+
     private void runWorker(final boolean forceLoad, final boolean addToBackStack) {
         final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
         currentWorker = ExtractorHelper.getStreamInfo(serviceId, url, forceLoad)
@@ -904,6 +1010,7 @@ public final class VideoDetailFragment
                     if (result.getAgeLimit() != NO_AGE_LIMIT && !prefs.getBoolean(
                             getString(R.string.show_age_restricted_content), false)) {
                         hideAgeRestrictedContent();
+                        onNothingToPlayAfterLoading();
                     } else {
                         handleResult(result);
                         showContent();
@@ -918,13 +1025,18 @@ public final class VideoDetailFragment
                         }
 
                         if (isAutoplayEnabled() || forceFullscreen) {
+                            playerStartedForLoading = false; // from now on it is really needed
                             openVideoPlayerAutoFullscreen();
                         } else {
                             setOpeningInFullscreen(false);
+                            onNothingToPlayAfterLoading();
                         }
                     }
-                }, throwable -> showError(new ErrorInfo(throwable, UserAction.REQUESTED_STREAM,
-                        url == null ? "no url" : url, serviceId, url)));
+                }, throwable -> {
+                    showError(new ErrorInfo(throwable, UserAction.REQUESTED_STREAM,
+                            url == null ? "no url" : url, serviceId, url));
+                    onNothingToPlayAfterLoading();
+                });
     }
 
     /*//////////////////////////////////////////////////////////////////////////
@@ -1188,8 +1300,9 @@ public final class VideoDetailFragment
      * {@code forceFullscreen} is reset to {@code false} after this call.
      */
     public void openVideoPlayerAutoFullscreen() {
-        openVideoPlayer(forceFullscreen
-                || PlayerHelper.isStartMainPlayerFullscreenEnabled(requireContext()));
+        // rotating while the screen is off would not lead to fullscreen, but just to landscape
+        openVideoPlayer(isFragmentVisible() && (forceFullscreen
+                || PlayerHelper.isStartMainPlayerFullscreenEnabled(requireContext())));
         forceFullscreen = false;
     }
 
@@ -1335,10 +1448,18 @@ public final class VideoDetailFragment
     // This method overrides default behaviour when setAutoPlay() is called.
     // Don't auto play if the user selected an external player or disabled it in settings
     private boolean isAutoplayEnabled() {
+        return willPlayAfterLoading()
+                && bottomSheetState != BottomSheetBehavior.STATE_HIDDEN;
+    }
+
+    /**
+     * @return the same as {@link #isAutoplayEnabled()}, but also works while the bottom sheet is
+     * still about to appear
+     */
+    private boolean willPlayAfterLoading() {
         return autoPlayEnabled
                 && !isExternalPlayerEnabled()
                 && (!isPlayerAvailable() || player.videoPlayerSelected())
-                && bottomSheetState != BottomSheetBehavior.STATE_HIDDEN
                 && PlayerHelper.isAutoplayAllowedByUser(requireContext());
     }
 
@@ -1515,8 +1636,9 @@ public final class VideoDetailFragment
                         if (bottomSheetBehavior.getState() == BottomSheetBehavior.STATE_HIDDEN) {
                             bottomSheetBehavior.setState(BottomSheetBehavior.STATE_COLLAPSED);
                         }
-                        // Rebound to the service if it was closed via notification or mini player
-                        if (!playerHolder.isBound()) {
+                        // Rebound to the service if it was closed via notification or mini player,
+                        // but don't start it again if the player was closed in the meantime
+                        if (!playerHolder.isBound() && PlayerService.isPlayerRunning()) {
                             playerHolder.startService(
                                     false, VideoDetailFragment.this);
                         }
@@ -1852,6 +1974,12 @@ public final class VideoDetailFragment
     }
 
     @Override
+    public boolean isFragmentVisible() {
+        return activity == null
+                || activity.getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.STARTED);
+    }
+
+    @Override
     public void onQueueUpdate(final PlayQueue queue) {
         playQueue = queue;
         if (DEBUG) {
@@ -1901,6 +2029,7 @@ public final class VideoDetailFragment
 
         switch (state) {
             case Player.STATE_PLAYING:
+                releaseLoadingWakeLock();
                 if (binding.positionView.getAlpha() != 1.0f
                         && player.getPlayQueue() != null
                         && player.getPlayQueue().getItem() != null

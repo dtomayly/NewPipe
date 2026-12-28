@@ -393,7 +393,10 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
     @Override
     public void onFragmentListenerSet() {
         super.onFragmentListenerSet();
-        fragmentIsVisible = true;
+        // the screen might have been turned off while the video was still being loaded
+        fragmentIsVisible = player.getFragmentListener()
+                .map(PlayerServiceEventListener::isFragmentVisible)
+                .orElse(true);
         // Apply window insets because Android will not do it when orientation changes
         // from landscape to portrait
         if (!isFullscreen) {
@@ -454,6 +457,20 @@ public final class MainPlayerUi extends VideoPlayerUi implements View.OnLayoutCh
         }
         if (isQueueVisible) {
             updateQueueTime(currentProgress);
+        }
+    }
+
+    @Override
+    public void onPrepared() {
+        super.onPrepared();
+        // The livestream was started in background, e.g. because the screen was turned off while
+        // loading it, so onFragmentStopped() was not called for it
+        if (!fragmentIsVisible && !isLiveVideoKeptInBackground
+                && getMinimizeOnExitAction(context) == MINIMIZE_ON_EXIT_MODE_BACKGROUND
+                && player.isPlayingLiveSource()
+                && shouldKeepLiveVideoInBackground(context)) {
+            isLiveVideoKeptInBackground = true;
+            player.useVideoAndSubtitles(true);
         }
     }
 

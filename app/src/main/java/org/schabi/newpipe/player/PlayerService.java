@@ -73,6 +73,7 @@ public final class PlayerService extends MediaBrowserServiceCompat {
 
     @Nullable
     private Player player;
+    private static boolean playerRunning = false;
 
     private final IBinder mBinder = new PlayerService.LocalBinder(this);
 
@@ -139,6 +140,7 @@ public final class PlayerService extends MediaBrowserServiceCompat {
             if (playerWasNull) {
                 // make sure the player exists, in case the service was resumed
                 player = new Player(this, mediaSession, sessionConnector);
+                playerRunning = true;
             }
 
             // Be sure that the player notification is set and the service is started in foreground,
@@ -236,6 +238,7 @@ public final class PlayerService extends MediaBrowserServiceCompat {
             }
             player.destroy();
             player = null;
+            playerRunning = false;
         }
 
         // Should already be handled by MediaSessionPlayerUi, but just to be sure.
@@ -297,6 +300,13 @@ public final class PlayerService extends MediaBrowserServiceCompat {
             // This is an unknown request, avoid returning any binder to not leak objects.
             return null;
         }
+    }
+
+    /**
+     * @return whether there is a player at this moment, even if nothing is bound to the service
+     */
+    public static boolean isPlayerRunning() {
+        return playerRunning;
     }
 
     public static class LocalBinder extends Binder {

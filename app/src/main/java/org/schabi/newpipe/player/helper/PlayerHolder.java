@@ -272,6 +272,11 @@ public final class PlayerHolder {
                 }
 
                 @Override
+                public boolean isFragmentVisible() {
+                    return listener == null || listener.isFragmentVisible();
+                }
+
+                @Override
                 public void onFullscreenStateChanged(final boolean fullscreen) {
                     if (listener != null) {
                         listener.onFullscreenStateChanged(fullscreen);

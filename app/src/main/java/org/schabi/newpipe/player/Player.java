@@ -330,6 +330,10 @@ public final class Player implements PlaybackListener, Listener {
                 new MediaSessionPlayerUi(this, mediaSession, sessionConnector),
                 new NotificationPlayerUi(this)
         );
+
+        // the notification is already visible, so its close button has to work, see
+        // onBroadcastReceived()
+        registerBroadcastReceiver();
     }
 
     private VideoPlaybackResolver.QualityResolver getQualityResolver() {
@@ -862,6 +866,10 @@ public final class Player implements PlaybackListener, Listener {
 
         if (DEBUG) {
             Log.d(TAG, "onBroadcastReceived() called with: intent = [" + intent + "]");
+        }
+
+        if (exoPlayerIsNull() && !ACTION_CLOSE.equals(intent.getAction())) {
+            return; // nothing is being played yet, the only thing to do is closing the player
         }
 
         switch (intent.getAction()) {
@@ -2120,6 +2128,12 @@ public final class Player implements PlaybackListener, Listener {
     public MediaSource sourceOf(final PlayQueueItem item, final StreamInfo info) {
         if (audioPlayerSelected()) {
             return audioResolver.resolve(info);
+        }
+
+        if (isAudioOnly && videoResolver.getStreamSourceType().isEmpty()) {
+            // This is the first stream, and it is started in background, e.g. because the screen
+            // was turned off while loading it. The source type is only known after resolving it.
+            videoResolver.resolve(info);
         }
 
         if (isAudioOnly && videoResolver.getStreamSourceType().orElse(
