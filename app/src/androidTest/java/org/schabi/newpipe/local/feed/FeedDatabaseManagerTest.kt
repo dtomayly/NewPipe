@@ -13,6 +13,7 @@ import org.schabi.newpipe.database.feed.model.FeedGroupEntity
 import org.schabi.newpipe.database.subscription.SubscriptionEntity
 import org.schabi.newpipe.extractor.ServiceList
 import org.schabi.newpipe.extractor.localization.DateWrapper
+import org.schabi.newpipe.extractor.stream.ContentAvailability
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 import org.schabi.newpipe.extractor.stream.StreamType
 import org.schabi.newpipe.testUtil.TestDatabase
@@ -97,5 +98,27 @@ class FeedDatabaseManagerTest {
         )
         assertEquals(setOf("video", "live"), titlesInFeed())
         assertEquals(1, outdatedCount())
+    }
+
+    @Test
+    fun streamsForMembersAreShownOnceAvailableToEveryone() {
+        fun update(availability: ContentAvailability) = manager.upsertAll(
+            subscriptionId,
+            listOf(
+                stream("video", StreamType.VIDEO_STREAM),
+                stream("early", StreamType.VIDEO_STREAM)
+                    .apply { contentAvailability = availability }
+            )
+        )
+
+        update(ContentAvailability.MEMBERSHIP)
+        assertEquals(setOf("video"), titlesInFeed())
+
+        update(ContentAvailability.AVAILABLE)
+        assertEquals(setOf("video", "early"), titlesInFeed())
+
+        // e.g. saved by an older version of the app
+        update(ContentAvailability.MEMBERSHIP)
+        assertEquals(setOf("video"), titlesInFeed())
     }
 }

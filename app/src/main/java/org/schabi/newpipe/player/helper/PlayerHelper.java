@@ -45,6 +45,7 @@ import org.schabi.newpipe.player.playqueue.PlayQueueItem;
 import org.schabi.newpipe.player.playqueue.SinglePlayQueue;
 import org.schabi.newpipe.util.ListHelper;
 import org.schabi.newpipe.util.Localization;
+import org.schabi.newpipe.util.StreamAvailabilityUtil;
 
 import java.lang.annotation.Retention;
 import java.text.DecimalFormat;
@@ -199,8 +200,13 @@ public final class PlayerHelper {
                 .map(PlayQueueItem::getUrl)
                 .collect(Collectors.toUnmodifiableSet());
 
-        final List<InfoItem> relatedItems = info.getRelatedItems();
-        if (Utils.isNullOrEmpty(relatedItems)) {
+        if (Utils.isNullOrEmpty(info.getRelatedItems())) {
+            return null;
+        }
+
+        final List<InfoItem> relatedItems =
+                StreamAvailabilityUtil.withoutMembersOnly(info.getRelatedItems());
+        if (relatedItems.isEmpty()) {
             return null;
         }
 

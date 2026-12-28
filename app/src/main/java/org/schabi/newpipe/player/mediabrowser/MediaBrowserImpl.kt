@@ -37,6 +37,7 @@ import org.schabi.newpipe.local.playlist.LocalPlaylistManager
 import org.schabi.newpipe.local.playlist.RemotePlaylistManager
 import org.schabi.newpipe.util.ExtractorHelper
 import org.schabi.newpipe.util.ServiceHelper
+import org.schabi.newpipe.util.StreamAvailabilityUtil
 import org.schabi.newpipe.util.image.ImageStrategy
 
 /**
@@ -369,7 +370,8 @@ class MediaBrowserImpl(
             .map {
                 // ignore it.errors, i.e. ignore errors about specific items, since there would
                 // be no way to show the error properly in Android Auto anyway
-                it.relatedItems.mapIndexed { index, item ->
+                // The indices have to match those in PlaylistPlayQueue, which leaves out the same items.
+                StreamAvailabilityUtil.withoutMembersOnly(it.relatedItems).mapIndexed { index, item ->
                     createRemotePlaylistStreamMediaItem(playlistId, item, index)
                 }
             }
@@ -390,7 +392,10 @@ class MediaBrowserImpl(
             searchMusicBySongTitle(query)
                 // ignore it.errors, i.e. ignore errors about specific items, since there would
                 // be no way to show the error properly in Android Auto anyway
-                .map { it.relatedItems.mapNotNull(this::createInfoItemMediaItem) }
+                .map {
+                    StreamAvailabilityUtil.withoutMembersOnly(it.relatedItems)
+                        .mapNotNull(this::createInfoItemMediaItem)
+                }
                 .subscribeOn(Schedulers.io())
                 .subscribe(
                     { result.sendResult(it) },

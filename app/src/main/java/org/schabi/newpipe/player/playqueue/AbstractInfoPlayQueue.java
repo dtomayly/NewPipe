@@ -10,6 +10,7 @@ import org.schabi.newpipe.extractor.ListExtractor;
 import org.schabi.newpipe.extractor.ListInfo;
 import org.schabi.newpipe.extractor.Page;
 import org.schabi.newpipe.extractor.stream.StreamInfoItem;
+import org.schabi.newpipe.util.StreamAvailabilityUtil;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -153,6 +154,7 @@ abstract class AbstractInfoPlayQueue<T extends ListInfo<? extends InfoItem>>
     }
 
     private static List<PlayQueueItem> extractListItems(final List<StreamInfoItem> infoItems) {
-        return infoItems.stream().map(PlayQueueItem::new).collect(Collectors.toList());
+        return StreamAvailabilityUtil.withoutMembersOnly(infoItems)
+                .stream().map(PlayQueueItem::new).collect(Collectors.toList());
     }
 }

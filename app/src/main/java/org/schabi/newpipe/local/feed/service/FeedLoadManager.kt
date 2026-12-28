@@ -33,6 +33,7 @@ import org.schabi.newpipe.util.ChannelTabHelper
 import org.schabi.newpipe.util.ExtractorHelper.getChannelInfo
 import org.schabi.newpipe.util.ExtractorHelper.getChannelTab
 import org.schabi.newpipe.util.ExtractorHelper.getMoreChannelTabItems
+import org.schabi.newpipe.util.StreamAvailabilityUtil
 
 class FeedLoadManager(private val context: Context) {
 
@@ -398,7 +399,8 @@ class FeedLoadManager(private val context: Context) {
 
         private fun filterNewStreams(list: List<StreamInfoItem>): List<StreamInfoItem> {
             return list.filter {
-                !feedDatabaseManager.doesStreamExist(it) &&
+                !StreamAvailabilityUtil.isForMembersOnly(it) &&
+                    !feedDatabaseManager.doesStreamExist(it) &&
                     it.uploadDate != null &&
                     // Streams older than this date are automatically removed from the feed.
                     // Therefore, streams which are not in the database,

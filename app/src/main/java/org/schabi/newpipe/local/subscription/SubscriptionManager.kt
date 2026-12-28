@@ -18,6 +18,7 @@ import org.schabi.newpipe.extractor.stream.StreamInfoItem
 import org.schabi.newpipe.local.feed.FeedDatabaseManager
 import org.schabi.newpipe.local.feed.service.FeedUpdateInfo
 import org.schabi.newpipe.util.ExtractorHelper
+import org.schabi.newpipe.util.StreamAvailabilityUtil
 import org.schabi.newpipe.util.image.ImageStrategy
 
 class SubscriptionManager(context: Context) {
@@ -134,7 +135,12 @@ class SubscriptionManager(context: Context) {
             .flatMap { info ->
                 ExtractorHelper.getChannelTab(subscription.serviceId, info.tabs.first(), false)
             }
-            .map { channel -> channel.relatedItems.filterIsInstance<StreamInfoItem>().map { stream -> StreamEntity(stream) } }
+            .map { channel ->
+                // the user should be notified when a stream for members is available to everyone
+                StreamAvailabilityUtil.withoutMembersOnly(channel.relatedItems)
+                    .filterIsInstance<StreamInfoItem>()
+                    .map { stream -> StreamEntity(stream) }
+            }
             .flatMapCompletable { entities ->
                 Completable.fromAction {
                     database.streamDAO().upsertAll(entities)

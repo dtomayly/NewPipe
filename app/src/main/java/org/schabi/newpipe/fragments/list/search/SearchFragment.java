@@ -78,6 +78,7 @@ import org.schabi.newpipe.util.DeviceUtils;
 import org.schabi.newpipe.util.ExtractorHelper;
 import org.schabi.newpipe.util.NavigationHelper;
 import org.schabi.newpipe.util.ServiceHelper;
+import org.schabi.newpipe.util.StreamAvailabilityUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -1083,8 +1084,10 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
         nextPage = result.getNextPage();
 
         if (infoListAdapter.getItemsList().isEmpty()) {
-            if (!result.getRelatedItems().isEmpty()) {
-                infoListAdapter.addInfoItemList(result.getRelatedItems());
+            final List<InfoItem> items =
+                    StreamAvailabilityUtil.withoutMembersOnly(result.getRelatedItems());
+            if (!items.isEmpty()) {
+                infoListAdapter.addInfoItemList(items);
             } else {
                 infoListAdapter.clearStreamItemList();
                 showEmptyState();
@@ -1129,7 +1132,8 @@ public class SearchFragment extends BaseListFragment<SearchInfo, ListExtractor.I
     @Override
     public void handleNextItems(final ListExtractor.InfoItemsPage<?> result) {
         showListFooter(false);
-        infoListAdapter.addInfoItemList(result.getItems());
+        infoListAdapter.addInfoItemList(
+                StreamAvailabilityUtil.withoutMembersOnly(result.getItems()));
 
         if (!result.getErrors().isEmpty()) {
             // nextPage should be non-null at this point, because it refers to the page

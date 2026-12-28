@@ -21,6 +21,7 @@ import org.schabi.newpipe.database.subscription.NotificationMode
 import org.schabi.newpipe.extractor.stream.StreamInfoItem
 import org.schabi.newpipe.extractor.stream.StreamType
 import org.schabi.newpipe.local.subscription.FeedGroupIcon
+import org.schabi.newpipe.util.StreamAvailabilityUtil
 
 class FeedDatabaseManager(context: Context) {
     private val database = NewPipeDatabase.getInstance(context)
@@ -88,6 +89,9 @@ class FeedDatabaseManager(context: Context) {
     }
 
     /**
+     * Streams which are only for members of the channel are not shown in the feed until they are
+     * available to everyone.
+     *
      * @param isComplete whether [items] contains the streams of all of the tabs of the channel. If
      * not, livestreams are kept, since they may just be in another tab, and the subscription is
      * marked as outdated, so that everything else is loaded with the next update of the feed.
@@ -98,7 +102,8 @@ class FeedDatabaseManager(context: Context) {
         oldestAllowedDate: OffsetDateTime = FEED_OLDEST_ALLOWED_DATE,
         isComplete: Boolean = true
     ) {
-        val itemsToInsert = items.mapNotNull { stream ->
+        val (membersOnly, watchable) = items.partition(StreamAvailabilityUtil::isForMembersOnly)
+        val itemsToInsert = watchable.mapNotNull { stream ->
             val uploadDate = stream.uploadDate
 
             when {
@@ -110,6 +115,10 @@ class FeedDatabaseManager(context: Context) {
 
         if (isComplete) {
             feedTable.unlinkOldLivestreams(subscriptionId)
+        }
+
+        membersOnly.groupBy({ it.serviceId }, { it.url }).forEach { (serviceId, urls) ->
+            feedTable.unlinkStreams(subscriptionId, serviceId, urls)
         }
 
         if (itemsToInsert.isNotEmpty()) {

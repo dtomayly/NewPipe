@@ -21,6 +21,7 @@ import org.schabi.newpipe.extractor.ListInfo;
 import org.schabi.newpipe.extractor.Page;
 import org.schabi.newpipe.extractor.exceptions.ContentNotSupportedException;
 import org.schabi.newpipe.util.Constants;
+import org.schabi.newpipe.util.StreamAvailabilityUtil;
 import org.schabi.newpipe.views.NewPipeRecyclerView;
 
 import java.util.ArrayList;
@@ -34,6 +35,12 @@ import io.reactivex.rxjava3.schedulers.Schedulers;
 
 public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInfo<I>>
         extends BaseListFragment<L, ListExtractor.InfoItemsPage<I>> {
+    /**
+     * If streams were hidden, more items are loaded until there are at least this many, since a
+     * list which does not fill the screen can't be scrolled to load the next page.
+     */
+    private static final int MIN_ITEMS_IF_SOME_HIDDEN = 20;
+
     @State
     protected int serviceId = Constants.NO_SERVICE_ID;
     @State
@@ -204,13 +211,27 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
         super.handleNextItems(result);
 
         currentNextPage = result.getNextPage();
-        infoListAdapter.addInfoItemList(result.getItems());
+        final List<I> items = StreamAvailabilityUtil.withoutMembersOnly(result.getItems());
+        infoListAdapter.addInfoItemList(items);
 
         showListFooter(hasMoreItems());
+        if (hasMoreItems()) {
+            loadMoreItemsIfTooManyHidden(items, result.getItems());
+        } else if (infoListAdapter.getItemsList().isEmpty()) {
+            showEmptyState();
+        }
 
         if (!result.getErrors().isEmpty()) {
             dynamicallyShowErrorPanelOrSnackbar(new ErrorInfo(result.getErrors(), errorUserAction,
                     "Get next items of: " + url, serviceId, url));
+        }
+    }
+
+    private void loadMoreItemsIfTooManyHidden(@NonNull final List<I> shownItems,
+                                              @NonNull final List<I> allItems) {
+        if (shownItems.size() < allItems.size() && hasMoreItems() && (shownItems.isEmpty()
+                || infoListAdapter.getItemsList().size() < MIN_ITEMS_IF_SOME_HIDDEN)) {
+            loadMoreItems();
         }
     }
 
@@ -231,9 +252,12 @@ public abstract class BaseListInfoFragment<I extends InfoItem, L extends ListInf
         setTitle(name);
 
         if (infoListAdapter.getItemsList().isEmpty()) {
-            if (!result.getRelatedItems().isEmpty()) {
-                infoListAdapter.addInfoItemList(result.getRelatedItems());
+            final List<I> items =
+                    StreamAvailabilityUtil.withoutMembersOnly(result.getRelatedItems());
+            if (!items.isEmpty()) {
+                infoListAdapter.addInfoItemList(items);
                 showListFooter(hasMoreItems());
+                loadMoreItemsIfTooManyHidden(items, result.getRelatedItems());
             } else if (hasMoreItems()) {
                 loadMoreItems();
             } else {
